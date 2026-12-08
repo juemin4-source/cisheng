@@ -89,8 +89,8 @@ function importOutputs(e,now){
 function settleReceipts(e,pack,ctx,now,transition,log){
  if(ctx.quiet)return;
  // Resolve only trusted terminal delivery records. The finite graph bounds work, including chained awaits.
- for(const i of e.state.instances.slice()){
-  if(i.status!=="awaiting")continue;const d=e.deliveries.find(x=>x.id===i.awaitReceipt.id);
+ for(const id of e.state.instances.map(i=>i.id)){
+  const i=e.state.instances.find(x=>x.id===id);if(i?.status!=="awaiting")continue;const d=e.deliveries.find(x=>x.id===i.awaitReceipt.id);
   if(!d||!["acked","failed","skipped"].includes(d.status))continue;
   // An authorization/definition/TTL change is handled by the next engine tick; never replay an invalid scene.
   const def=pack.events.find(x=>x.id===i.definition);
@@ -116,7 +116,7 @@ function transact(pack,previous,command,ctx,transition){
    // Ordered globally: don't overtake a still pending/leased cue. No busy loop.
    const unsettled=e.deliveries.filter(x=>["pending","claimed"].includes(x.status));
    const mediaById=new Map(e.state.inbox.map(m=>[m.id,m]));
-   const d=ctx.channelArbitration===true?unsettled.find((x,index)=>{const m=mediaById.get(x.id);return x.status==="pending"&&!(ctx.occupiedMedia??[]).includes(m.media)&&!unsettled.slice(0,index).some(p=>{const q=mediaById.get(p.id);return q.instance===m.instance||q.media===m.media})}):unsettled[0];
+   const d=ctx.channelArbitration===true?unsettled.find((x,index)=>{const m=mediaById.get(x.id);return x.status==="pending"&&x.availableAt<=now&&!(ctx.occupiedMedia??[]).includes(m.media)&&!unsettled.slice(0,index).some(p=>{const q=mediaById.get(p.id);return q.instance===m.instance||q.media===m.media})}):unsettled[0];
    if(d&&d.status==="pending"&&d.availableAt<=now&&!ctx.quiet){d.status="claimed";d.worker=command.worker;d.attempts++;d.leaseUntil=Math.min(d.expiresAt,now+30000);delivery={message:clone(e.state.inbox.find(m=>m.id===d.id)),attempt:d.attempts,leaseUntil:d.leaseUntil}}
   }else if(command.kind==="ack"||command.kind==="fail"){
    const d=e.deliveries.find(x=>x.id===command.id);ensure(d,"unknown delivery");
@@ -128,6 +128,7 @@ function transact(pack,previous,command,ctx,transition){
   }else throw Error("unknown host command")
   settleReceipts(e,pack,ctx,now,transition,log)
  }
+ if(delivery){const d=e.deliveries.find(x=>x.id===delivery.message.id);if(d.status!=="claimed")delivery=null}
  e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,log}
 }
 
