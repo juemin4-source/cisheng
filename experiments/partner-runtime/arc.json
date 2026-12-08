@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "facts": [],
+  "scopes": [
+    "work"
+  ],
+  "events": [
+    {
+      "id": "beginning",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "offer",
+          "capability": "bookmark.save",
+          "timeoutMs": 120000,
+          "label": "留个书签",
+          "success": "b",
+          "failure": "f",
+          "decline": "d"
+        },
+        {
+          "id": "b",
+          "type": "say",
+          "next": "c",
+          "lines": [
+            "书签保存好了。"
+          ]
+        },
+        {
+          "id": "c",
+          "type": "advance",
+          "to": "return",
+          "next": "z"
+        },
+        {
+          "id": "f",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "没能保存，稍后再试吧。"
+          ]
+        },
+        {
+          "id": "d",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "好，先不留啦。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "arc": {
+        "id": "project_story",
+        "stage": "beginning"
+      },
+      "trigger": {
+        "kind": "signal",
+        "name": "session.finished"
+      }
+    },
+    {
+      "id": "return",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "next": "b",
+          "lines": [
+            "欢迎回来。"
+          ]
+        },
+        {
+          "id": "b",
+          "type": "advance",
+          "to": null,
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "arc": {
+        "id": "project_story",
+        "stage": "return"
+      },
+      "trigger": {
+        "kind": "signal",
+        "name": "project.resumed"
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "id": "project_story",
+      "scope": "work",
+      "subject": "subject",
+      "stages": [
+        "beginning",
+        "return"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "bookmark.save",
+      "version": 1,
+      "scope": "work",
+      "subject": "subject"
+    }
+  ]
+}
