@@ -23,10 +23,17 @@ function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if
 function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
 function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused"].includes(i.status)){if(next===null||i.dueAt<next)next=i.dueAt}return next}
 
+function calendarMatches(t,day){
+ const date=new Date(day*DAY),month=date.getUTCMonth()+1,dom=date.getUTCDate(),last=new Date(Date.UTC(date.getUTCFullYear(),month,0)).getUTCDate();
+ if(t.rule==="weekly")return t.days.includes(date.getUTCDay());
+ if(t.rule==="monthly")return dom===(t.missing==="last"?Math.min(t.day,last):t.day);
+ if(month!==t.month)return false;
+ return dom===(t.missing==="last"?Math.min(t.day,last):t.day)
+}
 const preparedIndexes=new WeakMap();
 function buildIndex(pack){
  const definitions=new Map(),signals=new Map(),windows=Array.from({length:24},()=>[]);
- for(const d of pack.events){definitions.set(d.id,d);if(d.trigger.kind==="signal"){const name=d.trigger.name;if(!signals.has(name))signals.set(name,[]);signals.get(name).push(d)}if(d.trigger.kind==="window")for(let h=Math.floor(d.trigger.start/60);h<=Math.floor((d.trigger.end-1)/60);h++)windows[h].push(d)}
+ for(const d of pack.events){definitions.set(d.id,d);if(d.trigger.kind==="signal"){const name=d.trigger.name;if(!signals.has(name))signals.set(name,[]);signals.get(name).push(d)}if(["window","calendar"].includes(d.trigger.kind))for(let h=Math.floor(d.trigger.start/60);h<=Math.floor((d.trigger.end-1)/60);h++)windows[h].push(d)}
  return {definitions,signals,windows,assets:new Map((pack.assets??[]).map(a=>[a.id,a])),flags:new Map((pack.flags??[]).map(a=>[a.id,a])),nodes:new Map(pack.events.map(d=>[d.id,new Map(d.nodes.map(n=>[n.id,n]))]))}
 }
 function prepare(input){const p=compile(input);function freeze(o){if(o&&typeof o==="object"){for(const v of Object.values(o))freeze(v);Object.freeze(o)}}freeze(p);preparedIndexes.set(p,buildIndex(p));return p}
@@ -48,13 +55,18 @@ function compile(input){
  check(Array.isArray(pack.flags??[])&&(pack.flags??[]).length<=256,"bad flag registry");
  for(const f of pack.flags??[]){check(object(f)&&key(f.id)&&!flagDefs.has(f.id)&&scopes.has(f.scope)&&["global","subject"].includes(f.subject)&&Array.isArray(f.values)&&f.values.length>=1&&f.values.length<=16&&f.values.every(v=>typeof v==="boolean"||typeof v==="string"&&key(v))&&new Set(f.values).size===f.values.length&&Object.keys(f).every(k=>["id","scope","subject","values"].includes(k)),"bad flag");flagDefs.set(f.id,f)}
  function flagFor(id,d){const f=flagDefs.get(id);check(f&&f.scope===d.scope&&f.subject===d.subject,"flag outside declared scope");return f}
- function cond(c,allowLocal=false,d){check(object(c)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.source==="flag"){const f=flagFor(c.fact,d);check(c.op==="exists"||c.op==="eq"&&declaredFlagValue(f,c.value),"bad flag condition");return}check((c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(scalar(c.value),"invalid literal")}
+ function cond(c,allowLocal=false,d,depth=0){check(object(c)&&depth<=6,"invalid condition depth");if(["all","any","not"].includes(c.op)){if(c.op==="not"){check(object(c.condition),"missing not condition");cond(c.condition,allowLocal,d,depth+1)}else{check(Array.isArray(c.conditions)&&c.conditions.length>=1&&c.conditions.length<=8,"bad composite");for(const sub of c.conditions)cond(sub,allowLocal,d,depth+1)}return}check(["eq","gte","exists","lte","lt","gt","neq"].includes(c.op),"invalid condition");if(c.source==="flag"){const f=flagFor(c.fact,d);check(c.op==="exists"||c.op==="eq"&&declaredFlagValue(f,c.value),"bad flag condition");return}check((c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact),"invalid condition");if(["gte","lte","lt","gt"].includes(c.op))check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(["eq","neq"].includes(c.op))check(scalar(c.value),"invalid literal")}
   for(const d of pack.events){
     check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
     check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
     check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c,false,d));if(d.salience!==undefined){check(Array.isArray(d.salience)&&d.salience.length<=8,"bad salience");for(const x of d.salience){check(object(x)&&whole(x.bonus,1,100),"bad salience bonus");cond(x.condition,false,d)}}if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
-    const t=d.trigger;check(object(t)&&["window","signal","followup"].includes(t.kind),"invalid trigger");
-    if(t.kind==="window")check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
+    const t=d.trigger;check(object(t)&&["window","signal","followup","calendar"].includes(t.kind),"invalid trigger");
+    if(["window","calendar"].includes(t.kind))check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
+    if(t.kind==="calendar"){
+      check(["weekly","monthly","annual"].includes(t.rule),"bad calendar rule");
+      if(t.rule==="weekly")check(Array.isArray(t.days)&&t.days.length>=1&&t.days.length<=7&&new Set(t.days).size===t.days.length&&t.days.every(x=>whole(x,0,6)),"bad weekdays");
+      else{check(["skip","last"].includes(t.missing)&&whole(t.day,1,31),"bad calendar day");if(t.rule==="annual")check(whole(t.month,1,12)&&t.day<=new Date(Date.UTC(2000,t.month,0)).getUTCDate(),"bad annual date")}
+    }
     if(t.kind==="signal")check(key(t.name),"invalid signal");
     check(Array.isArray(d.nodes)&&d.nodes.length>0&&d.nodes.length<=100&&key(d.entry),"invalid graph");
     const nodes=new Map();
@@ -90,7 +102,8 @@ function rand(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed
 
 function dayAt(now,offset){return Math.floor((now+offset*MIN)/DAY)}
 
-function testCondition(c,values){if(!own(values,c.fact)||values[c.fact]===undefined)return false;const v=values[c.fact];if(c.op==="exists")return true;if(c.op==="eq")return v===c.value;return typeof v==="number"&&Number.isFinite(v)&&v>=c.value}
+// Three-valued logic: unknown must stay unknown under NOT.
+function testCondition(c,values){if(!own(values,c.fact)||values[c.fact]===undefined)return c.op==="exists"?false:null;const v=values[c.fact];if(c.op==="exists")return true;if(c.op==="eq")return v===c.value;if(c.op==="neq")return v!==c.value;if(typeof v!=="number"||!Number.isFinite(v))return null;switch(c.op){case "gte":return v>=c.value;case "lte":return v<=c.value;case "gt":return v>c.value;case "lt":return v<c.value;default:return null}}
 
 function transition(pack,previous,input,context){
   check(previous.schema===1&&whole(input.now,previous.now,8640000000000000),"clock moved backwards / invalid time");
@@ -107,7 +120,8 @@ function transition(pack,previous,input,context){
   function indexInstance(i){if(i.startedAt!==null){const k=instKey(i.definition,i.subject);latestStarts.set(k,Math.max(latestStarts.get(k)??-1,i.startedAt))}if(activeStatuses.includes(i.status)){if(!activeBySubject.has(i.subject))activeBySubject.set(i.subject,[]);activeBySubject.get(i.subject).push(i)}}
   for(const i of s.instances)indexInstance(i);
   function flagsFor(d,subject){const out=Object.create(null);for(const f of idx.flags.values()){if(f.scope!==d.scope||f.subject!==d.subject)continue;const k=flagKey(d,subject,f.id);if(own(s.flags,k)&&declaredFlagValue(f,s.flags[k]))out[f.id]=s.flags[k]}return out}
-  function matches(c,d,subject,locals){return testCondition(c,c.source==="flag"?flagsFor(d,subject):conditionValues(c,values(d,subject),locals))}
+  function truth(c,d,subject,locals){if(c.op==="not"){const v=truth(c.condition,d,subject,locals);return v===null?null:!v}if(c.op==="all"||c.op==="any"){let unknown=false;for(const x of c.conditions){const v=truth(x,d,subject,locals);if(c.op==="all"&&v===false)return false;if(c.op==="any"&&v===true)return true;if(v===null)unknown=true}return unknown?null:c.op==="all"}return testCondition(c,c.source==="flag"?flagsFor(d,subject):conditionValues(c,values(d,subject),locals))}
+  function matches(c,d,subject,locals){return truth(c,d,subject,locals)===true}
   if(s.bags)for(const k of Object.keys(s.bags)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.bags[k]}
   if(s.fairness)for(const k of Object.keys(s.fairness)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.fairness[k]}
   const find=id=>s.instances.find(i=>i.id===id);
@@ -164,7 +178,7 @@ function transition(pack,previous,input,context){
       if(!signalIds.has(input.signalId)){s.signals.push(input.signalId);signalIds.add(input.signalId);candidates=(idx.signals.get(input.name)??[]).map(d=>({d,subject:d.subject==="global"?"global":input.subject})).filter(c=>c.subject)}
     }else{
       const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
-      candidates=idx.windows[Math.floor(minute/60)].filter(d=>d.trigger.start<=minute&&minute<d.trigger.end).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!attempts.has(c.attempt))
+      candidates=idx.windows[Math.floor(minute/60)].filter(d=>d.trigger.start<=minute&&minute<d.trigger.end&&(d.trigger.kind!=="calendar"||calendarMatches(d.trigger,day))).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!attempts.has(c.attempt))
     }
     const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,budgetBlocked:false,selected:null};
     candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}return true});
