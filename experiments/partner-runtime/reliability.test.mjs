@@ -1,0 +1,25 @@
+import * as lib from './runtime.mjs';
+import { validateState,envelope,validateEnvelope,transact,migrateEnvelope } from './reliability.mjs';
+function ensure(x,m){if(!x)throw Error(m)}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function reliabilityTests(lib){
+ const out=[];function t(n,f){try{f();out.push(n)}catch(e){throw Error(n+": "+e.message)}}function ok(v){ensure(v,"assert")}function reject(f){let yes=false;try{f()}catch{yes=true}ok(yes)}
+ const now=Date.UTC(2027,0,1,8),ctx={allowedScopes:["daily"],offsetMinutes:0,dailyBudget:5,quiet:false,global:{},subjects:{}};
+ const raw={schema:1,facts:[],scopes:["daily"],assets:[{id:"voice",kind:"voice",version:1}],events:[{id:"scene",version:1,scope:"daily",subject:"global",priority:10,weight:100,cooldownMinutes:0,ttlMinutes:60,conditions:[],trigger:{kind:"signal",name:"go"},entry:"a",nodes:[{id:"a",type:"cue",kind:"voice",asset:"voice",action:"play",next:"b"},{id:"b",type:"say",lines:["hi"],next:"c"},{id:"c",type:"choice",options:[{id:"yes",label:"继续",next:"z"},{id:"no",label:"结束",next:"z"}]},{id:"z",type:"end"}]}]};
+ const pack=lib.prepare(raw),empty=()=>envelope(pack,lib.initial()),call=(e,cmd,c=ctx,p=pack)=>transact(p,e,{expectedRevision:e.revision,now,...cmd},c,lib.transition);
+ const start=()=>call(empty(),{kind:"engine",input:{kind:"signal",name:"go",signalId:"1"}}).envelope;
+ t("legacy snapshot round trip",()=>ok(validateState(pack,clone(start().state))));
+ t("corrupt header, duplicate instance, missing parent, invalid choice rejected",()=>{for(const mutate of [s=>s.seed=-1,s=>s.instances.push(clone(s.instances[0])),s=>s.instances[0].parent="i2",s=>s.inbox.pop(),s=>s.instances[0].status="running"]){let s=clone(start().state);mutate(s);reject(()=>validateState(pack,s))}});
+ t("corrupt shuffle or flag key rejected",()=>{let s=start().state;s.bags={"bad":{remaining:[],last:0}};reject(()=>validateState(pack,s));s=start().state;s.flags={"bad":true};reject(()=>validateState(pack,s))});
+ t("atomic output import and old output not re-enqueued",()=>{let e=start();ok(e.deliveries.length===1&&e.importedThrough===3);e=call(e,{kind:"engine",input:{kind:"tick"}}).envelope;ok(e.deliveries.length===1);ok(envelope(pack,e.state).deliveries.length===0)});
+ t("optimistic concurrency rejection",()=>{const e=start();reject(()=>transact(pack,e,{kind:"claim",worker:"a",now,expectedRevision:0},ctx,lib.transition))});
+ t("claim then ack after restart",()=>{let r=call(start(),{kind:"claim",worker:"a"});ok(r.delivery.attempt===1);let e=call(clone(r.envelope),{kind:"ack",worker:"a",id:r.delivery.message.id,attempt:1,now:now+1}).envelope;ok(e.deliveries[0].status==="acked");ok(call(e,{kind:"claim",worker:"b",now:now+2}).delivery===null)});
+ t("lease timeout and retry rejects stale attempt",()=>{let r=call(start(),{kind:"claim",worker:"a"});let q=call(r.envelope,{kind:"claim",worker:"b",now:now+30000});ok(q.delivery.attempt===2);reject(()=>call(q.envelope,{kind:"ack",worker:"a",id:r.delivery.message.id,attempt:1,now:now+30001}));ok(call(q.envelope,{kind:"ack",worker:"b",id:q.delivery.message.id,attempt:2,now:now+30001}).envelope.deliveries[0].status==="acked")});
+ t("fail backs off, quiet defers",()=>{let r=call(start(),{kind:"claim",worker:"a"});let e=call(r.envelope,{kind:"fail",worker:"a",id:r.delivery.message.id,attempt:1}).envelope;ok(call(e,{kind:"claim",worker:"b",now:now+999}).delivery===null);ok(call(e,{kind:"claim",worker:"b",now:now+1000},{...ctx,quiet:true}).delivery===null);ok(call(e,{kind:"claim",worker:"b",now:now+1000}).delivery.attempt===2)});
+ t("permission revoke or expiry skips unclaimed media",()=>{let r=call(start(),{kind:"claim",worker:"a"},{...ctx,allowedScopes:[]});ok(r.delivery===null&&r.envelope.deliveries[0].status==="skipped");r=call(start(),{kind:"claim",worker:"a",now:now+300000});ok(r.delivery===null&&r.envelope.deliveries[0].status==="skipped")});
+ t("cancel chain skips pending cues",()=>{let e=call(start(),{kind:"engine",input:{kind:"cancel",instance:"i1"}}).envelope;ok(e.deliveries[0].status==="skipped")});
+ t("compatible explicit upgrade preserves choice and stable receipt",()=>{const n=clone(raw);n.events[0].version=2;n.events[0].nodes[1].lines=["changed previous line"];const p=lib.prepare(n),r=migrateEnvelope(pack,p,start(),[{id:"scene",from:1,to:2}],()=>true);ok(r.report.preserved[0]==="i1"&&r.envelope.deliveries[0].status==="skipped");const e=call(r.envelope,{kind:"engine",input:{kind:"choose",instance:"i1",choiceId:"i1:c:choice",option:"yes"}},ctx,p).envelope;ok(e.state.instances[0].status==="done")});
+ t("incompatible choice upgrade cancels, absent explicit rule cancels",()=>{const n=clone(raw);n.events[0].version=2;n.events[0].nodes[2].options[0].label="不同";let p=lib.prepare(n);ok(migrateEnvelope(pack,p,start(),[{id:"scene",from:1,to:2}],()=>true).report.cancelled.length===1);n.events[0].nodes[2].options[0].label="继续";p=lib.prepare(n);ok(migrateEnvelope(pack,p,start(),[],()=>true).report.cancelled.length===1)});
+ return out
+}
+for(const n of reliabilityTests(lib))console.log('PASS',n);
