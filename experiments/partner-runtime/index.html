@@ -7,28 +7,29 @@
 <main><h1>伙伴事件实验室</h1><div class="muted">独立原型 · 虚拟时钟 · 无真实生活数据 · 不发送系统通知</div>
 <section><div id="clock"></div><div class="row" id="time"></div><div class="row"><button id="tick" class="primary">扫描当前时刻</button><button id="reload">从存档重载</button><button id="reset">重置演示</button><button id="test">运行回归测试</button></div><div id="error" role="status"></div></section>
 <div class="grid"><div>
-<section><h2>生活事实与偏好</h2><div class="row"><label><input type="checkbox" id="quiet">免打扰</label><label><input type="checkbox" id="daily" checked>日常权限</label><label><input type="checkbox" id="work" checked>工作权限</label><label>每日预算<input type="number" id="budget" min="0" max="50" value="4"></label></div>
-<div class="row"><label>项目<select id="subject"><option value="a">A · 游戏开发</option><option value="b">B · 绘画</option></select></label><label>投入分钟<input id="minutes" type="number" min="0" max="1440" value="90"></label><label><input type="checkbox" id="active" checked>项目进行中</label></div><button id="commit">更新事实</button><button id="finish" class="primary">结束计时 · 发送业务事件</button></section>
+<section><h2>生活事实与偏好</h2><div class="row"><label><input type="checkbox" id="quiet">免打扰</label><label><input type="checkbox" id="daily" checked>日常权限</label><label><input type="checkbox" id="work" checked>工作权限</label><label><input type="checkbox" id="balanced">情境匹配与公平补偿</label><label>每日预算<input type="number" id="budget" min="0" max="50" value="4"></label></div>
+<div class="row"><label>项目<select id="subject"><option value="a">A · 游戏开发</option><option value="b">B · 绘画</option></select></label><label>投入分钟<input id="minutes" type="number" min="0" max="1440" value="90"></label><label><input type="checkbox" id="active" checked>项目进行中</label></div><button id="commit">更新事实</button><button id="finish" class="primary">结束计时 · 发送业务事件</button><button id="resumeproject">重新开始项目</button></section>
 <section><h2>事件实例</h2><div class="scroll"><table><thead><tr><th>ID / 剧本</th><th>主体</th><th>状态</th><th>时间 / 操作</th></tr></thead><tbody id="instances"></tbody></table></div></section>
 <section><h2>调度日志</h2><pre id="log"></pre></section></div>
-<div><section><h2>伙伴消息</h2><div id="inbox" class="scroll"></div></section><section><h2>文本剧本工作台</h2><small>修改已有事件时，请增加 @version；首次写入默认版本 1。</small><textarea id="story" aria-label="文本剧本" style="width:100%;height:320px;font:13px monospace"></textarea><div class="row"><button id="storycheck">仅编译与检查</button><button id="storyload" class="primary">编译并加载</button><button id="storyreset">还原基础剧本</button><button id="performancedemo">载入演出示例文本</button><button id="exportpack">导出当前 JSON</button></div><pre id="authorreport"></pre></section><section><h2>事件定义包</h2><textarea id="pack" style="width:100%;height:180px;font:12px monospace"></textarea><button id="validate">校验并加载</button><small>已有实例使用不同版本时会在下次扫描安全取消。更改剧本须增加版本号；实验环境不会自动迁移。</small></section></div></div>
+<div><section><h2>伙伴消息</h2><div id="inbox" class="scroll"></div></section><section><h2>文本剧本工作台</h2><small>修改已有事件时，请增加 @version；首次写入默认版本 1。</small><textarea id="story" aria-label="文本剧本" style="width:100%;height:320px;font:13px monospace"></textarea><div class="row"><button id="storycheck">仅编译与检查</button><button id="storyload" class="primary">编译并加载</button><button id="storyreset">还原基础剧本</button><button id="performancedemo">载入演出示例文本</button><button id="deepdemo">载入长期伏笔示例</button><button id="exportpack">导出当前 JSON</button></div><pre id="authorreport"></pre></section><section><h2>事件定义包</h2><textarea id="pack" style="width:100%;height:180px;font:12px monospace"></textarea><button id="validate">校验并加载</button><small>已有实例使用不同版本时会在下次扫描安全取消。更改剧本须增加版本号；实验环境不会自动迁移。</small></section></div></div>
 </main>
 <script type="module">
-import {compile,initial,transition,runTests} from "./runtime.mjs";
+import {compile,prepare,initial,transition,runTests} from "./runtime.mjs";
 import {compileScript,inspectPack,checkUpgrade} from "./authoring.mjs";
 const $=id=>document.getElementById(id), MIN=60000, START=Date.UTC(2027,0,1,7,0);
 const storageKey="cisheng-partner-lab-v1";
 const [seedPack,seedStory]=await Promise.all([fetch("./events.json").then(r=>{if(!r.ok)throw Error("读取事件包失败");return r.json()}),fetch("./events.story").then(r=>{if(!r.ok)throw Error("读取文本剧本失败");return r.text()})]);
 const performanceStory=await fetch("./performance.story").then(r=>{if(!r.ok)throw Error("读取演出示例失败");return r.text()});
-let pack=compile(seedPack), state=initial(), now=START, signalSeq=0, logs=[];
+const deepStory=await fetch("./longterm.story").then(r=>{if(!r.ok)throw Error("读取长期伏笔示例失败");return r.text()});
+let pack=prepare(seedPack), state=initial(), now=START, signalSeq=0, logs=[];
 let context={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,debug:true,silenceWeight:0,global:{},subjects:{a:{title:"游戏开发",minutes:90,active:true},b:{title:"绘画",minutes:80,active:true}}};
 function add(parent,tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n}
 function button(parent,text,fn){const b=add(parent,"button",text);b.onclick=()=>safe(fn);return b}
 function safe(fn){try{$("error").textContent="";fn();render()}catch(e){$("error").textContent=e.message;render()}}
 function save(){localStorage.setItem(storageKey,JSON.stringify({state,now,signalSeq,context,logs,pack}))}
-function syncInputs(){ $("quiet").checked=context.quiet;$("daily").checked=context.allowedScopes.includes("daily");$("work").checked=context.allowedScopes.includes("work");$("budget").value=context.dailyBudget;showSubject();$("pack").value=JSON.stringify(pack,null,2)}
+function syncInputs(){ $("quiet").checked=context.quiet;$("daily").checked=context.allowedScopes.includes("daily");$("work").checked=context.allowedScopes.includes("work");$("budget").value=context.dailyBudget;$("balanced").checked=context.selectionPolicy==="balanced";showSubject();$("pack").value=JSON.stringify(pack,null,2)}
 function showSubject(){const p=context.subjects[$("subject").value];$("minutes").value=p.minutes;$("active").checked=p.active}
-function readInputs(){context.quiet=$("quiet").checked;context.allowedScopes=["daily","work"].filter(x=>$(x).checked);context.dailyBudget=Number($("budget").value);context.subjects[$("subject").value]={title:$("subject").selectedOptions[0].textContent.slice(4).trim(),minutes:Number($("minutes").value),active:$("active").checked}}
+function readInputs(){context.quiet=$("quiet").checked;context.allowedScopes=["daily","work"].filter(x=>$(x).checked);context.dailyBudget=Number($("budget").value);context.selectionPolicy=$("balanced").checked?"balanced":"legacy";context.subjects[$("subject").value]={title:$("subject").selectedOptions[0].textContent.slice(4).trim(),minutes:Number($("minutes").value),active:$("active").checked}}
 function step(input){const result=transition(pack,state,{now,...input},context);state=result.state;logs=[...result.log,...logs].slice(0,50);save()}
 function render(){
   $("clock").textContent=new Date(now).toISOString().replace("T"," ").slice(0,19)+" UTC（模拟）";
@@ -40,16 +41,18 @@ for(const [label,delta] of [["＋1秒",1/60],["＋2秒",2/60],["＋1分钟",1],[
 $("tick").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
 $("commit").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
 $("finish").onclick=()=>safe(()=>{readInputs();step({kind:"signal",name:"session.finished",signalId:"demo-"+(++signalSeq),subject:$("subject").value})});
+$("resumeproject").onclick=()=>safe(()=>{readInputs();step({kind:"signal",name:"project.resumed",signalId:"demo-"+(++signalSeq),subject:$("subject").value})});
 $("subject").onchange=showSubject;
-$("reload").onclick=()=>safe(()=>{const raw=localStorage.getItem(storageKey);if(!raw)throw Error("暂无存档");const x=JSON.parse(raw);pack=compile(x.pack);state=x.state;now=x.now;signalSeq=x.signalSeq;context=x.context;logs=x.logs;syncInputs();step({kind:"tick"})});
+$("reload").onclick=()=>safe(()=>{const raw=localStorage.getItem(storageKey);if(!raw)throw Error("暂无存档");const x=JSON.parse(raw);pack=prepare(x.pack);state=x.state;now=x.now;signalSeq=x.signalSeq;context=x.context;logs=x.logs;syncInputs();step({kind:"tick"})});
 $("reset").onclick=()=>safe(()=>{state=initial();now=START;signalSeq=0;logs=[];save()});
 $("test").onclick=()=>safe(()=>{logs=[{event:"regression",passed:runTests().length},...logs]});
-function loadPack(next){checkUpgrade(pack,next);const report=inspectPack(next);if(report.orphanFollowups.length)throw Error("未引用的回访："+report.orphanFollowups.join(", "));const result=transition(next,state,{now,kind:"tick"},context);pack=next;state=result.state;logs=[...result.log,...logs].slice(0,50);save();syncInputs()}
+function loadPack(next){next=prepare(next);checkUpgrade(pack,next);const report=inspectPack(next);if(report.orphanFollowups.length)throw Error("未引用的回访："+report.orphanFollowups.join(", "));const result=transition(next,state,{now,kind:"tick"},context);pack=next;state=result.state;logs=[...result.log,...logs].slice(0,50);save();syncInputs()}
 function showReport(p){const r=inspectPack(p);$("authorreport").textContent="事件 "+r.events+" · 节点 "+r.nodes+" · 台词 "+r.lines+" · 选项 "+r.options+"\n"+r.perEvent.map(x=>x.id+" v"+x.version+" / "+x.trigger+" / "+x.nodes+" 节点").join("\n")+(r.orphanFollowups.length?"\n未引用回访："+r.orphanFollowups.join(", "):"")}
 $("storycheck").onclick=()=>safe(()=>{const p=compileScript($("story").value);showReport(p);checkUpgrade(pack,p)});
 $("storyload").onclick=()=>safe(()=>{const p=compileScript($("story").value);showReport(p);loadPack(p)});
 $("storyreset").onclick=()=>safe(()=>{$("story").value=seedStory});
 $("performancedemo").onclick=()=>safe(()=>{$("story").value=performanceStory});
+$("deepdemo").onclick=()=>safe(()=>{$("story").value=deepStory});
 $("exportpack").onclick=()=>safe(()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="events.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $("validate").onclick=()=>safe(()=>loadPack(compile(JSON.parse($("pack").value))));
 $("story").value=seedStory;syncInputs();render();
