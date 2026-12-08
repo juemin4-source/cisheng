@@ -92,7 +92,7 @@ function transition(pack,previous,input,context){
   if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
   else if(input.kind==="choose"){
     const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
-    const node=d.nodes.find(n=>n.id===i.node);const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
+    const node=d.nodes.find(n=>n.id===i.node);check(input.choiceId===i.id+":"+i.node+":choice","stale choice");const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
     i.answer=option.id;i.node=option.next;run(i,d)
   } else if(input.kind==="tick"||input.kind==="signal"){
     // Due followups outrank new optional events. Never accumulate expired windows.
@@ -139,7 +139,7 @@ function runTests(){
   const pack=compile(samplePack()),ctx={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{minutes:90,active:true},b:{minutes:80,active:true}}};
   const base=Date.UTC(2027,0,1), at=(h,m=0,d=0)=>base+(d*1440+h*60+m)*MIN;
   const tick=(s,now,c=ctx)=>transition(pack,s,{kind:"tick",now},c).state;
-  const choose=(s,id,option,now,c=ctx)=>transition(pack,s,{kind:"choose",instance:id,option,now},c).state;
+  const choose=(s,id,option,now,c=ctx)=>transition(pack,s,{kind:"choose",instance:id,choiceId:id+":"+s.instances.find(i=>i.id===id)?.node+":choice",option,now},c).state;
   const signal=(s,id,subject,now,c=ctx)=>transition(pack,s,{kind:"signal",name:"session.finished",signalId:id,subject,now},c).state;
   const assert=(v,m)=>check(v,m), throws=(fn)=>{let failed=false;try{fn()}catch{failed=true}assert(failed,"expected rejection")};
   const tests=[];
@@ -162,6 +162,7 @@ function runTests(){
   test("clock regression and invalid choice leave previous unchanged",()=>{let s=tick(initial(),at(12));let before=JSON.stringify(s);throws(()=>tick(s,at(11)));throws(()=>choose(s,s.instances[0].id,"bad",at(12,1)));assert(JSON.stringify(s)===before,"mutated")});
   test("repeat choice rejected",()=>{let s=tick(initial(),at(12));let id=s.instances[0].id;s=choose(s,id,"yes",at(12,1));throws(()=>choose(s,id,"yes",at(12,2)));assert(s.instances.length===2,"duplicate child")});
   test("cooldown across days",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"no",at(12,1));s=tick(s,at(12,0,1));assert(s.instances.length===1,"cooldown")});
+  test("stale choice cannot answer a later choice with same option ID",()=>{const p=samplePack();const d=p.events.find(x=>x.id==="lunch");d.nodes=[{id:"a",type:"choice",options:[{id:"yes",label:"下一步",next:"b"},{id:"no",label:"结束",next:"z"}]},{id:"b",type:"choice",options:[{id:"yes",label:"确认",next:"z"},{id:"no",label:"结束",next:"z"}]},{id:"z",type:"end"}];const compiled=compile(p);let s=transition(compiled,initial(),{kind:"tick",now:at(12)},ctx).state;const id=s.instances[0].id;const first=s.inbox[0].id;s=transition(compiled,s,{kind:"choose",instance:id,choiceId:first,option:"yes",now:at(12,1)},ctx).state;throws(()=>transition(compiled,s,{kind:"choose",instance:id,choiceId:first,option:"yes",now:at(12,2)},ctx));assert(s.instances[0].status==="waiting"&&s.instances[0].node==="b","stale choice advanced");s=transition(compiled,s,{kind:"choose",instance:id,choiceId:id+":b:choice",option:"yes",now:at(12,2)},ctx).state;assert(s.instances[0].status==="done","new choice failed")});
   return tests
 }
 
