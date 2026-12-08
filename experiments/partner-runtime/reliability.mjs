@@ -16,7 +16,7 @@ function scalar(x){return x===null||typeof x==="boolean"||typeof x==="number"&&N
 function canonical(x){return JSON.stringify(sort(x));function sort(v){return Array.isArray(v)?v.map(sort):obj(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v}}
 
 function validateState(pack,s){
- const MAX=8640000000000000,active=new Set(["scheduled","paused","waiting","awaiting"]),statuses=new Set([...active,"done","cancelled"]),defs=new Map(pack.events.map(d=>[d.id,d]));
+ const MAX=8640000000000000,active=new Set(["scheduled","paused","waiting","awaiting","offered","action_pending"]),statuses=new Set([...active,"done","cancelled"]),defs=new Map(pack.events.map(d=>[d.id,d]));
  ensure(obj(s)&&s.schema===1&&int(s.revision)&&int(s.now,0,MAX)&&int(s.seed,0,4294967295)&&int(s.seq),"invalid snapshot header");
  for(const k of ["instances","inbox","attempts","signals","starts"])ensure(Array.isArray(s[k]),"invalid array "+k);
  const inst=new Map(),out=new Map();
@@ -30,12 +30,16 @@ function validateState(pack,s){
  }
  for(const i of inst.values())if(i.parent!==null){const p=inst.get(i.parent);ensure(p&&p.subject===i.subject,"missing or mismatched parent")}
  for(const m of s.inbox){
-  ensure(obj(m)&&inst.has(m.instance)&&typeof m.id==="string"&&m.id.startsWith(m.instance+":")&&!out.has(m.id)&&int(m.at,0,s.now)&&["say","choice","cue"].includes(m.kind)&&m.id.endsWith(":"+m.kind),"invalid output identity");
+  ensure(obj(m)&&inst.has(m.instance)&&typeof m.id==="string"&&m.id.startsWith(m.instance+":")&&!out.has(m.id)&&int(m.at,0,s.now)&&["say","choice","cue","offer"].includes(m.kind)&&m.id.endsWith(":"+m.kind),"invalid output identity");
   if(m.kind==="say")ensure(typeof m.text==="string"&&m.text.length<=4000,"invalid text");
   if(m.kind==="choice")ensure(Array.isArray(m.options)&&m.options.length>=2&&m.options.length<=8&&new Set(m.options.map(o=>o.id)).size===m.options.length&&m.options.every(o=>obj(o)&&atom(o.id)&&typeof o.label==="string"&&o.label.length<=100),"invalid choice output");
   if(m.kind==="cue")ensure(atom(m.asset)&&int(m.assetVersion,1,999999)&&["image","animation","voice","music"].includes(m.media)&&(["image","animation"].includes(m.media)?["show","hide"]:["play","stop"]).includes(m.action),"invalid cue");
   out.set(m.id,m)
  }
+ for(const i of inst.values())if(["offered","action_pending"].includes(i.status)){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),w=i.action,m=out.get(i.id+":"+i.node+":offer");ensure(n?.type==="offer"&&obj(w)&&m&&w.id===m.id&&w.capability===n.capability&&m.capability===w.capability&&w.version===m.capabilityVersion&&int(w.deadline,m.at,i.expiresAt),"invalid action state")}
+ for(const i of inst.values())if(!["offered","action_pending"].includes(i.status))ensure(i.action===undefined,"orphan action");
+ if(s.arcs!==undefined){ensure(obj(s.arcs),"invalid arcs");for(const [k,x] of Object.entries(s.arcs)){const d=(pack.arcs??[]).find(a=>a.id===x.id);ensure(obj(x)&&k===JSON.stringify([x.id,x.subject])&&atom(x.id)&&atom(x.subject)&&atom(x.stage)&&int(x.generation,1)&&int(x.updatedAt,0,s.now)&&["active","paused","completed","abandoned"].includes(x.status),"invalid arc");if(d)ensure(d.stages.includes(x.stage)&&(d.subject!=="global"||x.subject==="global"),"invalid arc stage")}}
+ for(const i of inst.values())if(active.has(i.status)){const d=defs.get(i.definition);if(d.arc){const x=s.arcs?.[JSON.stringify([d.arc.id,i.subject])];ensure(x?.status==="active"&&x.stage===d.arc.stage&&x.generation===i.arcGeneration,"invalid active arc instance")}}
  for(const i of inst.values())if(i.status==="awaiting"){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),m=out.get(i.id+":"+i.node+":cue"),w=i.awaitReceipt;ensure(n?.type==="cue"&&n.await&&obj(w)&&w.id===m?.id&&w.deadline===m.awaitUntil&&int(w.deadline,m.at,i.expiresAt)&&w.success===n.next&&w.failure===n.await.failure,"invalid awaiting receipt")}
  for(const i of inst.values())if(i.status!=="awaiting")ensure(i.awaitReceipt===undefined,"orphan awaiting receipt");
  if(s.directorHistory!==undefined){ensure(Array.isArray(s.directorHistory)&&s.directorHistory.length<=1200,"bad director history");let last=-1;for(const x of s.directorHistory){ensure(obj(x)&&int(x.at,last,s.now)&&atom(x.definition)&&atom(x.topic)&&["chat","letter","voice","call","scene"].includes(x.channel)&&int(x.cost,1,10)&&int(x.interrupt,0,3),"bad director history item");last=x.at}}
@@ -102,12 +106,21 @@ function settleReceipts(e,pack,ctx,now,transition,log){
 function transact(pack,previous,command,ctx,transition){
  validateEnvelope(pack,previous);ensure(obj(command)&&int(command.expectedRevision)&&command.expectedRevision===previous.revision,"revision conflict");ensure(int(command.now,previous.state.now,8640000000000000),"invalid host time");
  ensure(obj(ctx)&&Array.isArray(ctx.allowedScopes),"invalid host context");
- const e=clone(previous),now=command.now;let delivery=null,log=[];if(ctx.occupiedMedia!==undefined)ensure(Array.isArray(ctx.occupiedMedia)&&ctx.occupiedMedia.every(x=>["image","animation","voice","music"].includes(x)),"bad occupied media");
+ const e=clone(previous),now=command.now;let delivery=null,actionIntent=null,log=[];if(ctx.occupiedMedia!==undefined)ensure(Array.isArray(ctx.occupiedMedia)&&ctx.occupiedMedia.every(x=>["image","animation","voice","music"].includes(x)),"bad occupied media");
  if(command.kind==="engine"){
-  ensure(command.input?.kind!=="receipt","receipt is host-only");
+  ensure(!["receipt","action_result","action_decision"].includes(command.input?.kind),"receipt/action is host-only");
   // Resolve earlier acknowledged media before tick timeout; explicit cancellation must win.
   if(command.input?.kind==="tick"){reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)}
   const r=transition(pack,e.state,{...command.input,now},ctx);e.state=r.state;log.push(...r.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)
+ }else if(command.kind==="confirm_action"||command.kind==="complete_action"){
+  const i=e.state.instances.find(x=>x.id===command.instance);
+  ensure(i&&i.action?.id===command.actionId,"unknown action");
+  const d=pack.events.find(x=>x.id===i.definition),cap=(pack.capabilities??[]).find(x=>x.id===i.action.capability);
+  ensure(d&&cap&&ctx.allowedScopes.includes(d.scope)&&(ctx.capabilities??[]).some(x=>x.id===cap.id&&x.version===cap.version),"capability unavailable");
+  const input=command.kind==="confirm_action"?{kind:"action_decision",accept:command.accept}:{kind:"action_result",success:command.success};
+  const result=transition(pack,e.state,{...input,instance:i.id,actionId:command.actionId,now},ctx);e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);
+  const updated=e.state.instances.find(x=>x.id===i.id);
+  if(command.kind==="confirm_action"&&command.accept===true&&updated.status==="action_pending")actionIntent={id:updated.action.id,capability:cap.id,version:cap.version,subject:i.subject,scope:d.scope,deadline:updated.action.deadline};
  }else{
   // Host actions do not implicitly tick the narrative, but advance its monotonic clock.
   e.state.now=now;reconcileDeliveries(e,pack,ctx,now);
@@ -129,12 +142,12 @@ function transact(pack,previous,command,ctx,transition){
   settleReceipts(e,pack,ctx,now,transition,log)
  }
  if(delivery){const d=e.deliveries.find(x=>x.id===delivery.message.id);if(d.status!=="claimed")delivery=null}
- e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,log}
+ e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,actionIntent,log}
 }
 
 function reachable(d,entry){
  const nodes=new Map(d.nodes.map(n=>[n.id,n])),seen=new Set(),stack=[entry];
- while(stack.length){const id=stack.pop();if(seen.has(id))continue;const n=nodes.get(id);ensure(n,"missing continuation");seen.add(id);if(n.type==="choice")stack.push(...n.options.map(o=>o.next));else if(n.type==="branch")stack.push(n.yes,n.no);else if(n.type==="random")stack.push(...n.paths.map(p=>p.next));else if(n.type==="cue"&&n.await)stack.push(n.next,n.await.failure);else if(n.type!=="end")stack.push(n.next)}
+ while(stack.length){const id=stack.pop();if(seen.has(id))continue;const n=nodes.get(id);ensure(n,"missing continuation");seen.add(id);if(n.type==="choice")stack.push(...n.options.map(o=>o.next));else if(n.type==="branch")stack.push(n.yes,n.no);else if(n.type==="random")stack.push(...n.paths.map(p=>p.next));else if(n.type==="offer")stack.push(n.success,n.failure,n.decline);else if(n.type==="cue"&&n.await)stack.push(n.next,n.await.failure);else if(n.type!=="end")stack.push(n.next)}
  return [...seen].sort().map(id=>nodes.get(id))
 }
 
@@ -143,11 +156,11 @@ function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
  ensure(Array.isArray(requests)&&requests.length<=5000,"invalid migration requests");
  const oldDefs=new Map(oldPack.events.map(d=>[d.id,d])),newDefs=new Map(newPack.events.map(d=>[d.id,d])),rules=new Map();
  for(const r of requests){ensure(obj(r)&&atom(r.id)&&int(r.from,1,999999)&&int(r.to,r.from+1,999999)&&!rules.has(r.id)&&oldDefs.get(r.id)?.version===r.from&&newDefs.get(r.id)?.version===r.to,"invalid migration rule");rules.set(r.id,r)}
- const e=clone(previous),report={preserved:[],cancelled:[]},active=new Set(["scheduled","waiting","paused","awaiting"]);
+ const e=clone(previous),report={preserved:[],cancelled:[]},active=new Set(["scheduled","waiting","paused","awaiting","offered","action_pending"]);
  const oldAssets=new Map((oldPack.assets??[]).map(a=>[a.id,a])),newAssets=new Map((newPack.assets??[]).map(a=>[a.id,a]));
  function compatible(i,a,b){
-  if(!rules.has(i.definition)||!b||i.status==="awaiting")return false;
-  for(const k of ["scope","subject","conditions","trigger","ttlMinutes","mutex"])if(canonical(a[k])!==canonical(b[k]))return false;
+  if(!rules.has(i.definition)||!b||["awaiting","offered","action_pending"].includes(i.status))return false;
+  for(const k of ["scope","subject","conditions","trigger","ttlMinutes","mutex","arc"])if(canonical(a[k])!==canonical(b[k]))return false;
   if(i.status==="scheduled"&&i.node!==b.entry)return false;
   let nodes;try{nodes=reachable(a,i.node);if(canonical(nodes)!==canonical(reachable(b,i.node)))return false}catch{return false}
   for(const n of nodes){if(n.type==="cue"&&canonical(oldAssets.get(n.asset))!==canonical(newAssets.get(n.asset)))return false;if(n.type==="schedule"&&canonical(oldDefs.get(n.event))!==canonical(newDefs.get(n.event)))return false}
@@ -155,10 +168,10 @@ function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
  }
  const cancelled=new Set();
  for(const i of e.state.instances.slice().sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))){
-  if(cancelled.has(i.parent)){cancelled.add(i.id);if(active.has(i.status)){i.status="cancelled";delete i.awaitReceipt;i.reason="upgrade";report.cancelled.push(i.id)}continue}
+  if(cancelled.has(i.parent)){cancelled.add(i.id);if(active.has(i.status)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason="upgrade";report.cancelled.push(i.id)}continue}
   if(!active.has(i.status))continue;
   const a=oldDefs.get(i.definition),b=newDefs.get(i.definition);
-  if(!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";delete i.awaitReceipt;i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
+  if(!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
   else if(a.version!==b.version){i.version=b.version;report.preserved.push(i.id)}
  }
  // Do not play old pending cues after a definition was updated, even when the continuation is safe.
