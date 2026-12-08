@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "facts": [
+    "active",
+    "title"
+  ],
+  "scopes": [
+    "work"
+  ],
+  "events": [
+    {
+      "id": "remember",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [
+        {
+          "fact": "active",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "choice",
+          "options": [
+            {
+              "id": "yes",
+              "label": "留个书签",
+              "next": "b"
+            },
+            {
+              "id": "no",
+              "label": "不用啦",
+              "next": "z"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "type": "mark",
+          "flag": "bookmark",
+          "value": "left",
+          "next": "c"
+        },
+        {
+          "id": "c",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "好，我记得了。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "signal",
+        "name": "session.finished"
+      }
+    },
+    {
+      "id": "recall",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [
+        {
+          "fact": "bookmark",
+          "op": "eq",
+          "source": "flag",
+          "value": "left"
+        }
+      ],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "next": "b",
+          "lines": [
+            "书签还在。今天继续{{fact.title|这个项目}}吧。",
+            "回来啦，之前的书签替你收着。",
+            "那么，继续上次的故事。"
+          ],
+          "selection": "shuffle"
+        },
+        {
+          "id": "b",
+          "type": "mark",
+          "flag": "bookmark",
+          "clear": true,
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "signal",
+        "name": "project.resumed"
+      },
+      "salience": [
+        {
+          "bonus": 50,
+          "condition": {
+            "fact": "active",
+            "op": "eq",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "id": "bookmark",
+      "scope": "work",
+      "subject": "subject",
+      "values": [
+        "left"
+      ]
+    }
+  ]
+}
