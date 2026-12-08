@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "facts": [
+    "active",
+    "minutes",
+    "weekend"
+  ],
+  "scopes": [
+    "daily"
+  ],
+  "events": [
+    {
+      "id": "anniversary",
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [
+        {
+          "op": "all",
+          "conditions": [
+            {
+              "fact": "minutes",
+              "op": "gte",
+              "value": 60
+            },
+            {
+              "op": "any",
+              "conditions": [
+                {
+                  "fact": "active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "weekend",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "branch",
+          "condition": {
+            "op": "not",
+            "condition": {
+              "fact": "active",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "yes": "b",
+          "no": "z"
+        },
+        {
+          "id": "b",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "今天也值得留个纪念。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "calendar",
+        "rule": "annual",
+        "month": 2,
+        "day": 29,
+        "missing": "last",
+        "start": 480,
+        "end": 600
+      }
+    },
+    {
+      "id": "weekend",
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "下午好。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "calendar",
+        "rule": "weekly",
+        "days": [
+          0,
+          6
+        ],
+        "start": 840,
+        "end": 1020
+      }
+    },
+    {
+      "id": "month_end",
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "这个月快结束啦。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "calendar",
+        "rule": "monthly",
+        "day": 31,
+        "missing": "last",
+        "start": 1080,
+        "end": 1200
+      }
+    }
+  ]
+}
