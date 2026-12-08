@@ -25,6 +25,9 @@ function arcActionTests(lib,host,compiler,demo){
  test("offer expiry takes fallback and cannot confirm",()=>{const e=engine(offer(),{kind:"tick"},now+120000);ok(e.state.instances[0].status==="done"&&arc(e).stage==="beginning");reject(()=>confirm(e))});
  test("invalid advance / capability registry mutation rejected",()=>{reject(()=>compiler.compileScript(demo.replace("advance return","advance beginning")));const q=JSON.parse(JSON.stringify(p));q.capabilities[0].version=2;reject(()=>compiler.checkUpgrade(p,q))});
  test("corrupt action snapshot rejected",()=>{const e=offer();e.state.instances[0].action.id="bad";reject(()=>host.validateEnvelope(p,e))});
+ test("confirmed action expiry remains unknown, late success reconciles without advancing arc",()=>{let e=confirm(offer()).envelope;e=engine(e,{kind:"tick"},now+120000);ok(e.state.instances[0].status==="cancelled"&&e.actionReceipts[0].status==="unknown"&&e.state.inbox.length===1);e=complete(e,true,now+120001);ok(e.actionReceipts[0].status==="succeeded"&&arc(e).stage==="beginning"&&e.state.inbox.length===1);e=complete(e,true,now+120002);reject(()=>complete(e,false,now+120003))});
+ test("cancelled confirmed intent reconciles independently",()=>{let e=control(confirm(offer()).envelope,"pause");ok(e.actionReceipts[0].status==="unknown");e=complete(e,false);ok(e.actionReceipts[0].status==="failed"&&arc(e).status==="paused")});
+ test("commit failure does not return action intent",()=>{let saved=offer();const store={load:()=>JSON.parse(JSON.stringify(saved)),compareAndSwap:()=>false};reject(()=>host.commitCommand(store,p,{kind:"confirm_action",instance:"i1",actionId:"i1:a:offer",accept:true,expectedRevision:saved.revision,now},ctx,lib.transition));ok(saved.state.instances[0].status==="offered"&&!saved.actionReceipts)});
  return out
 }
 for(const n of arcActionTests(lib,host,compiler,readFileSync(new URL('./arc.story',import.meta.url),'utf8')))console.log('PASS',n);
