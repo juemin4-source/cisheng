@@ -68,7 +68,7 @@ function reconcileDeliveries(e,pack,ctx,now){
   if(["acked","skipped","failed"].includes(d.status))continue;
   const i=inst.get(messages.get(d.id).instance),def=defs.get(i.definition);
   const allowed=def&&def.version===i.version&&ctx.allowedScopes.includes(def.scope)&&(def.subject==="global"||own(ctx.subjects,i.subject)&&obj(ctx.subjects[i.subject]));
-  if(!allowed||i.status==="cancelled"||now>=d.expiresAt){d.status="skipped";d.reason=!allowed?"scope_or_version":i.status==="cancelled"?"cancelled":"expired";continue}
+  if(!allowed||i.status==="cancelled"||now>=d.expiresAt){d.status="skipped";d.reason=!allowed?"scope_or_version":i.status==="cancelled"?"cancelled":"expired";delete d.worker;delete d.leaseUntil;continue}
   if(d.status==="claimed"&&now>=d.leaseUntil){if(d.attempts>=5){d.status="failed";d.reason="retry_limit"}else{d.status="pending";d.availableAt=now}delete d.worker;delete d.leaseUntil}
  }
 }
@@ -131,14 +131,15 @@ function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
   return true
  }
  const cancelled=new Set();
- for(const i of e.state.instances){
+ for(const i of e.state.instances.slice().sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))){
+  if(cancelled.has(i.parent)){cancelled.add(i.id);if(active.has(i.status)){i.status="cancelled";i.reason="upgrade";report.cancelled.push(i.id)}continue}
   if(!active.has(i.status))continue;
   const a=oldDefs.get(i.definition),b=newDefs.get(i.definition);
-  if(cancelled.has(i.parent)||!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
+  if(!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
   else if(a.version!==b.version){i.version=b.version;report.preserved.push(i.id)}
  }
  // Do not play old pending cues after a definition was updated, even when the continuation is safe.
- const affected=new Set([...report.preserved,...report.cancelled]);
+ const affected=new Set([...report.preserved,...cancelled]);
  for(const d of e.deliveries){const m=e.state.inbox.find(m=>m.id===d.id);if(affected.has(m.instance)&&["pending","claimed"].includes(d.status)){d.status="skipped";d.reason="upgrade";delete d.worker;delete d.leaseUntil}}
  e.revision++;validateEnvelope(newPack,e);return {envelope:e,report}
 }
