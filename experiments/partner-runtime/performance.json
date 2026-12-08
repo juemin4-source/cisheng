@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "facts": [
+    "title",
+    "active"
+  ],
+  "scopes": [
+    "work",
+    "daily"
+  ],
+  "events": [
+    {
+      "id": "scene",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 30,
+      "ttlMinutes": 60,
+      "conditions": [
+        {
+          "fact": "active",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "cue",
+          "kind": "image",
+          "asset": "desk",
+          "action": "show",
+          "next": "b"
+        },
+        {
+          "id": "b",
+          "type": "cue",
+          "kind": "music",
+          "asset": "theme",
+          "action": "play",
+          "next": "c"
+        },
+        {
+          "id": "c",
+          "type": "say",
+          "next": "d",
+          "lines": [
+            "{{fact.title|这个项目}}，辛苦啦。"
+          ]
+        },
+        {
+          "id": "d",
+          "type": "wait",
+          "ms": 2000,
+          "next": "e"
+        },
+        {
+          "id": "e",
+          "type": "cue",
+          "kind": "animation",
+          "asset": "wave",
+          "action": "show",
+          "next": "f"
+        },
+        {
+          "id": "f",
+          "type": "cue",
+          "kind": "voice",
+          "asset": "welcome",
+          "action": "play",
+          "next": "g"
+        },
+        {
+          "id": "g",
+          "type": "choice",
+          "options": [
+            {
+              "id": "yes",
+              "label": "明天再来问我吧",
+              "next": "h"
+            },
+            {
+              "id": "no",
+              "label": "不用啦",
+              "next": "stop"
+            }
+          ],
+          "saveAs": "reply"
+        },
+        {
+          "id": "h",
+          "type": "set",
+          "name": "token",
+          "value": "书签",
+          "next": "i"
+        },
+        {
+          "id": "i",
+          "type": "schedule",
+          "event": "scene_follow",
+          "delayMinutes": 1440,
+          "next": "stop",
+          "carry": [
+            "reply",
+            "token"
+          ]
+        },
+        {
+          "id": "stop",
+          "type": "cue",
+          "kind": "music",
+          "asset": "theme",
+          "action": "stop",
+          "next": "hide"
+        },
+        {
+          "id": "hide",
+          "type": "cue",
+          "kind": "image",
+          "asset": "desk",
+          "action": "hide",
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "signal",
+        "name": "session.finished"
+      },
+      "mutex": "workscene"
+    },
+    {
+      "id": "scene_follow",
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 180,
+      "conditions": [
+        {
+          "fact": "active",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "branch",
+          "condition": {
+            "fact": "reply",
+            "op": "eq",
+            "source": "local",
+            "value": "yes"
+          },
+          "yes": "b",
+          "no": "z"
+        },
+        {
+          "id": "b",
+          "type": "random",
+          "paths": [
+            {
+              "weight": 70,
+              "next": "c"
+            },
+            {
+              "weight": 30,
+              "next": "d"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "{{local.token|旧记录}}：今天要继续{{fact.title|这个项目}}吗？"
+          ]
+        },
+        {
+          "id": "d",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "回来啦，今天也慢慢来。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "followup"
+      }
+    }
+  ],
+  "locals": [
+    "reply",
+    "token"
+  ],
+  "assets": [
+    {
+      "id": "desk",
+      "kind": "image",
+      "version": 1
+    },
+    {
+      "id": "welcome",
+      "kind": "voice",
+      "version": 1
+    },
+    {
+      "id": "theme",
+      "kind": "music",
+      "version": 1
+    },
+    {
+      "id": "wave",
+      "kind": "animation",
+      "version": 1
+    }
+  ]
+}
