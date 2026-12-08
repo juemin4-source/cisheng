@@ -66,7 +66,9 @@ function validateEnvelope(pack,e){
   ensure(obj(d)&&!ids.has(d.id)&&outputs.get(d.id)?.kind==="cue"&&["pending","claimed","acked","skipped","failed"].includes(d.status)&&int(d.attempts,0,5)&&int(d.availableAt,0,8640000000000000)&&int(d.expiresAt,d.availableAt,8640000000000000),"invalid delivery");
   ensure(d.status!=="claimed"||atom(d.worker)&&int(d.leaseUntil,d.availableAt,8640000000000000)&&d.attempts>0,"invalid lease");
   if(d.completedAt!==undefined)ensure(d.status==="acked"&&int(d.completedAt,0,e.state.now),"invalid completion time");ids.add(d.id)
- }return true
+ }
+ if(e.actionReceipts!==undefined){ensure(Array.isArray(e.actionReceipts),"invalid action ledger");const seen=new Set();for(const x of e.actionReceipts){const m=outputs.get(x.id);ensure(obj(x)&&m?.kind==="offer"&&!seen.has(x.id)&&x.instance===m.instance&&x.capability===m.capability&&x.version===m.capabilityVersion&&atom(x.subject)&&atom(x.scope)&&int(x.confirmedAt,m.at,e.state.now)&&int(x.deadline,x.confirmedAt,8640000000000000)&&["pending","unknown","succeeded","failed"].includes(x.status),"invalid action receipt");if(["succeeded","failed"].includes(x.status))ensure(int(x.completedAt,x.confirmedAt,e.state.now),"invalid action completion");seen.add(x.id)}}
+ return true
 }
 
 function reconcileDeliveries(e,pack,ctx,now){
@@ -112,7 +114,19 @@ function transact(pack,previous,command,ctx,transition){
   // Resolve earlier acknowledged media before tick timeout; explicit cancellation must win.
   if(command.input?.kind==="tick"){reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)}
   const r=transition(pack,e.state,{...command.input,now},ctx);e.state=r.state;log.push(...r.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)
- }else if(command.kind==="confirm_action"||command.kind==="complete_action"){
+ }else if(command.kind==="complete_action"){
+  const receipt=(e.actionReceipts??[]).find(x=>x.id===command.actionId&&x.instance===command.instance);
+  ensure(receipt&&typeof command.success==="boolean","unknown action result");
+  const status=command.success?"succeeded":"failed";
+  if(["succeeded","failed"].includes(receipt.status))ensure(receipt.status===status,"conflicting action result");
+  else{
+   receipt.status=status;receipt.completedAt=now;
+   const i=e.state.instances.find(x=>x.id===receipt.instance);
+   if(i?.status==="action_pending"&&i.action?.id===receipt.id&&now<i.action.deadline){
+    const result=transition(pack,e.state,{kind:"action_result",instance:i.id,actionId:receipt.id,success:command.success,now},ctx);e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now)
+   }else{if(i?.status==="action_pending"&&i.action?.id===receipt.id){const result=transition(pack,e.state,{kind:"cancel",instance:i.id,now},ctx);e.state=result.state;log.push(...result.log);reconcileDeliveries(e,pack,ctx,now)}else e.state.now=now;log.push({event:"action_reconciled",id:receipt.id,status})}
+  }
+ }else if(command.kind==="confirm_action"){
   const i=e.state.instances.find(x=>x.id===command.instance);
   ensure(i&&i.action?.id===command.actionId,"unknown action");
   const d=pack.events.find(x=>x.id===i.definition),cap=(pack.capabilities??[]).find(x=>x.id===i.action.capability);
@@ -120,7 +134,7 @@ function transact(pack,previous,command,ctx,transition){
   const input=command.kind==="confirm_action"?{kind:"action_decision",accept:command.accept}:{kind:"action_result",success:command.success};
   const result=transition(pack,e.state,{...input,instance:i.id,actionId:command.actionId,now},ctx);e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);
   const updated=e.state.instances.find(x=>x.id===i.id);
-  if(command.kind==="confirm_action"&&command.accept===true&&updated.status==="action_pending")actionIntent={id:updated.action.id,capability:cap.id,version:cap.version,subject:i.subject,scope:d.scope,deadline:updated.action.deadline};
+  if(command.accept===true&&updated.status==="action_pending"){actionIntent={id:updated.action.id,capability:cap.id,version:cap.version,subject:i.subject,scope:d.scope,deadline:updated.action.deadline};e.actionReceipts=e.actionReceipts??[];ensure(!e.actionReceipts.some(x=>x.id===actionIntent.id),"duplicate action receipt");e.actionReceipts.push({...actionIntent,instance:i.id,confirmedAt:now,status:"pending"})}
  }else{
   // Host actions do not implicitly tick the narrative, but advance its monotonic clock.
   e.state.now=now;reconcileDeliveries(e,pack,ctx,now);
@@ -142,6 +156,7 @@ function transact(pack,previous,command,ctx,transition){
   settleReceipts(e,pack,ctx,now,transition,log)
  }
  if(delivery){const d=e.deliveries.find(x=>x.id===delivery.message.id);if(d.status!=="claimed")delivery=null}
+ for(const x of e.actionReceipts??[])if(x.status==="pending"&&!e.state.instances.some(i=>i.id===x.instance&&i.status==="action_pending"&&i.action?.id===x.id))x.status="unknown";
  e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,actionIntent,log}
 }
 
@@ -177,6 +192,7 @@ function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
  // Do not play old pending cues after a definition was updated, even when the continuation is safe.
  const affected=new Set([...report.preserved,...cancelled]);
  for(const d of e.deliveries){const m=e.state.inbox.find(m=>m.id===d.id);if(affected.has(m.instance)&&["pending","claimed"].includes(d.status)){d.status="skipped";d.reason="upgrade";delete d.worker;delete d.leaseUntil}}
+ for(const x of e.actionReceipts??[])if(x.status==="pending"&&!e.state.instances.some(i=>i.id===x.instance&&i.status==="action_pending"&&i.action?.id===x.id))x.status="unknown";
  e.revision++;validateEnvelope(newPack,e);return {envelope:e,report}
 }
 function commitCommand(store,pack,command,ctx,transition){
