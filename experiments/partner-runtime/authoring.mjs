@@ -20,6 +20,8 @@ function parseScript(source,validate){
       closeNode();const [cmd,...args]=tokens(s), rest=args.join(" ");
       if(cmd==="@facts"||cmd==="@scopes"||cmd==="@locals"){require(!event,"注册表必须在事件外");const target=cmd==="@facts"?pack.facts:cmd==="@scopes"?pack.scopes:(pack.locals??=[]);require(args.length,"注册表不能为空");target.push(...args);continue}
       if(cmd==="@flag"){require(!event&&args.length>=4,"标记格式：@flag ID scope global/subject JSON数组");let values;try{values=JSON.parse(args.slice(3).join(" "))}catch{err("标记取值应为 JSON 数组")}(pack.flags??=[]).push({id:args[0],scope:args[1],subject:args[2],values});continue}
+      if(cmd==="@arcdef"){require(!event&&args.length>=5,"arcdef 格式：ID scope subject stage1 stage2 ...");(pack.arcs??=[]).push({id:args[0],scope:args[1],subject:args[2],stages:args.slice(3)});continue}
+      if(cmd==="@capability"){require(!event&&args.length===4,"capability 格式：ID version scope subject");(pack.capabilities??=[]).push({id:args[0],version:number(args[1],1,999999),scope:args[2],subject:args[3]});continue}
       if(cmd==="@asset"){require(!event&&args.length===3,"资源格式：@asset ID 类型 版本");(pack.assets??=[]).push({id:args[0],kind:args[1],version:number(args[2],1,999999)});continue}
       if(cmd==="@event"){closeEvent();require(args.length===1&&!ids.has(args[0]),"无效或重复事件 ID");event={id:args[0],version:1,subject:"global",scope:"daily",weight:100,priority:10,cooldownMinutes:0,ttlMinutes:1440,conditions:[],entry:"",nodes:[]};ids.set(event.id,line);pack.events.push(event);continue}
       if(cmd==="@end"){require(event&&args.length===0,"无效 @end");closeEvent();continue}
@@ -27,6 +29,7 @@ function parseScript(source,validate){
       switch(cmd){
         case "@version":require(args.length===1,"版本格式错误");event.version=number(rest,1,999999);break;
         case "@salience":require(args.length>=3,"salience 格式：分数 条件");(event.salience??=[]).push({bonus:number(args[0],1,100),condition:condition(args.slice(1).join(" "))});break;
+        case "@arc":require(args.length===2,"arc 格式：ID stage");event.arc={id:args[0],stage:args[1]};break;
         case "@style":require(args.length===4,"style 格式：主题 渠道 注意力成本 打扰等级");event.style={topic:args[0],channel:args[1],cost:number(args[2],1,10),interrupt:number(args[3],0,3)};break;
         case "@mutex":require(args.length===1,"互斥组格式错误");event.mutex=rest;break;
         case "@scope":require(args.length===1,"范围格式错误");event.scope=rest;break;
@@ -51,6 +54,8 @@ function parseScript(source,validate){
       if(!event.entry)event.entry=id;
       switch(type){
         case "say":require(args.length===2&&args[0]==="->"||args.length===3&&args[0]==="shuffle"&&args[1]==="->","say 格式：:: id say [shuffle] -> next");node.next=args[args.length-1];node.lines=[];if(args.length===3)node.selection="shuffle";break;
+        case "advance":require(args.length===3&&args[1]==="->","advance 格式：stage/complete -> end");node.to=args[0]==="complete"?null:args[0];node.next=args[2];break;
+        case "offer":{const m=/^(\S+) (\d+)s (.+) -> (\S+) else (\S+) decline (\S+)$/.exec(args.join(" "));require(m,"offer 格式：能力 秒数 标签 -> success else failure decline declined");node.capability=m[1];node.timeoutMs=number(m[2],1,300)*1000;node.label=m[3];node.success=m[4];node.failure=m[5];node.decline=m[6];break}
         case "mark":{const x=arrow(args.join(" "));const m=/^(\S+)\s+(.+)$/.exec(x.text);require(m,"mark 格式：标记 JSON值/clear -> next");node.flag=m[1];if(m[2]==="clear")node.clear=true;else try{node.value=JSON.parse(m[2])}catch{err("标记值必须为 JSON 字面量")}node.next=x.next;break}
         case "choice":require(!args.length||args.length===2&&args[0]==="save","choice 格式：choice [save 变量]");node.options=[];if(args.length)node.saveAs=args[1];break;
         case "wait":{require(args.length===3&&args[1]==="->","wait 格式：2s -> next");const m=/^(\d+)(ms|s)$/.exec(args[0]);require(m,"wait 单位为 ms 或 s");node.ms=number(m[1],1,300000)*(m[2]==="s"?1000:1);node.next=args[2];break}
@@ -74,7 +79,7 @@ function parseScript(source,validate){
   closeEvent();
   if(new Set(pack.facts).size!==pack.facts.length||new Set(pack.scopes).size!==pack.scopes.length)err("注册表有重复项");
   // Attach event/line context to structural errors where possible.
-  for(const d of pack.events){const nodes=new Set(d.nodes.map(n=>n.id));for(const n of d.nodes){const edges=n.type==="cue"&&n.await?[n.next,n.await.failure]:["say","schedule","wait","cue","set","mark"].includes(n.type)?[n.next]:n.type==="branch"?[n.yes,n.no]:n.type==="choice"?n.options.map(o=>o.next):n.type==="random"?n.paths.map(p=>p.next):[];for(const edge of edges)if(!nodes.has(edge))throw Error("第 "+locations.get(d.id+"/"+n.id)+" 行 ["+d.id+"]：目标节点不存在 "+edge)}}
+  for(const d of pack.events){const nodes=new Set(d.nodes.map(n=>n.id));for(const n of d.nodes){const edges=n.type==="offer"?[n.success,n.failure,n.decline]:n.type==="advance"?[n.next]:n.type==="cue"&&n.await?[n.next,n.await.failure]:["say","schedule","wait","cue","set","mark"].includes(n.type)?[n.next]:n.type==="branch"?[n.yes,n.no]:n.type==="choice"?n.options.map(o=>o.next):n.type==="random"?n.paths.map(p=>p.next):[];for(const edge of edges)if(!nodes.has(edge))throw Error("第 "+locations.get(d.id+"/"+n.id)+" 行 ["+d.id+"]：目标节点不存在 "+edge)}}
   try{return validate(pack)}catch(e){throw Error("剧本包校验失败："+e.message)}
 }
 
@@ -87,6 +92,7 @@ function inspectPack(pack){
 function checkUpgrade(previous,next){
  const old=new Map(previous.events.map(d=>[d.id,d]));
  const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+ for(const name of ["arcs","capabilities"]){const oldRegistry=new Map((previous[name]??[]).map(x=>[x.id,x]));for(const x of next[name]??[]){const prior=oldRegistry.get(x.id);if(prior&&JSON.stringify(canonical(prior))!==JSON.stringify(canonical(x)))throw Error(x.id+": registry identity immutable; use new ID")}}
  const oldFlags=new Map((previous.flags??[]).map(x=>[x.id,x]));
  for(const f of next.flags??[]){const p=oldFlags.get(f.id);if(p&&JSON.stringify(canonical(p))!==JSON.stringify(canonical(f)))throw Error(f.id+": flag schema immutable; use new ID")}
  const priorAssets=new Map((previous.assets??[]).map(x=>[x.id,x])),nextAssets=new Map((next.assets??[]).map(x=>[x.id,x]));
