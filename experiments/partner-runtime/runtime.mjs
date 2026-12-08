@@ -21,7 +21,22 @@ function templateParts(text){
 function validateTemplate(text,facts,locals){for(const p of templateParts(text))if(p.source)check((p.source==="fact"?facts:locals).has(p.name),"unknown template variable "+p.name)}
 function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if(p.literal!==undefined)return p.literal;const src=p.source==="fact"?facts:locals;const v=own(src,p.name)?src[p.name]:undefined;return scalar(v)&&v!==null&&v!==""?String(v):p.fallback}).join("").slice(0,4000)}
 function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
-function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused"].includes(i.status)){if(next===null||i.dueAt<next)next=i.dueAt}return next}
+function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused","awaiting"].includes(i.status)){const at=i.status==="awaiting"?i.awaitReceipt.deadline:i.dueAt;if(next===null||at<next)next=at}return next}
+// Optional director policy. Costs describe authored optional interruptions, not business reminders.
+function directorPolicy(context){
+ if(context.director===undefined)return null;const p=context.director;
+ check(object(p)&&["free","busy","focus"].includes(p.attention)&&whole(p.hourBudget,0,100)&&whole(p.minGapMs,0,3600000)&&whole(p.topicWindow,0,12)&&whole(p.maxInterrupt,0,3),"bad director policy");return p
+}
+function eventStyle(d){return d.style??{topic:"general",channel:"chat",cost:1,interrupt:0}}
+function directorGate(p,history,d,now){
+ if(!p)return true;const style=eventStyle(d),limit=Math.min(p.maxInterrupt,p.attention==="focus"?0:p.attention==="busy"?1:3);
+ if(style.interrupt>limit||p.attention==="focus"&&style.cost>1)return false;
+ const recent=history.filter(x=>now-x.at<3600000);
+ if(recent.reduce((sum,x)=>sum+x.cost,0)+style.cost>p.hourBudget)return false;
+ return !history.length||now-history[history.length-1].at>=p.minGapMs
+}
+function diversityFactor(p,history,d){if(!p||!p.topicWindow)return 100;const topic=eventStyle(d).topic,n=history.slice(-p.topicWindow).filter(x=>x.topic===topic).length;return Math.max(20,Math.floor(100/(1+n)))}
+
 
 function calendarMatches(t,day){
  const date=new Date(day*DAY),month=date.getUTCMonth()+1,dom=date.getUTCDate(),last=new Date(Date.UTC(date.getUTCFullYear(),month,0)).getUTCDate();
@@ -60,6 +75,7 @@ function compile(input){
     check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
     check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
     check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c,false,d));if(d.salience!==undefined){check(Array.isArray(d.salience)&&d.salience.length<=8,"bad salience");for(const x of d.salience){check(object(x)&&whole(x.bonus,1,100),"bad salience bonus");cond(x.condition,false,d)}}if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
+    if(d.style!==undefined)check(object(d.style)&&key(d.style.topic)&&["chat","letter","voice","call","scene"].includes(d.style.channel)&&whole(d.style.cost,1,10)&&whole(d.style.interrupt,0,3),"bad event style");
     const t=d.trigger;check(object(t)&&["window","signal","followup","calendar"].includes(t.kind),"invalid trigger");
     if(["window","calendar"].includes(t.kind))check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
     if(t.kind==="calendar"){
@@ -76,7 +92,7 @@ function compile(input){
         case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));if(n.selection!==undefined)check(n.selection==="shuffle"&&new Set(n.lines).size===n.lines.length,"bad shuffle lines");return [n.next];
         case "mark":{const f=flagFor(n.flag,d);check(n.clear===true?n.value===undefined:declaredFlagValue(f,n.value)&&n.clear===undefined,"bad flag write");return [n.next]}
         case "wait":check(whole(n.ms,1,300000),"bad wait");return [n.next];
-        case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");return [n.next];
+        case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");if(n.await!==undefined){check(object(n.await)&&n.action==="play"&&["voice","music"].includes(n.kind)&&whole(n.await.timeoutMs,1,300000)&&key(n.await.failure),"bad cue await");return [n.next,n.await.failure]}return [n.next];
         case "set":check(locals.has(n.name)&&scalar(n.value),"bad local assignment");return [n.next];
         case "random":check(Array.isArray(n.paths)&&n.paths.length>=2&&n.paths.length<=16&&n.paths.every(p=>object(p)&&whole(p.weight,1,10000)&&key(p.next)),"bad random");return n.paths.map(p=>p.next);
         case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");if(n.saveAs!==undefined)check(locals.has(n.saveAs),"bad choice variable");return n.options.map(o=>o.next);
@@ -109,13 +125,17 @@ function transition(pack,previous,input,context){
   check(previous.schema===1&&whole(input.now,previous.now,8640000000000000),"clock moved backwards / invalid time");
   check(object(context)&&Array.isArray(context.allowedScopes)&&whole(context.offsetMinutes,-840,840)&&whole(context.dailyBudget,0,50),"invalid context");
   const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), idx=preparedIndexes.get(pack)??buildIndex(pack),defs=idx.definitions;
+  const director=directorPolicy(context);
+  // Record only bounded start metadata, no fact values or content. Existing snapshots start with empty director history.
+  if(director||s.directorHistory)s.directorHistory=(s.directorHistory??[]).filter(x=>now-x.at<86400000).slice(-1200);
+  const history=s.directorHistory??[];
   s.now=now;s.revision++;
   // Retain all local days reachable under supported UTC offsets.
   const earliestDay=dayAt(now,-840);
   s.attempts=s.attempts.filter(a=>Number(a.slice(a.lastIndexOf(":")+1))>=earliestDay);
   s.starts=s.starts.filter(t=>dayAt(t,840)>=earliestDay);
   const attempts=new Set(s.attempts),signalIds=new Set(s.signals),outputIds=new Set(s.inbox.map(m=>m.id));
-  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused"];
+  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused","awaiting"];
   const instKey=(d,subject)=>JSON.stringify([d,subject]);
   function indexInstance(i){if(i.startedAt!==null){const k=instKey(i.definition,i.subject);latestStarts.set(k,Math.max(latestStarts.get(k)??-1,i.startedAt))}if(activeStatuses.includes(i.status)){if(!activeBySubject.has(i.subject))activeBySubject.set(i.subject,[]);activeBySubject.get(i.subject).push(i)}}
   for(const i of s.instances)indexInstance(i);
@@ -131,13 +151,13 @@ function transition(pack,previous,input,context){
   function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
   function cooldown(d,subject){const last=latestStarts.get(instKey(d.id,subject));return last===undefined||now-last>=d.cooldownMinutes*MIN}
   function busy(d,subject){return (activeBySubject.get(subject)??[]).some(i=>activeStatuses.includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
-  function cancel(i,reason){if(["scheduled","waiting","running","paused"].includes(i.status)){i.status="cancelled";i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
-  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!outputIds.has(id),"duplicate output");outputIds.add(id);s.inbox.push({id,instance:i.id,at:now,kind,...payload})}
+  function cancel(i,reason){if(activeStatuses.includes(i.status)){i.status="cancelled";delete i.awaitReceipt;i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
+  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!outputIds.has(id),"duplicate output");outputIds.add(id);s.inbox.push({id,instance:i.id,at:now,kind,...payload});return id}
   function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};s.instances.push(i);indexInstance(i);return i}
   function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=idx.nodes.get(d.id);for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
     case "say":emit(i,"say",{text:renderTemplate(drawLine(s,d,i,n),values(d,i.subject),i.locals)});i.node=n.next;break;
     case "wait":i.node=n.next;i.dueAt=now+n.ms;i.status="paused";log.push({event:"pause",id:i.id,dueAt:i.dueAt});return;
-    case "cue":{const a=assets.get(n.asset);emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action});i.node=n.next;break}
+    case "cue":{const a=assets.get(n.asset);const deadline=n.await?Math.min(i.expiresAt,now+n.await.timeoutMs):null;const id=emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action,...(n.await?{awaitUntil:deadline}:{})});if(n.await){i.status="awaiting";i.awaitReceipt={id,deadline,success:n.next,failure:n.await.failure};log.push({event:"await_receipt",id:i.id,receipt:id});return}i.node=n.next;break}
     case "set":i.locals[n.name]=n.value;i.node=n.next;break;
     case "mark":{s.flags=s.flags??{};const k=flagKey(d,i.subject,n.flag);if(n.clear===true)delete s.flags[k];else s.flags[k]=n.value;i.node=n.next;break}
     case "random":{let r=rand(s)*n.paths.reduce((sum,p)=>sum+p.weight,0);let target=n.paths[n.paths.length-1];for(const p of n.paths){if(r<p.weight){target=p;break}r-=p.weight}i.node=target.next;break}
@@ -147,22 +167,25 @@ function transition(pack,previous,input,context){
     case "end":i.status="done";log.push({event:"done",id:i.id});return;
     default:throw Error("bad node")
   }}throw Error("step limit")}
-  function start(i,d){i.startedAt=now;latestStarts.set(instKey(d.id,i.subject),now);s.starts.push(now);log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
+  function start(i,d){i.startedAt=now;latestStarts.set(instKey(d.id,i.subject),now);s.starts.push(now);if(director||s.directorHistory){const style=eventStyle(d);history.push({at:now,definition:d.id,topic:style.topic,channel:style.channel,cost:style.cost,interrupt:style.interrupt});if(history.length>1200)history.shift()}log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
   // Recheck even when quiet; stale or revoked instances must never resume.
   for(const i of s.instances.slice()){
-    if(!["scheduled","waiting","paused"].includes(i.status))continue;
+    if(!["scheduled","waiting","paused","awaiting"].includes(i.status))continue;
     const d=defs.get(i.definition);
     if(!d||d.version!==i.version){cancel(i,"version");continue}
     if(now>=i.expiresAt){cancel(i,"expired");continue}
     if(!authorized(d,i.subject)){cancel(i,"scope_or_subject");continue}
-    if(["waiting","paused"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
+    if(["waiting","paused","awaiting"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
   }
-  if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
+  function finishReceipt(i,success){const r=i.awaitReceipt;i.node=success?r.success:r.failure;delete i.awaitReceipt;log.push({event:"receipt",id:i.id,success});run(i,defs.get(i.definition))}
+  if(input.kind==="receipt"){const i=find(input.instance);check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");finishReceipt(i,input.success&&now<i.awaitReceipt.deadline)}
+  else if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
   else if(input.kind==="choose"){
     const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
     const node=d.nodes.find(n=>n.id===i.node);check(input.choiceId===i.id+":"+i.node+":choice","stale choice");const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
     i.answer=option.id;if(node.saveAs!==undefined){i.locals=i.locals??{};i.locals[node.saveAs]=option.id}i.node=option.next;run(i,d)
   } else if(input.kind==="tick"||input.kind==="signal"){
+    for(const i of s.instances.filter(i=>i.status==="awaiting"&&i.awaitReceipt.deadline<=now)){if(i.status==="awaiting"&&!context.quiet)finishReceipt(i,false)}
     // Resume committed performances before new starts. Quiet defers them, TTL still applies.
     for(const i of s.instances.filter(i=>i.status==="paused"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
       if(i.status!=="paused"||context.quiet)continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}log.push({event:"resume",id:i.id});run(i,d)
@@ -170,7 +193,7 @@ function transition(pack,previous,input,context){
     // Due followups outrank new optional events. Never accumulate expired windows.
     for(const i of s.instances.filter(i=>i.status==="scheduled"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
       if(i.status!=="scheduled")continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}
-      if(!budget())break;if(!cooldown(d,i.subject)){cancel(i,"cooldown");continue}start(i,d)
+      if(!budget())break;if(!directorGate(director,history,d,now))continue;if(!cooldown(d,i.subject)){cancel(i,"cooldown");continue}start(i,d)
     }
     let candidates=[];
     if(input.kind==="signal"){
@@ -180,8 +203,8 @@ function transition(pack,previous,input,context){
       const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
       candidates=idx.windows[Math.floor(minute/60)].filter(d=>d.trigger.start<=minute&&minute<d.trigger.end&&(d.trigger.kind!=="calendar"||calendarMatches(d.trigger,day))).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!attempts.has(c.attempt))
     }
-    const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,budgetBlocked:false,selected:null};
-    candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}return true});
+    const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,director:0,budgetBlocked:false,selected:null};
+    candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}if(!directorGate(director,history,c.d,now)){counts.director++;return false}return true});
     counts.eligible=candidates.length;counts.budgetBlocked=!budget();
     if(!counts.budgetBlocked&&candidates.length){
       const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);counts.priorityFiltered=candidates.length-top.length;
@@ -189,9 +212,9 @@ function transition(pack,previous,input,context){
       for(const c of candidates)if(c.attempt){s.attempts.push(c.attempt);attempts.add(c.attempt)}
       const balanced=context.selectionPolicy==="balanced";if(balanced)s.fairness=s.fairness??{};
       const fairKey=c=>JSON.stringify([c.d.id,c.d.version]);
-      const weight=c=>{if(!balanced)return c.d.weight;const age=own(s.fairness,fairKey(c))?s.fairness[fairKey(c)]:0;const bonus=(c.d.salience??[]).reduce((sum,x)=>sum+(matches(x.condition,c.d,c.subject,{})?x.bonus:0),0);return c.d.weight*(4+age)*(100+bonus)};
+      const weight=c=>{if(!balanced)return c.d.weight*(director?diversityFactor(director,history,c.d):1);const age=own(s.fairness,fairKey(c))?s.fairness[fairKey(c)]:0;const bonus=(c.d.salience??[]).reduce((sum,x)=>sum+(matches(x.condition,c.d,c.subject,{})?x.bonus:0),0);return c.d.weight*(4+age)*(100+bonus)*(director?diversityFactor(director,history,c.d):1)};
       const weighted=top.map(c=>({c,w:weight(c)}));
-      const silence=(whole(context.silenceWeight,0,10000)?context.silenceWeight:0)*(balanced?400:1);
+      const silence=(whole(context.silenceWeight,0,10000)?context.silenceWeight:0)*(balanced?400:1)*(director?100:1);
       let r=rand(s)*(silence+weighted.reduce((n,x)=>n+x.w,0)), selected;
       for(const x of weighted){if(r<x.w){selected=x.c;break}r-=x.w}
       if(balanced)for(const c of top){const k=fairKey(c);s.fairness[k]=c===selected?0:Math.min(20,(own(s.fairness,k)?s.fairness[k]:0)+1)}
