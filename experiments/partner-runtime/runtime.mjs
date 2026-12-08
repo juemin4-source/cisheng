@@ -23,17 +23,36 @@ function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if
 function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
 function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused"].includes(i.status)){if(next===null||i.dueAt<next)next=i.dueAt}return next}
 
+const preparedIndexes=new WeakMap();
+function buildIndex(pack){
+ const definitions=new Map(),signals=new Map(),windows=Array.from({length:24},()=>[]);
+ for(const d of pack.events){definitions.set(d.id,d);if(d.trigger.kind==="signal"){const name=d.trigger.name;if(!signals.has(name))signals.set(name,[]);signals.get(name).push(d)}if(d.trigger.kind==="window")for(let h=Math.floor(d.trigger.start/60);h<=Math.floor((d.trigger.end-1)/60);h++)windows[h].push(d)}
+ return {definitions,signals,windows,assets:new Map((pack.assets??[]).map(a=>[a.id,a])),flags:new Map((pack.flags??[]).map(a=>[a.id,a])),nodes:new Map(pack.events.map(d=>[d.id,new Map(d.nodes.map(n=>[n.id,n]))]))}
+}
+function prepare(input){const p=compile(input);function freeze(o){if(o&&typeof o==="object"){for(const v of Object.values(o))freeze(v);Object.freeze(o)}}freeze(p);preparedIndexes.set(p,buildIndex(p));return p}
+function flagKey(d,subject,id){return JSON.stringify([d.scope,d.subject,subject,id])}
+function declaredFlagValue(f,v){return f&&f.values.some(x=>x===v)}
+function drawLine(s,d,i,n){
+ if(n.selection!=="shuffle")return n.lines[Math.floor(rand(s)*n.lines.length)];
+ s.bags=s.bags??{};const id=JSON.stringify([d.id,d.version,i.subject,n.id]);let bag=own(s.bags,id)?s.bags[id]:{remaining:[],last:-1};
+ if(!bag.remaining.length){bag.remaining=n.lines.map((_,j)=>j);for(let j=bag.remaining.length-1;j>0;j--){const k=Math.floor(rand(s)*(j+1));[bag.remaining[j],bag.remaining[k]]=[bag.remaining[k],bag.remaining[j]]}if(bag.remaining.length>1&&bag.remaining[0]===bag.last){const k=1+Math.floor(rand(s)*(bag.remaining.length-1));[bag.remaining[0],bag.remaining[k]]=[bag.remaining[k],bag.remaining[0]]}}
+ bag.last=bag.remaining.shift();s.bags[id]=bag;return n.lines[bag.last]
+}
 function compile(input){
   const pack=copy(input);check(object(pack)&&pack.schema===1&&Array.isArray(pack.events)&&pack.events.length>0&&pack.events.length<=5000,"bad pack");
   const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]),locals=new Set(pack.locals??[]), assets=new Map();
   for(const list of [pack.facts??[],pack.scopes??[],pack.locals??[]])check(Array.isArray(list)&&list.length<=256&&new Set(list).size===list.length&&list.every(key),"bad registry");
   check(Array.isArray(pack.assets??[])&&(pack.assets??[]).length<=10000,"bad asset registry");
   for(const a of pack.assets??[]){check(object(a)&&key(a.id)&&!assets.has(a.id)&&["image","voice","music","animation"].includes(a.kind)&&whole(a.version,1,999999)&&Object.keys(a).every(k=>["id","kind","version"].includes(k)),"bad asset");assets.set(a.id,a)}
-  function cond(c,allowLocal=false){check(object(c)&&(c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(scalar(c.value),"invalid literal")}
+  const flagDefs=new Map();
+ check(Array.isArray(pack.flags??[])&&(pack.flags??[]).length<=256,"bad flag registry");
+ for(const f of pack.flags??[]){check(object(f)&&key(f.id)&&!flagDefs.has(f.id)&&scopes.has(f.scope)&&["global","subject"].includes(f.subject)&&Array.isArray(f.values)&&f.values.length>=1&&f.values.length<=16&&f.values.every(v=>typeof v==="boolean"||typeof v==="string"&&key(v))&&new Set(f.values).size===f.values.length&&Object.keys(f).every(k=>["id","scope","subject","values"].includes(k)),"bad flag");flagDefs.set(f.id,f)}
+ function flagFor(id,d){const f=flagDefs.get(id);check(f&&f.scope===d.scope&&f.subject===d.subject,"flag outside declared scope");return f}
+ function cond(c,allowLocal=false,d){check(object(c)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.source==="flag"){const f=flagFor(c.fact,d);check(c.op==="exists"||c.op==="eq"&&declaredFlagValue(f,c.value),"bad flag condition");return}check((c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(scalar(c.value),"invalid literal")}
   for(const d of pack.events){
     check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
     check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
-    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c));if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
+    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c,false,d));if(d.salience!==undefined){check(Array.isArray(d.salience)&&d.salience.length<=8,"bad salience");for(const x of d.salience){check(object(x)&&whole(x.bonus,1,100),"bad salience bonus");cond(x.condition,false,d)}}if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
     const t=d.trigger;check(object(t)&&["window","signal","followup"].includes(t.kind),"invalid trigger");
     if(t.kind==="window")check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
     if(t.kind==="signal")check(key(t.name),"invalid signal");
@@ -42,13 +61,14 @@ function compile(input){
     for(const n of d.nodes){check(key(n.id)&&!nodes.has(n.id),"duplicate node");nodes.set(n.id,n)}
     function edges(n){
       switch(n.type){
-        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));return [n.next];
+        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));if(n.selection!==undefined)check(n.selection==="shuffle"&&new Set(n.lines).size===n.lines.length,"bad shuffle lines");return [n.next];
+        case "mark":{const f=flagFor(n.flag,d);check(n.clear===true?n.value===undefined:declaredFlagValue(f,n.value)&&n.clear===undefined,"bad flag write");return [n.next]}
         case "wait":check(whole(n.ms,1,300000),"bad wait");return [n.next];
         case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");return [n.next];
         case "set":check(locals.has(n.name)&&scalar(n.value),"bad local assignment");return [n.next];
         case "random":check(Array.isArray(n.paths)&&n.paths.length>=2&&n.paths.length<=16&&n.paths.every(p=>object(p)&&whole(p.weight,1,10000)&&key(p.next)),"bad random");return n.paths.map(p=>p.next);
         case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");if(n.saveAs!==undefined)check(locals.has(n.saveAs),"bad choice variable");return n.options.map(o=>o.next);
-        case "branch":cond(n.condition,true);return [n.yes,n.no];
+        case "branch":cond(n.condition,true,d);return [n.yes,n.no];
         case "schedule":check(key(n.event)&&whole(n.delayMinutes,1,5256000),"bad schedule");if(n.carry!==undefined)check(Array.isArray(n.carry)&&n.carry.length<=32&&new Set(n.carry).size===n.carry.length&&n.carry.every(v=>locals.has(v)),"bad carry");return [n.next];
         case "end":return [];
         default:throw Error("unknown instruction "+n.type)
@@ -75,32 +95,45 @@ function testCondition(c,values){if(!own(values,c.fact)||values[c.fact]===undefi
 function transition(pack,previous,input,context){
   check(previous.schema===1&&whole(input.now,previous.now,8640000000000000),"clock moved backwards / invalid time");
   check(object(context)&&Array.isArray(context.allowedScopes)&&whole(context.offsetMinutes,-840,840)&&whole(context.dailyBudget,0,50),"invalid context");
-  const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), defs=new Map(pack.events.map(d=>[d.id,d]));
+  const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), idx=preparedIndexes.get(pack)??buildIndex(pack),defs=idx.definitions;
   s.now=now;s.revision++;
-  const log=[];const assets=new Map((pack.assets??[]).map(a=>[a.id,a]));
+  // Retain all local days reachable under supported UTC offsets.
+  const earliestDay=dayAt(now,-840);
+  s.attempts=s.attempts.filter(a=>Number(a.slice(a.lastIndexOf(":")+1))>=earliestDay);
+  s.starts=s.starts.filter(t=>dayAt(t,840)>=earliestDay);
+  const attempts=new Set(s.attempts),signalIds=new Set(s.signals),outputIds=new Set(s.inbox.map(m=>m.id));
+  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused"];
+  const instKey=(d,subject)=>JSON.stringify([d,subject]);
+  function indexInstance(i){if(i.startedAt!==null){const k=instKey(i.definition,i.subject);latestStarts.set(k,Math.max(latestStarts.get(k)??-1,i.startedAt))}if(activeStatuses.includes(i.status)){if(!activeBySubject.has(i.subject))activeBySubject.set(i.subject,[]);activeBySubject.get(i.subject).push(i)}}
+  for(const i of s.instances)indexInstance(i);
+  function flagsFor(d,subject){const out=Object.create(null);for(const f of idx.flags.values()){if(f.scope!==d.scope||f.subject!==d.subject)continue;const k=flagKey(d,subject,f.id);if(own(s.flags,k)&&declaredFlagValue(f,s.flags[k]))out[f.id]=s.flags[k]}return out}
+  function matches(c,d,subject,locals){return testCondition(c,c.source==="flag"?flagsFor(d,subject):conditionValues(c,values(d,subject),locals))}
+  if(s.bags)for(const k of Object.keys(s.bags)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.bags[k]}
+  if(s.fairness)for(const k of Object.keys(s.fairness)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.fairness[k]}
   const find=id=>s.instances.find(i=>i.id===id);
   function values(d,subject){return d.subject==="global"?(context.global??{}):own(context.subjects,subject)?context.subjects[subject]:undefined}
   function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&object(values(d,subject))}
-  function eligible(d,subject){return authorized(d,subject)&&d.conditions.every(c=>testCondition(c,values(d,subject)))}
+  function eligible(d,subject){return authorized(d,subject)&&d.conditions.every(c=>matches(c,d,subject,{}))}
   function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
-  function cooldown(d,subject){return !s.instances.some(i=>i.definition===d.id&&i.subject===subject&&i.startedAt!==null&&now-i.startedAt<d.cooldownMinutes*MIN)}
-  function busy(d,subject){return s.instances.some(i=>i.subject===subject&&["scheduled","waiting","running","paused"].includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
+  function cooldown(d,subject){const last=latestStarts.get(instKey(d.id,subject));return last===undefined||now-last>=d.cooldownMinutes*MIN}
+  function busy(d,subject){return (activeBySubject.get(subject)??[]).some(i=>activeStatuses.includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
   function cancel(i,reason){if(["scheduled","waiting","running","paused"].includes(i.status)){i.status="cancelled";i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
-  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!s.inbox.some(m=>m.id===id),"duplicate output");s.inbox.push({id,instance:i.id,at:now,kind,...payload})}
-  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};s.instances.push(i);return i}
-  function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=new Map(d.nodes.map(n=>[n.id,n]));for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
-    case "say":emit(i,"say",{text:renderTemplate(n.lines[Math.floor(rand(s)*n.lines.length)],values(d,i.subject),i.locals)});i.node=n.next;break;
+  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!outputIds.has(id),"duplicate output");outputIds.add(id);s.inbox.push({id,instance:i.id,at:now,kind,...payload})}
+  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};s.instances.push(i);indexInstance(i);return i}
+  function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=idx.nodes.get(d.id);for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
+    case "say":emit(i,"say",{text:renderTemplate(drawLine(s,d,i,n),values(d,i.subject),i.locals)});i.node=n.next;break;
     case "wait":i.node=n.next;i.dueAt=now+n.ms;i.status="paused";log.push({event:"pause",id:i.id,dueAt:i.dueAt});return;
     case "cue":{const a=assets.get(n.asset);emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action});i.node=n.next;break}
     case "set":i.locals[n.name]=n.value;i.node=n.next;break;
+    case "mark":{s.flags=s.flags??{};const k=flagKey(d,i.subject,n.flag);if(n.clear===true)delete s.flags[k];else s.flags[k]=n.value;i.node=n.next;break}
     case "random":{let r=rand(s)*n.paths.reduce((sum,p)=>sum+p.weight,0);let target=n.paths[n.paths.length-1];for(const p of n.paths){if(r<p.weight){target=p;break}r-=p.weight}i.node=target.next;break}
     case "choice":emit(i,"choice",{options:copy(n.options.map(o=>({id:o.id,label:o.label})))});i.status="waiting";return;
-    case "branch":i.node=testCondition(n.condition,conditionValues(n.condition,values(d,i.subject),i.locals))?n.yes:n.no;break;
+    case "branch":i.node=matches(n.condition,d,i.subject,i.locals)?n.yes:n.no;break;
     case "schedule":{const child=defs.get(n.event);if(!busy(child,i.subject)){const carry={};for(const v of n.carry??[])if(own(i.locals,v))carry[v]=i.locals[v];create(child,i.subject,now+n.delayMinutes*MIN,i.id,carry)}i.node=n.next;break}
     case "end":i.status="done";log.push({event:"done",id:i.id});return;
     default:throw Error("bad node")
   }}throw Error("step limit")}
-  function start(i,d){i.startedAt=now;s.starts.push(now);log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
+  function start(i,d){i.startedAt=now;latestStarts.set(instKey(d.id,i.subject),now);s.starts.push(now);log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
   // Recheck even when quiet; stale or revoked instances must never resume.
   for(const i of s.instances.slice()){
     if(!["scheduled","waiting","paused"].includes(i.status))continue;
@@ -128,10 +161,10 @@ function transition(pack,previous,input,context){
     let candidates=[];
     if(input.kind==="signal"){
       check(key(input.name)&&key(input.signalId)&&key(input.subject??"global"),"bad signal");
-      if(!s.signals.includes(input.signalId)){s.signals.push(input.signalId);candidates=pack.events.filter(d=>d.trigger.kind==="signal"&&d.trigger.name===input.name).map(d=>({d,subject:d.subject==="global"?"global":input.subject})).filter(c=>c.subject)}
+      if(!signalIds.has(input.signalId)){s.signals.push(input.signalId);signalIds.add(input.signalId);candidates=(idx.signals.get(input.name)??[]).map(d=>({d,subject:d.subject==="global"?"global":input.subject})).filter(c=>c.subject)}
     }else{
       const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
-      candidates=pack.events.filter(d=>d.trigger.kind==="window"&&d.trigger.start<=minute&&minute<d.trigger.end).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!s.attempts.includes(c.attempt))
+      candidates=idx.windows[Math.floor(minute/60)].filter(d=>d.trigger.start<=minute&&minute<d.trigger.end).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!attempts.has(c.attempt))
     }
     const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,budgetBlocked:false,selected:null};
     candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}return true});
@@ -139,10 +172,15 @@ function transition(pack,previous,input,context){
     if(!counts.budgetBlocked&&candidates.length){
       const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);counts.priorityFiltered=candidates.length-top.length;
       // Mark every eligible window opportunity considered, including silence.
-      for(const c of candidates)if(c.attempt)s.attempts.push(c.attempt);
-      const silence=whole(context.silenceWeight,0,10000)?context.silenceWeight:0;
-      let r=rand(s)*(silence+top.reduce((n,c)=>n+c.d.weight,0)), selected;
-      for(const c of top){if(r<c.d.weight){selected=c;break}r-=c.d.weight}
+      for(const c of candidates)if(c.attempt){s.attempts.push(c.attempt);attempts.add(c.attempt)}
+      const balanced=context.selectionPolicy==="balanced";if(balanced)s.fairness=s.fairness??{};
+      const fairKey=c=>JSON.stringify([c.d.id,c.d.version]);
+      const weight=c=>{if(!balanced)return c.d.weight;const age=own(s.fairness,fairKey(c))?s.fairness[fairKey(c)]:0;const bonus=(c.d.salience??[]).reduce((sum,x)=>sum+(matches(x.condition,c.d,c.subject,{})?x.bonus:0),0);return c.d.weight*(4+age)*(100+bonus)};
+      const weighted=top.map(c=>({c,w:weight(c)}));
+      const silence=(whole(context.silenceWeight,0,10000)?context.silenceWeight:0)*(balanced?400:1);
+      let r=rand(s)*(silence+weighted.reduce((n,x)=>n+x.w,0)), selected;
+      for(const x of weighted){if(r<x.w){selected=x.c;break}r-=x.w}
+      if(balanced)for(const c of top){const k=fairKey(c);s.fairness[k]=c===selected?0:Math.min(20,(own(s.fairness,k)?s.fairness[k]:0)+1)}
       if(selected){counts.selected=selected.d.id;start(create(selected.d,selected.subject,now),selected.d)}else log.push({event:"silence"})
     }
     if(context.debug===true)log.push({event:"selection",...counts});
@@ -194,4 +232,4 @@ function runTests(){
   return tests
 }
 
-export { compile, initial, transition, samplePack, runTests, nextWake };
+export { compile, prepare, initial, transition, samplePack, runTests, nextWake };
