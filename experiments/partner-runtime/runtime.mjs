@@ -178,7 +178,7 @@ function transition(pack,previous,input,context){
     if(["waiting","paused","awaiting"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
   }
   function finishReceipt(i,success){const r=i.awaitReceipt;i.node=success?r.success:r.failure;delete i.awaitReceipt;log.push({event:"receipt",id:i.id,success});run(i,defs.get(i.definition))}
-  if(input.kind==="receipt"){const i=find(input.instance);check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");finishReceipt(i,input.success&&now<i.awaitReceipt.deadline)}
+  if(input.kind==="receipt"){const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");const completedAt=input.completedAt??now;check(whole(completedAt,0,now),"invalid completion time");finishReceipt(i,input.success&&completedAt<i.awaitReceipt.deadline)}
   else if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
   else if(input.kind==="choose"){
     const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
