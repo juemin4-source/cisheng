@@ -133,16 +133,19 @@ function transition(pack,previous,input,context){
       const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
       candidates=pack.events.filter(d=>d.trigger.kind==="window"&&d.trigger.start<=minute&&minute<d.trigger.end).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!s.attempts.includes(c.attempt))
     }
-    candidates=candidates.filter(c=>eligible(c.d,c.subject)&&cooldown(c.d,c.subject)&&!busy(c.d,c.subject));
-    if(budget()&&candidates.length){
-      const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);
+    const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,budgetBlocked:false,selected:null};
+    candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}return true});
+    counts.eligible=candidates.length;counts.budgetBlocked=!budget();
+    if(!counts.budgetBlocked&&candidates.length){
+      const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);counts.priorityFiltered=candidates.length-top.length;
       // Mark every eligible window opportunity considered, including silence.
       for(const c of candidates)if(c.attempt)s.attempts.push(c.attempt);
       const silence=whole(context.silenceWeight,0,10000)?context.silenceWeight:0;
       let r=rand(s)*(silence+top.reduce((n,c)=>n+c.d.weight,0)), selected;
       for(const c of top){if(r<c.d.weight){selected=c;break}r-=c.d.weight}
-      if(selected)start(create(selected.d,selected.subject,now),selected.d);else log.push({event:"silence"})
+      if(selected){counts.selected=selected.d.id;start(create(selected.d,selected.subject,now),selected.d)}else log.push({event:"silence"})
     }
+    if(context.debug===true)log.push({event:"selection",...counts});
   }else throw Error("unknown input");
   return {state:s,log,nextWakeAt:nextWake(s)}
 }
