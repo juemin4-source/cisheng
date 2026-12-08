@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "facts": [],
+  "scopes": [
+    "daily"
+  ],
+  "events": [
+    {
+      "id": "voice_scene",
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 10,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "cue",
+          "kind": "voice",
+          "asset": "hello",
+          "action": "play",
+          "next": "b",
+          "await": {
+            "timeoutMs": 30000,
+            "failure": "f"
+          }
+        },
+        {
+          "id": "b",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "刚才的话听到了吧。"
+          ]
+        },
+        {
+          "id": "f",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "没关系，文字也一样。"
+          ]
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "signal",
+        "name": "demo.voice"
+      },
+      "style": {
+        "topic": "rest",
+        "channel": "voice",
+        "cost": 2,
+        "interrupt": 1
+      }
+    },
+    {
+      "id": "quiet_note",
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "next": "z",
+          "lines": [
+            "今天有没有什么想记录的？",
+            "有趣的小事也可以留下来。"
+          ],
+          "selection": "shuffle"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ],
+      "trigger": {
+        "kind": "signal",
+        "name": "demo.note"
+      },
+      "style": {
+        "topic": "hobby",
+        "channel": "chat",
+        "cost": 1,
+        "interrupt": 0
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "hello",
+      "kind": "voice",
+      "version": 1
+    }
+  ]
+}
