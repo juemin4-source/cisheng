@@ -1,0 +1,76 @@
+import { compile } from './runtime.mjs';
+function parseScript(source,validate){
+  if(typeof source!=="string"||source.length>2000000)throw Error("invalid source size");
+  const pack={schema:1,facts:[],scopes:[],events:[]};
+  let event=null,node=null,line=0;
+  const ids=new Map(),locations=new Map();
+  function err(msg){throw Error("第 "+line+" 行"+(event?" ["+event.id+"]":"")+"："+msg)}
+  function require(v,msg){if(!v)err(msg)}
+  function tokens(s){return s.trim().split(/\s+/)}
+  function number(s,min,max){const n=Number(s);require(/^\d+$/.test(s)&&Number.isSafeInteger(n)&&n>=min&&n<=max,"整数超出范围："+s);return n}
+  function time(s,end=false){require(/^(\d{2}):(\d{2})$/.test(s),"时间格式应为 HH:MM");const [h,m]=s.split(":").map(Number);require(m<60&&(h<24||end&&h===24&&m===0),"无效时间："+s);return h*60+m}
+  function duration(s,min=0){const m=/^(\d+)(m|h|d)$/.exec(s);require(m,"时长应为 15m、2h 或 7d");const v=Number(m[1])*({m:1,h:60,d:1440}[m[2]]);require(Number.isSafeInteger(v)&&v>=min&&v<=5256000,"无效时长");return v}
+  function condition(s){const m=/^(\S+)\s+(eq|gte|exists)(?:\s+(.+))?$/.exec(s);require(m,"条件格式：事实名 eq/gte/exists [JSON值]");let c={fact:m[1],op:m[2]};if(c.op!=="exists"){require(m[3]!==undefined,"缺少条件值");try{c.value=JSON.parse(m[3])}catch{err("条件值必须是 JSON 字面量")}}else require(m[3]===undefined,"exists 不接受值");return c}
+  function arrow(s){const i=s.lastIndexOf(" -> ");require(i>=0,"缺少 -> 后续节点");const text=s.slice(0,i).trim(),next=s.slice(i+4).trim();require(text&&next&&!/\s/.test(next),"无效跳转");return {text,next}}
+  function closeNode(){if(!node)return;if(node.type==="say")require(node.lines.length,"say 节点没有台词");if(node.type==="choice")require(node.options.length>=2,"choice 至少需要两个选项");node=null}
+  function closeEvent(){closeNode();if(!event)return;require(event.trigger&&event.entry&&event.nodes.length,"缺少 trigger 或节点");event=null}
+  for(const raw of source.split(/\r?\n/)){
+    line++;const s=raw.trim();if(!s||s.startsWith("#"))continue;
+    if(s.startsWith("@")){
+      closeNode();const [cmd,...args]=tokens(s), rest=args.join(" ");
+      if(cmd==="@facts"||cmd==="@scopes"){require(!event,"注册表必须在事件外");const target=cmd==="@facts"?pack.facts:pack.scopes;require(args.length,"注册表不能为空");target.push(...args);continue}
+      if(cmd==="@event"){closeEvent();require(args.length===1&&!ids.has(args[0]),"无效或重复事件 ID");event={id:args[0],version:1,subject:"global",scope:"daily",weight:100,priority:10,cooldownMinutes:0,ttlMinutes:1440,conditions:[],entry:"",nodes:[]};ids.set(event.id,line);pack.events.push(event);continue}
+      if(cmd==="@end"){require(event&&args.length===0,"无效 @end");closeEvent();continue}
+      require(event,"事件外的指令");require(!event.nodes.length,"事件参数必须写在节点之前");
+      switch(cmd){
+        case "@version":require(args.length===1,"版本格式错误");event.version=number(rest,1,999999);break;
+        case "@scope":require(args.length===1,"范围格式错误");event.scope=rest;break;
+        case "@subject":require(args.length===1&&["global","subject"].includes(rest),"主体应为 global 或 subject");event.subject=rest;break;
+        case "@weight":require(args.length===1,"权重格式错误");event.weight=number(rest,1,10000);break;
+        case "@priority":require(args.length===1,"优先级格式错误");event.priority=number(rest,0,100);break;
+        case "@cooldown":event.cooldownMinutes=duration(rest);break;
+        case "@ttl":event.ttlMinutes=duration(rest,1);break;
+        case "@if":event.conditions.push(condition(rest));break;
+        case "@trigger":require(!event.trigger,"重复触发器");if(args[0]==="window"){require(args.length===3,"window 需要起止时刻");event.trigger={kind:"window",start:time(args[1]),end:time(args[2],true)}}else if(args[0]==="signal"){require(args.length===2,"signal 需要事件名");event.trigger={kind:"signal",name:args[1]}}else{require(rest==="followup","未知触发类型");event.trigger={kind:"followup"}}break;
+        default:err("未知参数 "+cmd)
+      }continue
+    }
+    if(s.startsWith("::")){
+      closeNode();require(event,"节点必须在事件中");const [id,type,...args]=tokens(s.slice(2));require(id&&type&&!event.nodes.some(n=>n.id===id),"无效或重复节点");
+      node={id,type};locations.set(event.id+"/"+id,line);
+      if(!event.entry)event.entry=id;
+      switch(type){
+        case "say":require(args.length===2&&args[0]==="->","say 格式：:: id say -> next");node.next=args[1];node.lines=[];break;
+        case "choice":require(!args.length,"choice 不接受额外参数");node.options=[];break;
+        case "branch":{const m=/^(.+)\s+\?\s+(\S+)\s+:\s+(\S+)$/.exec(args.join(" "));require(m,"branch 格式：条件 ? yes : no");node.condition=condition(m[1]);node.yes=m[2];node.no=m[3];break}
+        case "schedule":require(args.length===4&&args[2]==="->","schedule 格式：事件ID 2h -> next");node.event=args[0];node.delayMinutes=duration(args[1],1);node.next=args[3];break;
+        case "end":require(!args.length,"end 不接受参数");break;
+        default:err("未知节点类型 "+type)
+      }event.nodes.push(node);continue
+    }
+    require(node,"台词或选项必须在节点中");
+    if(node.type==="say"&&s.startsWith("> ")){node.lines.push(s.slice(2));continue}
+    if(node.type==="choice"&&s.startsWith("- ")){const a=arrow(s.slice(2));const m=/^(\S+)\s+(.+)$/.exec(a.text);require(m,"选项格式：- ID 文案 -> next");node.options.push({id:m[1],label:m[2],next:a.next});continue}
+    err("此节点不接受该内容")
+  }
+  closeEvent();
+  if(new Set(pack.facts).size!==pack.facts.length||new Set(pack.scopes).size!==pack.scopes.length)err("注册表有重复项");
+  // Attach event/line context to structural errors where possible.
+  for(const d of pack.events){const nodes=new Set(d.nodes.map(n=>n.id));for(const n of d.nodes){const edges=n.type==="say"||n.type==="schedule"?[n.next]:n.type==="branch"?[n.yes,n.no]:n.type==="choice"?n.options.map(o=>o.next):[];for(const edge of edges)if(!nodes.has(edge))throw Error("第 "+locations.get(d.id+"/"+n.id)+" 行 ["+d.id+"]：目标节点不存在 "+edge)}}
+  try{return validate(pack)}catch(e){throw Error("剧本包校验失败："+e.message)}
+}
+
+function inspectPack(pack){
+ const links=new Set();let nodes=0,lines=0,options=0;const perEvent=[];
+ for(const d of pack.events){let l=0,o=0;for(const n of d.nodes){if(n.type==="say")l+=n.lines.length;if(n.type==="choice")o+=n.options.length;if(n.type==="schedule")links.add(n.event)}nodes+=d.nodes.length;lines+=l;options+=o;perEvent.push({id:d.id,version:d.version,trigger:d.trigger.kind,nodes:d.nodes.length,lines:l,options:o})}
+ return {events:pack.events.length,nodes,lines,options,orphanFollowups:pack.events.filter(d=>d.trigger.kind==="followup"&&!links.has(d.id)).map(d=>d.id),perEvent}
+}
+
+function checkUpgrade(previous,next){
+ const old=new Map(previous.events.map(d=>[d.id,d]));
+ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+ for(const d of next.events){const prior=old.get(d.id);if(!prior)continue;if(d.version<prior.version)throw Error(d.id+": version rollback");if(d.version===prior.version&&JSON.stringify(canonical(d))!==JSON.stringify(canonical(prior)))throw Error(d.id+": content changed without version bump")}
+ return true
+}
+export { parseScript, inspectPack, checkUpgrade };
+export const compileScript = source => parseScript(source,compile);
