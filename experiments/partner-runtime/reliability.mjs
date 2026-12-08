@@ -1,0 +1,145 @@
+// Isolated host contract: validate before accepting state; commit returned envelope with CAS before side effects.
+function clone(x){return JSON.parse(JSON.stringify(x))}
+
+function ensure(x,m){if(!x)throw Error(m)}
+
+function obj(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+
+function int(x,lo=0,hi=Number.MAX_SAFE_INTEGER){return Number.isSafeInteger(x)&&x>=lo&&x<=hi}
+
+function atom(x){return typeof x==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(x)&&!["__proto__","prototype","constructor"].includes(x)}
+
+function own(x,k){return x!=null&&Object.prototype.hasOwnProperty.call(x,k)}
+
+function scalar(x){return x===null||typeof x==="boolean"||typeof x==="number"&&Number.isFinite(x)||typeof x==="string"&&x.length<=1000}
+
+function canonical(x){return JSON.stringify(sort(x));function sort(v){return Array.isArray(v)?v.map(sort):obj(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v}}
+
+function validateState(pack,s){
+ const MAX=8640000000000000,active=new Set(["scheduled","paused","waiting"]),statuses=new Set([...active,"done","cancelled"]),defs=new Map(pack.events.map(d=>[d.id,d]));
+ ensure(obj(s)&&s.schema===1&&int(s.revision)&&int(s.now,0,MAX)&&int(s.seed,0,4294967295)&&int(s.seq),"invalid snapshot header");
+ for(const k of ["instances","inbox","attempts","signals","starts"])ensure(Array.isArray(s[k]),"invalid array "+k);
+ const inst=new Map(),out=new Map();
+ for(const i of s.instances){
+  ensure(obj(i)&&/^i[1-9]\d*$/.test(i.id)&&int(Number(i.id.slice(1)),1,s.seq)&&!inst.has(i.id)&&atom(i.definition)&&atom(i.subject)&&atom(i.node)&&int(i.version,1,999999)&&statuses.has(i.status),"invalid instance identity");
+  ensure(int(i.dueAt,0,MAX)&&int(i.expiresAt,0,MAX)&&(i.startedAt===null||int(i.startedAt,0,s.now))&&(i.answer===null||atom(i.answer)),"invalid instance timing or answer");
+  ensure(i.parent===null||typeof i.parent==="string"&&/^i[1-9]\d*$/.test(i.parent)&&Number(i.parent.slice(1))<Number(i.id.slice(1)),"invalid parent ordering");
+  if(i.locals!==undefined)ensure(obj(i.locals)&&Object.keys(i.locals).length<=256&&Object.entries(i.locals).every(([k,v])=>atom(k)&&scalar(v)),"invalid local state");
+  if(active.has(i.status)){const d=defs.get(i.definition);ensure(d&&d.version===i.version&&d.nodes.some(n=>n.id===i.node),"active definition unavailable");ensure(d.subject==="global"?i.subject==="global":true,"invalid global subject");ensure(i.dueAt<i.expiresAt||i.status==="paused","invalid due interval");ensure(i.status==="scheduled"?i.startedAt===null:i.startedAt!==null,"invalid active start");if(i.status==="waiting")ensure(d.nodes.some(n=>n.id===i.node&&n.type==="choice"),"waiting node not choice")}
+  inst.set(i.id,i);
+ }
+ for(const i of inst.values())if(i.parent!==null){const p=inst.get(i.parent);ensure(p&&p.subject===i.subject,"missing or mismatched parent")}
+ for(const m of s.inbox){
+  ensure(obj(m)&&inst.has(m.instance)&&typeof m.id==="string"&&m.id.startsWith(m.instance+":")&&!out.has(m.id)&&int(m.at,0,s.now)&&["say","choice","cue"].includes(m.kind)&&m.id.endsWith(":"+m.kind),"invalid output identity");
+  if(m.kind==="say")ensure(typeof m.text==="string"&&m.text.length<=4000,"invalid text");
+  if(m.kind==="choice")ensure(Array.isArray(m.options)&&m.options.length>=2&&m.options.length<=8&&new Set(m.options.map(o=>o.id)).size===m.options.length&&m.options.every(o=>obj(o)&&atom(o.id)&&typeof o.label==="string"&&o.label.length<=100),"invalid choice output");
+  if(m.kind==="cue")ensure(atom(m.asset)&&int(m.assetVersion,1,999999)&&["image","animation","voice","music"].includes(m.media)&&(["image","animation"].includes(m.media)?["show","hide"]:["play","stop"]).includes(m.action),"invalid cue");
+  out.set(m.id,m)
+ }
+ for(const i of inst.values())if(i.status==="waiting"){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),m=out.get(i.id+":"+i.node+":choice");ensure(m&&canonical(m.options)===canonical(n.options.map(o=>({id:o.id,label:o.label}))),"missing or inconsistent pending choice")}
+ ensure(new Set(s.attempts).size===s.attempts.length&&s.attempts.every(x=>typeof x==="string"&&/^.+:-?\d+$/.test(x)&&atom(x.slice(0,x.lastIndexOf(":")))&&int(Number(x.slice(x.lastIndexOf(":")+1)),-1,100000001)),"invalid window history");
+ ensure(new Set(s.signals).size===s.signals.length&&s.signals.every(atom),"invalid signal receipts");
+ ensure(s.starts.every(t=>int(t,0,s.now)),"invalid start history");
+ function tuple(k,n){let v;try{v=JSON.parse(k)}catch{throw Error("invalid state key")}ensure(Array.isArray(v)&&v.length===n&&JSON.stringify(v)===k,"invalid state key");return v}
+ if(s.flags!==undefined){ensure(obj(s.flags),"invalid flags");for(const [k,v] of Object.entries(s.flags)){const [scope,subjectKind,subject,id]=tuple(k,4);ensure(atom(scope)&&["global","subject"].includes(subjectKind)&&atom(subject)&&atom(id)&&(subjectKind!=="global"||subject==="global")&&(typeof v==="boolean"||atom(v)),"invalid flag state");const def=(pack.flags??[]).find(f=>f.id===id);if(def)ensure(def.scope===scope&&def.subject===subjectKind&&def.values.includes(v),"invalid declared flag state")}}
+ if(s.bags!==undefined){ensure(obj(s.bags),"invalid bags");for(const [k,b] of Object.entries(s.bags)){const [id,version,subject,node]=tuple(k,4);ensure(atom(id)&&int(version,1,999999)&&atom(subject)&&atom(node)&&obj(b)&&Array.isArray(b.remaining)&&new Set(b.remaining).size===b.remaining.length&&int(b.last,-1,99)&&b.remaining.every(x=>int(x,0,99))&&!b.remaining.includes(b.last),"invalid bag");const d=defs.get(id);if(d?.version===version){const n=d.nodes.find(n=>n.id===node);ensure(n?.selection==="shuffle"&&b.last<n.lines.length&&b.remaining.every(x=>x<n.lines.length),"bag index out of range")}}}
+ if(s.fairness!==undefined){ensure(obj(s.fairness),"invalid fairness");for(const [k,v] of Object.entries(s.fairness)){const [id,version]=tuple(k,2);ensure(atom(id)&&int(version,1,999999)&&int(v,0,20),"invalid fairness credit")}}
+ return true
+}
+
+function envelope(pack,state,now=state.now){
+ validateState(pack,state);ensure(int(now,state.now,8640000000000000),"invalid envelope time");return {schema:1,revision:0,state:clone(state),deliveries:[],importedThrough:state.inbox.length}
+}
+
+function validateEnvelope(pack,e){
+ ensure(obj(e)&&e.schema===1&&int(e.revision)&&Array.isArray(e.deliveries),"invalid envelope");
+ validateState(pack,e.state);ensure(e.importedThrough===e.state.inbox.length,"inconsistent output cursor");
+ const outputs=new Map(e.state.inbox.map(m=>[m.id,m])),ids=new Set();
+ for(const d of e.deliveries){
+  ensure(obj(d)&&!ids.has(d.id)&&outputs.get(d.id)?.kind==="cue"&&["pending","claimed","acked","skipped","failed"].includes(d.status)&&int(d.attempts,0,5)&&int(d.availableAt,0,8640000000000000)&&int(d.expiresAt,d.availableAt,8640000000000000),"invalid delivery");
+  ensure(d.status!=="claimed"||atom(d.worker)&&int(d.leaseUntil,d.availableAt,8640000000000000)&&d.attempts>0,"invalid lease");
+  ids.add(d.id)
+ }return true
+}
+
+function reconcileDeliveries(e,pack,ctx,now){
+ const inst=new Map(e.state.instances.map(i=>[i.id,i])),defs=new Map(pack.events.map(d=>[d.id,d])),messages=new Map(e.state.inbox.map(m=>[m.id,m]));
+ for(const d of e.deliveries){
+  if(["acked","skipped","failed"].includes(d.status))continue;
+  const i=inst.get(messages.get(d.id).instance),def=defs.get(i.definition);
+  const allowed=def&&def.version===i.version&&ctx.allowedScopes.includes(def.scope)&&(def.subject==="global"||own(ctx.subjects,i.subject)&&obj(ctx.subjects[i.subject]));
+  if(!allowed||i.status==="cancelled"||now>=d.expiresAt){d.status="skipped";d.reason=!allowed?"scope_or_version":i.status==="cancelled"?"cancelled":"expired";continue}
+  if(d.status==="claimed"&&now>=d.leaseUntil){if(d.attempts>=5){d.status="failed";d.reason="retry_limit"}else{d.status="pending";d.availableAt=now}delete d.worker;delete d.leaseUntil}
+ }
+}
+
+function importOutputs(e,now){
+ for(const m of e.state.inbox.slice(e.importedThrough)){
+  if(m.kind!=="cue")continue;
+  const i=e.state.instances.find(x=>x.id===m.instance);
+  const expiresAt=Math.min(i.expiresAt,now+300000);
+  if(expiresAt>now)e.deliveries.push({id:m.id,status:"pending",attempts:0,availableAt:now,expiresAt})
+ }
+ e.importedThrough=e.state.inbox.length
+}
+
+function transact(pack,previous,command,ctx,transition){
+ validateEnvelope(pack,previous);ensure(obj(command)&&int(command.expectedRevision)&&command.expectedRevision===previous.revision,"revision conflict");ensure(int(command.now,previous.state.now,8640000000000000),"invalid host time");
+ ensure(obj(ctx)&&Array.isArray(ctx.allowedScopes),"invalid host context");
+ const e=clone(previous),now=command.now;let delivery=null,log=[];
+ if(command.kind==="engine"){
+  const r=transition(pack,e.state,{...command.input,now},ctx);e.state=r.state;log=r.log;importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now)
+ }else{
+  // Host actions do not implicitly tick the narrative, but advance its monotonic clock.
+  e.state.now=now;reconcileDeliveries(e,pack,ctx,now);
+  if(command.kind==="claim"){
+   ensure(atom(command.worker),"invalid worker");
+   // Ordered globally: don't overtake a still pending/leased cue. No busy loop.
+   const d=e.deliveries.find(x=>["pending","claimed"].includes(x.status));
+   if(d&&d.status==="pending"&&d.availableAt<=now&&!ctx.quiet){d.status="claimed";d.worker=command.worker;d.attempts++;d.leaseUntil=Math.min(d.expiresAt,now+30000);delivery={message:clone(e.state.inbox.find(m=>m.id===d.id)),attempt:d.attempts,leaseUntil:d.leaseUntil}}
+  }else if(command.kind==="ack"||command.kind==="fail"){
+   const d=e.deliveries.find(x=>x.id===command.id);ensure(d,"unknown delivery");
+   if(d.status==="acked"&&command.kind==="ack"){/* idempotent acknowledgement */}
+   else{ensure(d.status==="claimed"&&d.worker===command.worker&&d.attempts===command.attempt,"stale lease");
+    if(command.kind==="ack")d.status="acked";else if(d.attempts>=5){d.status="failed";d.reason="retry_limit"}else{const next=now+1000*Math.pow(2,d.attempts-1);if(next>=d.expiresAt){d.status="skipped";d.reason="expired"}else{d.status="pending";d.availableAt=next}}
+    delete d.worker;delete d.leaseUntil
+   }
+  }else throw Error("unknown host command")
+ }
+ e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,log}
+}
+
+function reachable(d,entry){
+ const nodes=new Map(d.nodes.map(n=>[n.id,n])),seen=new Set(),stack=[entry];
+ while(stack.length){const id=stack.pop();if(seen.has(id))continue;const n=nodes.get(id);ensure(n,"missing continuation");seen.add(id);if(n.type==="choice")stack.push(...n.options.map(o=>o.next));else if(n.type==="branch")stack.push(n.yes,n.no);else if(n.type==="random")stack.push(...n.paths.map(p=>p.next));else if(n.type!=="end")stack.push(n.next)}
+ return [...seen].sort().map(id=>nodes.get(id))
+}
+
+function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
+ validateEnvelope(oldPack,previous);checkUpgrade(oldPack,newPack);
+ ensure(Array.isArray(requests)&&requests.length<=5000,"invalid migration requests");
+ const oldDefs=new Map(oldPack.events.map(d=>[d.id,d])),newDefs=new Map(newPack.events.map(d=>[d.id,d])),rules=new Map();
+ for(const r of requests){ensure(obj(r)&&atom(r.id)&&int(r.from,1,999999)&&int(r.to,r.from+1,999999)&&!rules.has(r.id)&&oldDefs.get(r.id)?.version===r.from&&newDefs.get(r.id)?.version===r.to,"invalid migration rule");rules.set(r.id,r)}
+ const e=clone(previous),report={preserved:[],cancelled:[]},active=new Set(["scheduled","waiting","paused"]);
+ const oldAssets=new Map((oldPack.assets??[]).map(a=>[a.id,a])),newAssets=new Map((newPack.assets??[]).map(a=>[a.id,a]));
+ function compatible(i,a,b){
+  if(!rules.has(i.definition)||!b)return false;
+  for(const k of ["scope","subject","conditions","trigger","ttlMinutes","mutex"])if(canonical(a[k])!==canonical(b[k]))return false;
+  if(i.status==="scheduled"&&i.node!==b.entry)return false;
+  let nodes;try{nodes=reachable(a,i.node);if(canonical(nodes)!==canonical(reachable(b,i.node)))return false}catch{return false}
+  for(const n of nodes){if(n.type==="cue"&&canonical(oldAssets.get(n.asset))!==canonical(newAssets.get(n.asset)))return false;if(n.type==="schedule"&&canonical(oldDefs.get(n.event))!==canonical(newDefs.get(n.event)))return false}
+  return true
+ }
+ const cancelled=new Set();
+ for(const i of e.state.instances){
+  if(!active.has(i.status))continue;
+  const a=oldDefs.get(i.definition),b=newDefs.get(i.definition);
+  if(cancelled.has(i.parent)||!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
+  else if(a.version!==b.version){i.version=b.version;report.preserved.push(i.id)}
+ }
+ // Do not play old pending cues after a definition was updated, even when the continuation is safe.
+ const affected=new Set([...report.preserved,...report.cancelled]);
+ for(const d of e.deliveries){const m=e.state.inbox.find(m=>m.id===d.id);if(affected.has(m.instance)&&["pending","claimed"].includes(d.status)){d.status="skipped";d.reason="upgrade";delete d.worker;delete d.leaseUntil}}
+ e.revision++;validateEnvelope(newPack,e);return {envelope:e,report}
+}
+export { validateState, envelope, validateEnvelope, transact, migrateEnvelope };
