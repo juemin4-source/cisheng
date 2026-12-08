@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>此生 · 伙伴事件实验室</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 system-ui,sans-serif;margin:0;background:#f5f3ee;color:#27332e}main{max-width:1120px;margin:auto;padding:28px 20px}h1{font-size:25px;margin:0}h2{font-size:16px;margin:0 0 10px}small,.muted{color:#66736c}section{background:#fff;border:1px solid #dedfd7;border-radius:12px;padding:16px;margin:12px 0}button,select,input{font:inherit}button{cursor:pointer;background:#fff;color:#27332e;border:1px solid #b6c5ba;border-radius:7px;padding:7px 12px;margin:3px}button:hover{background:#e8f0e9}button:disabled{opacity:.45;cursor:default}.primary{background:#dce9dc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}label{display:inline-flex;gap:5px;align-items:center}.msg{margin:8px 0;padding:10px 12px;background:#edf1e9;border-radius:10px}.msg small{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.scroll{max-height:510px;overflow:auto}#clock{font-size:23px;font-variant-numeric:tabular-nums}#error{color:#ad4138}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px;border-bottom:1px solid #e5e6e0;text-align:left;overflow-wrap:anywhere}input[type=number]{width:64px}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:15px}}
+</style>
+<main><h1>伙伴事件实验室</h1><div class="muted">独立原型 · 虚拟时钟 · 无真实生活数据 · 不发送系统通知</div>
+<section><div id="clock"></div><div class="row" id="time"></div><div class="row"><button id="tick" class="primary">扫描当前时刻</button><button id="reload">从存档重载</button><button id="reset">重置演示</button><button id="test">运行回归测试</button></div><div id="error" role="status"></div></section>
+<div class="grid"><div>
+<section><h2>生活事实与偏好</h2><div class="row"><label><input type="checkbox" id="quiet">免打扰</label><label><input type="checkbox" id="daily" checked>日常权限</label><label><input type="checkbox" id="work" checked>工作权限</label><label>每日预算<input type="number" id="budget" min="0" max="50" value="4"></label></div>
+<div class="row"><label>项目<select id="subject"><option value="a">A · 游戏开发</option><option value="b">B · 绘画</option></select></label><label>投入分钟<input id="minutes" type="number" min="0" max="1440" value="90"></label><label><input type="checkbox" id="active" checked>项目进行中</label></div><button id="commit">更新事实</button><button id="finish" class="primary">结束计时 · 发送业务事件</button></section>
+<section><h2>事件实例</h2><div class="scroll"><table><thead><tr><th>ID / 剧本</th><th>主体</th><th>状态</th><th>时间 / 操作</th></tr></thead><tbody id="instances"></tbody></table></div></section>
+<section><h2>调度日志</h2><pre id="log"></pre></section></div>
+<div><section><h2>伙伴消息</h2><div id="inbox" class="scroll"></div></section><section><h2>事件定义包</h2><textarea id="pack" style="width:100%;height:180px;font:12px monospace"></textarea><button id="validate">校验并加载</button><small>已有实例使用不同版本时会在下次扫描安全取消。更改剧本须增加版本号；实验环境不会自动迁移。</small></section></div></div>
+</main>
+<script type="module">
+import {compile,initial,transition,runTests} from "./runtime.mjs";
+const $=id=>document.getElementById(id), MIN=60000, START=Date.UTC(2027,0,1,7,0);
+const storageKey="cisheng-partner-lab-v1";
+const seedPack=await fetch("./events.json").then(r=>{if(!r.ok)throw Error("读取事件包失败");return r.json()});
+let pack=compile(seedPack), state=initial(), now=START, signalSeq=0, logs=[];
+let context={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{minutes:90,active:true},b:{minutes:80,active:true}}};
+function add(parent,tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n}
+function button(parent,text,fn){const b=add(parent,"button",text);b.onclick=()=>safe(fn);return b}
+function safe(fn){try{$("error").textContent="";fn();render()}catch(e){$("error").textContent=e.message;render()}}
+function save(){localStorage.setItem(storageKey,JSON.stringify({state,now,signalSeq,context,logs,pack}))}
+function syncInputs(){ $("quiet").checked=context.quiet;$("daily").checked=context.allowedScopes.includes("daily");$("work").checked=context.allowedScopes.includes("work");$("budget").value=context.dailyBudget;showSubject();$("pack").value=JSON.stringify(pack,null,2)}
+function showSubject(){const p=context.subjects[$("subject").value];$("minutes").value=p.minutes;$("active").checked=p.active}
+function readInputs(){context.quiet=$("quiet").checked;context.allowedScopes=["daily","work"].filter(x=>$(x).checked);context.dailyBudget=Number($("budget").value);context.subjects[$("subject").value]={minutes:Number($("minutes").value),active:$("active").checked}}
+function step(input){const result=transition(pack,state,{now,...input},context);state=result.state;logs=[...result.log,...logs].slice(0,50);save()}
+function render(){
+  $("clock").textContent=new Date(now).toISOString().replace("T"," ").slice(0,16)+" UTC（模拟）";
+  $("log").textContent=logs.map(l=>JSON.stringify(l)).join("\n")||"尚无调度日志。";
+  $("instances").replaceChildren();for(const i of state.instances.slice().reverse()){const tr=add($("instances"),"tr");add(tr,"td",i.id+" / "+i.definition+" v"+i.version);add(tr,"td",i.subject);add(tr,"td",i.status+(i.reason?" · "+i.reason:""));const td=add(tr,"td",new Date(i.dueAt).toISOString().slice(5,16));if(["scheduled","waiting","done"].includes(i.status))button(td,"取消链",()=>step({kind:"cancel",instance:i.id}))}
+  $("inbox").replaceChildren();for(const m of state.inbox){const el=add($("inbox"),"div");el.className="msg";add(el,"small",new Date(m.at).toISOString().slice(5,16)+" · "+m.instance);if(m.kind==="say")add(el,"div",m.text);else{const inst=state.instances.find(i=>i.id===m.instance);for(const opt of m.options){const b=button(el,opt.label,()=>step({kind:"choose",instance:m.instance,option:opt.id}));b.disabled=inst?.status!=="waiting"||m.id!==inst.id+":"+inst.node+":choice"}}}
+}
+for(const [label,delta] of [["＋1分钟",1],["＋1小时",60],["＋2小时",120],["＋1天",1440],["＋7天",10080],["＋365天",525600]])button($("time"),label,()=>{now+=delta*MIN;step({kind:"tick"})});
+$("tick").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
+$("commit").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
+$("finish").onclick=()=>safe(()=>{readInputs();step({kind:"signal",name:"session.finished",signalId:"demo-"+(++signalSeq),subject:$("subject").value})});
+$("subject").onchange=showSubject;
+$("reload").onclick=()=>safe(()=>{const raw=localStorage.getItem(storageKey);if(!raw)throw Error("暂无存档");const x=JSON.parse(raw);pack=compile(x.pack);state=x.state;now=x.now;signalSeq=x.signalSeq;context=x.context;logs=x.logs;syncInputs();step({kind:"tick"})});
+$("reset").onclick=()=>safe(()=>{state=initial();now=START;signalSeq=0;logs=[];save()});
+$("test").onclick=()=>safe(()=>{logs=[{event:"regression",passed:runTests().length},...logs]});
+$("validate").onclick=()=>safe(()=>{pack=compile(JSON.parse($("pack").value));step({kind:"tick"});syncInputs()});
+syncInputs();render();
+</script></html>
