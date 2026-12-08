@@ -21,7 +21,7 @@ function templateParts(text){
 function validateTemplate(text,facts,locals){for(const p of templateParts(text))if(p.source)check((p.source==="fact"?facts:locals).has(p.name),"unknown template variable "+p.name)}
 function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if(p.literal!==undefined)return p.literal;const src=p.source==="fact"?facts:locals;const v=own(src,p.name)?src[p.name]:undefined;return scalar(v)&&v!==null&&v!==""?String(v):p.fallback}).join("").slice(0,4000)}
 function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
-function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused","awaiting"].includes(i.status)){const at=i.status==="awaiting"?i.awaitReceipt.deadline:i.dueAt;if(next===null||at<next)next=at}return next}
+function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused","awaiting","offered","action_pending"].includes(i.status)){const at=i.status==="awaiting"?i.awaitReceipt.deadline:["offered","action_pending"].includes(i.status)?i.action.deadline:i.dueAt;if(next===null||at<next)next=at}return next}
 // Optional director policy. Costs describe authored optional interruptions, not business reminders.
 function directorPolicy(context){
  if(context.director===undefined)return null;const p=context.director;
@@ -60,12 +60,17 @@ function drawLine(s,d,i,n){
  if(!bag.remaining.length){bag.remaining=n.lines.map((_,j)=>j);for(let j=bag.remaining.length-1;j>0;j--){const k=Math.floor(rand(s)*(j+1));[bag.remaining[j],bag.remaining[k]]=[bag.remaining[k],bag.remaining[j]]}if(bag.remaining.length>1&&bag.remaining[0]===bag.last){const k=1+Math.floor(rand(s)*(bag.remaining.length-1));[bag.remaining[0],bag.remaining[k]]=[bag.remaining[k],bag.remaining[0]]}}
  bag.last=bag.remaining.shift();s.bags[id]=bag;return n.lines[bag.last]
 }
+function arcKey(id,subject){return JSON.stringify([id,subject])}
 function compile(input){
   const pack=copy(input);check(object(pack)&&pack.schema===1&&Array.isArray(pack.events)&&pack.events.length>0&&pack.events.length<=5000,"bad pack");
   const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]),locals=new Set(pack.locals??[]), assets=new Map();
   for(const list of [pack.facts??[],pack.scopes??[],pack.locals??[]])check(Array.isArray(list)&&list.length<=256&&new Set(list).size===list.length&&list.every(key),"bad registry");
   check(Array.isArray(pack.assets??[])&&(pack.assets??[]).length<=10000,"bad asset registry");
   for(const a of pack.assets??[]){check(object(a)&&key(a.id)&&!assets.has(a.id)&&["image","voice","music","animation"].includes(a.kind)&&whole(a.version,1,999999)&&Object.keys(a).every(k=>["id","kind","version"].includes(k)),"bad asset");assets.set(a.id,a)}
+  const arcDefs=new Map(),capDefs=new Map();
+  for(const [list,max] of [[pack.arcs??[],256],[pack.capabilities??[],256]])check(Array.isArray(list)&&list.length<=max,"bad registry");
+  for(const x of pack.arcs??[]){check(object(x)&&key(x.id)&&!arcDefs.has(x.id)&&scopes.has(x.scope)&&["global","subject"].includes(x.subject)&&Array.isArray(x.stages)&&x.stages.length>=2&&x.stages.length<=32&&new Set(x.stages).size===x.stages.length&&x.stages.every(key)&&Object.keys(x).every(k=>["id","scope","subject","stages"].includes(k)),"bad arc");arcDefs.set(x.id,x)}
+  for(const x of pack.capabilities??[]){check(object(x)&&key(x.id)&&!capDefs.has(x.id)&&whole(x.version,1,999999)&&scopes.has(x.scope)&&["global","subject"].includes(x.subject)&&Object.keys(x).every(k=>["id","version","scope","subject"].includes(k)),"bad capability");capDefs.set(x.id,x)}
   const flagDefs=new Map();
  check(Array.isArray(pack.flags??[])&&(pack.flags??[]).length<=256,"bad flag registry");
  for(const f of pack.flags??[]){check(object(f)&&key(f.id)&&!flagDefs.has(f.id)&&scopes.has(f.scope)&&["global","subject"].includes(f.subject)&&Array.isArray(f.values)&&f.values.length>=1&&f.values.length<=16&&f.values.every(v=>typeof v==="boolean"||typeof v==="string"&&key(v))&&new Set(f.values).size===f.values.length&&Object.keys(f).every(k=>["id","scope","subject","values"].includes(k)),"bad flag");flagDefs.set(f.id,f)}
@@ -75,6 +80,7 @@ function compile(input){
     check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
     check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
     check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c,false,d));if(d.salience!==undefined){check(Array.isArray(d.salience)&&d.salience.length<=8,"bad salience");for(const x of d.salience){check(object(x)&&whole(x.bonus,1,100),"bad salience bonus");cond(x.condition,false,d)}}if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
+    if(d.arc!==undefined){const x=arcDefs.get(d.arc.id);check(x&&x.scope===d.scope&&x.subject===d.subject&&x.stages.includes(d.arc.stage),"bad arc membership")}
     if(d.style!==undefined)check(object(d.style)&&key(d.style.topic)&&["chat","letter","voice","call","scene"].includes(d.style.channel)&&whole(d.style.cost,1,10)&&whole(d.style.interrupt,0,3),"bad event style");
     const t=d.trigger;check(object(t)&&["window","signal","followup","calendar"].includes(t.kind),"invalid trigger");
     if(["window","calendar"].includes(t.kind))check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
@@ -91,6 +97,8 @@ function compile(input){
       switch(n.type){
         case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));if(n.selection!==undefined)check(n.selection==="shuffle"&&new Set(n.lines).size===n.lines.length,"bad shuffle lines");return [n.next];
         case "mark":{const f=flagFor(n.flag,d);check(n.clear===true?n.value===undefined:declaredFlagValue(f,n.value)&&n.clear===undefined,"bad flag write");return [n.next]}
+        case "advance":{const x=arcDefs.get(d.arc?.id);check(x&&nodes.get(n.next)?.type==="end","advance must terminate arc scene");const pos=x.stages.indexOf(d.arc.stage);check(n.to===x.stages[pos+1]||pos===x.stages.length-1&&n.to===null,"invalid arc transition");return [n.next]}
+        case "offer":{const x=capDefs.get(n.capability);check(x&&x.scope===d.scope&&x.subject===d.subject&&typeof n.label==="string"&&n.label.length>=1&&n.label.length<=100&&whole(n.timeoutMs,1000,300000),"bad offer");return [n.success,n.failure,n.decline]}
         case "wait":check(whole(n.ms,1,300000),"bad wait");return [n.next];
         case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");if(n.await!==undefined){check(object(n.await)&&n.action==="play"&&["voice","music"].includes(n.kind)&&whole(n.await.timeoutMs,1,300000)&&key(n.await.failure),"bad cue await");return [n.next,n.await.failure]}return [n.next];
         case "set":check(locals.has(n.name)&&scalar(n.value),"bad local assignment");return [n.next];
@@ -107,7 +115,7 @@ function compile(input){
     visit(d.entry);check(done.size===nodes.size,"unreachable node");defs.set(d.id,d)
   }
   const visited=new Set(),active=new Set();
-  function visitSchedule(id){check(!active.has(id),"schedule cycle");if(visited.has(id))return;active.add(id);const d=defs.get(id);for(const n of d.nodes.filter(n=>n.type==="schedule")){const child=defs.get(n.event);check(child&&child.trigger.kind==="followup"&&child.subject===d.subject&&child.scope===d.scope,"invalid followup");visitSchedule(child.id)}active.delete(id);visited.add(id)}
+  function visitSchedule(id){check(!active.has(id),"schedule cycle");if(visited.has(id))return;active.add(id);const d=defs.get(id);for(const n of d.nodes.filter(n=>n.type==="schedule")){const child=defs.get(n.event);check(child&&child.trigger.kind==="followup"&&child.subject===d.subject&&child.scope===d.scope,"invalid followup");check(JSON.stringify(child.arc??null)===JSON.stringify(d.arc??null),"followup must share arc stage");visitSchedule(child.id)}active.delete(id);visited.add(id)}
   for(const id of defs.keys())visitSchedule(id);
   return pack
 }
@@ -135,7 +143,7 @@ function transition(pack,previous,input,context){
   s.attempts=s.attempts.filter(a=>Number(a.slice(a.lastIndexOf(":")+1))>=earliestDay);
   s.starts=s.starts.filter(t=>dayAt(t,840)>=earliestDay);
   const attempts=new Set(s.attempts),signalIds=new Set(s.signals),outputIds=new Set(s.inbox.map(m=>m.id));
-  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused","awaiting"];
+  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused","awaiting","offered","action_pending"];
   const instKey=(d,subject)=>JSON.stringify([d,subject]);
   function indexInstance(i){if(i.startedAt!==null){const k=instKey(i.definition,i.subject);latestStarts.set(k,Math.max(latestStarts.get(k)??-1,i.startedAt))}if(activeStatuses.includes(i.status)){if(!activeBySubject.has(i.subject))activeBySubject.set(i.subject,[]);activeBySubject.get(i.subject).push(i)}}
   for(const i of s.instances)indexInstance(i);
@@ -147,15 +155,21 @@ function transition(pack,previous,input,context){
   const find=id=>s.instances.find(i=>i.id===id);
   function values(d,subject){return d.subject==="global"?(context.global??{}):own(context.subjects,subject)?context.subjects[subject]:undefined}
   function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&object(values(d,subject))}
-  function eligible(d,subject){return authorized(d,subject)&&d.conditions.every(c=>matches(c,d,subject,{}))}
+  function arcOf(d,subject){return d.arc&&s.arcs?.[arcKey(d.arc.id,subject)]}
+  function arcEligible(d,subject){const x=arcOf(d,subject);return !d.arc||x?.status==="active"&&x.stage===d.arc.stage}
+  function eligible(d,subject){return authorized(d,subject)&&arcEligible(d,subject)&&d.conditions.every(c=>matches(c,d,subject,{}))}
+  function capabilityAllowed(d,id){const x=(pack.capabilities??[]).find(v=>v.id===id);return !!x&&(context.capabilities??[]).some(v=>v.id===id&&v.version===x.version)&&context.allowedScopes.includes(d.scope)}
+  function sameArc(i,d){return !d.arc||arcEligible(d,i.subject)&&arcOf(d,i.subject).generation===i.arcGeneration}
   function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
   function cooldown(d,subject){const last=latestStarts.get(instKey(d.id,subject));return last===undefined||now-last>=d.cooldownMinutes*MIN}
   function busy(d,subject){return (activeBySubject.get(subject)??[]).some(i=>activeStatuses.includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
-  function cancel(i,reason){if(activeStatuses.includes(i.status)){i.status="cancelled";delete i.awaitReceipt;i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
+  function cancel(i,reason){if(activeStatuses.includes(i.status)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
   function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!outputIds.has(id),"duplicate output");outputIds.add(id);s.inbox.push({id,instance:i.id,at:now,kind,...payload});return id}
-  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};s.instances.push(i);indexInstance(i);return i}
+  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};if(d.arc)i.arcGeneration=arcOf(d,subject).generation;s.instances.push(i);indexInstance(i);return i}
   function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=idx.nodes.get(d.id);for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
     case "say":emit(i,"say",{text:renderTemplate(drawLine(s,d,i,n),values(d,i.subject),i.locals)});i.node=n.next;break;
+    case "advance":{const x=arcOf(d,i.subject);check(sameArc(i,d),"stale arc");x.stage=n.to??x.stage;x.status=n.to===null?"completed":"active";x.updatedAt=now;for(const peer of s.instances)if(peer.id!==i.id&&peer.subject===i.subject&&peer.arcGeneration===i.arcGeneration&&defs.get(peer.definition)?.arc?.id===d.arc.id&&activeStatuses.includes(peer.status))cancel(peer,"arc_advanced");log.push({event:"arc_advance",id:d.arc.id,subject:i.subject,stage:x.stage,status:x.status});i.node=n.next;break}
+    case "offer":{if(!capabilityAllowed(d,n.capability)){i.node=n.failure;break}const cap=pack.capabilities.find(x=>x.id===n.capability);const id=emit(i,"offer",{capability:cap.id,capabilityVersion:cap.version,label:n.label});i.action={id,capability:cap.id,version:cap.version,deadline:Math.min(i.expiresAt,now+n.timeoutMs)};i.status="offered";return}
     case "wait":i.node=n.next;i.dueAt=now+n.ms;i.status="paused";log.push({event:"pause",id:i.id,dueAt:i.dueAt});return;
     case "cue":{const a=assets.get(n.asset);const deadline=n.await?Math.min(i.expiresAt,now+n.await.timeoutMs):null;const id=emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action,...(n.await?{awaitUntil:deadline}:{})});if(n.await){i.status="awaiting";i.awaitReceipt={id,deadline,success:n.next,failure:n.await.failure};log.push({event:"await_receipt",id:i.id,receipt:id});return}i.node=n.next;break}
     case "set":i.locals[n.name]=n.value;i.node=n.next;break;
@@ -170,21 +184,35 @@ function transition(pack,previous,input,context){
   function start(i,d){i.startedAt=now;latestStarts.set(instKey(d.id,i.subject),now);s.starts.push(now);if(director||s.directorHistory){const style=eventStyle(d);history.push({at:now,definition:d.id,topic:style.topic,channel:style.channel,cost:style.cost,interrupt:style.interrupt});if(history.length>1200)history.shift()}log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
   // Recheck even when quiet; stale or revoked instances must never resume.
   for(const i of s.instances.slice()){
-    if(!["scheduled","waiting","paused","awaiting"].includes(i.status))continue;
+    if(!activeStatuses.includes(i.status))continue;
     const d=defs.get(i.definition);
     if(!d||d.version!==i.version){cancel(i,"version");continue}
     if(now>=i.expiresAt){cancel(i,"expired");continue}
     if(!authorized(d,i.subject)){cancel(i,"scope_or_subject");continue}
-    if(["waiting","paused","awaiting"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
+    if(!sameArc(i,d)){cancel(i,"arc_inactive");continue}
+    if(["offered","action_pending"].includes(i.status)&&!capabilityAllowed(d,i.action.capability)){cancel(i,"capability_revoked");continue}
+    if(["waiting","paused","awaiting","offered","action_pending"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
   }
   function finishReceipt(i,success){const r=i.awaitReceipt;i.node=success?r.success:r.failure;delete i.awaitReceipt;log.push({event:"receipt",id:i.id,success});run(i,defs.get(i.definition))}
-  if(input.kind==="receipt"){const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");const completedAt=input.completedAt??now;check(whole(completedAt,0,now),"invalid completion time");finishReceipt(i,input.success&&completedAt<i.awaitReceipt.deadline)}
+  function finishAction(i,outcome){const d=defs.get(i.definition),n=idx.nodes.get(d.id).get(i.node);i.node=n[outcome];delete i.action;log.push({event:"action_result",id:i.id,outcome});run(i,d)}
+  if(input.kind==="arc_control"){
+    const x=(pack.arcs??[]).find(v=>v.id===input.arc);check(x&&context.allowedScopes.includes(x.scope),"arc not authorized");const subject=x.subject==="global"?"global":input.subject;check(key(subject)&&(x.subject==="global"||own(context.subjects,subject)&&object(context.subjects[subject])),"invalid arc subject");s.arcs=s.arcs??{};const k=arcKey(x.id,subject),old=s.arcs[k],op=input.operation;
+    if(op==="start"||op==="restart"){check(op==="start"?!old:old&&["completed","abandoned"].includes(old.status),"invalid arc start");s.arcs[k]={id:x.id,subject,generation:(old?.generation??0)+1,stage:x.stages[0],status:"active",updatedAt:now}}
+    else{check(old&&((op==="pause"&&old.status==="active")||(op==="resume"&&old.status==="paused")||(op==="abandon"&&["active","paused"].includes(old.status))),"invalid arc control");old.status=op==="pause"?"paused":op==="resume"?"active":"abandoned";old.updatedAt=now;if(op!=="resume")for(const i of s.instances)if(i.subject===subject&&i.arcGeneration===old.generation&&defs.get(i.definition)?.arc?.id===x.id&&activeStatuses.includes(i.status))cancel(i,"arc_"+op)}
+    log.push({event:"arc_control",arc:x.id,subject,operation:op})
+  }else if(input.kind==="action_decision"||input.kind==="action_result"){
+    const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};
+    check(i&&i.action?.id===input.actionId,"stale action");check(now<i.action.deadline,"expired action");
+    if(input.kind==="action_decision"){check(i.status==="offered"&&typeof input.accept==="boolean","invalid action decision");if(input.accept){i.status="action_pending";log.push({event:"action_confirmed",id:i.id,action:i.action.id})}else finishAction(i,"decline")}
+    else{check(i.status==="action_pending"&&typeof input.success==="boolean","invalid action result");finishAction(i,input.success?"success":"failure")}
+  }else if(input.kind==="receipt"){const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");const completedAt=input.completedAt??now;check(whole(completedAt,0,now),"invalid completion time");finishReceipt(i,input.success&&completedAt<i.awaitReceipt.deadline)}
   else if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
   else if(input.kind==="choose"){
     const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
     const node=d.nodes.find(n=>n.id===i.node);check(input.choiceId===i.id+":"+i.node+":choice","stale choice");const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
     i.answer=option.id;if(node.saveAs!==undefined){i.locals=i.locals??{};i.locals[node.saveAs]=option.id}i.node=option.next;run(i,d)
   } else if(input.kind==="tick"||input.kind==="signal"){
+    for(const i of s.instances.filter(i=>["offered","action_pending"].includes(i.status)&&i.action.deadline<=now)){if(!context.quiet)finishAction(i,"failure")}
     for(const i of s.instances.filter(i=>i.status==="awaiting"&&i.awaitReceipt.deadline<=now)){if(i.status==="awaiting"&&!context.quiet)finishReceipt(i,false)}
     // Resume committed performances before new starts. Quiet defers them, TTL still applies.
     for(const i of s.instances.filter(i=>i.status==="paused"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
