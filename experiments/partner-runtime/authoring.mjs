@@ -10,7 +10,7 @@ function parseScript(source,validate){
   function number(s,min,max){const n=Number(s);require(/^\d+$/.test(s)&&Number.isSafeInteger(n)&&n>=min&&n<=max,"整数超出范围："+s);return n}
   function time(s,end=false){require(/^(\d{2}):(\d{2})$/.test(s),"时间格式应为 HH:MM");const [h,m]=s.split(":").map(Number);require(m<60&&(h<24||end&&h===24&&m===0),"无效时间："+s);return h*60+m}
   function duration(s,min=0){const m=/^(\d+)(m|h|d)$/.exec(s);require(m,"时长应为 15m、2h 或 7d");const v=Number(m[1])*({m:1,h:60,d:1440}[m[2]]);require(Number.isSafeInteger(v)&&v>=min&&v<=5256000,"无效时长");return v}
-  function condition(s){const m=/^(\S+)\s+(eq|gte|exists)(?:\s+(.+))?$/.exec(s);require(m,"条件格式：事实名 eq/gte/exists [JSON值]");let c={fact:m[1],op:m[2]};if(c.op!=="exists"){require(m[3]!==undefined,"缺少条件值");try{c.value=JSON.parse(m[3])}catch{err("条件值必须是 JSON 字面量")}}else require(m[3]===undefined,"exists 不接受值");return c}
+  function condition(s){const m=/^(\S+)\s+(eq|gte|exists)(?:\s+(.+))?$/.exec(s);require(m,"条件格式：事实名 eq/gte/exists [JSON值]");let c={fact:m[1],op:m[2]};if(c.fact.startsWith("local.")){c.source="local";c.fact=c.fact.slice(6)}else if(c.fact.startsWith("fact.")){c.source="fact";c.fact=c.fact.slice(5)}if(c.op!=="exists"){require(m[3]!==undefined,"缺少条件值");try{c.value=JSON.parse(m[3])}catch{err("条件值必须是 JSON 字面量")}}else require(m[3]===undefined,"exists 不接受值");return c}
   function arrow(s){const i=s.lastIndexOf(" -> ");require(i>=0,"缺少 -> 后续节点");const text=s.slice(0,i).trim(),next=s.slice(i+4).trim();require(text&&next&&!/\s/.test(next),"无效跳转");return {text,next}}
   function closeNode(){if(!node)return;if(node.type==="say")require(node.lines.length,"say 节点没有台词");if(node.type==="choice")require(node.options.length>=2,"choice 至少需要两个选项");node=null}
   function closeEvent(){closeNode();if(!event)return;require(event.trigger&&event.entry&&event.nodes.length,"缺少 trigger 或节点");event=null}
@@ -18,12 +18,14 @@ function parseScript(source,validate){
     line++;const s=raw.trim();if(!s||s.startsWith("#"))continue;
     if(s.startsWith("@")){
       closeNode();const [cmd,...args]=tokens(s), rest=args.join(" ");
-      if(cmd==="@facts"||cmd==="@scopes"){require(!event,"注册表必须在事件外");const target=cmd==="@facts"?pack.facts:pack.scopes;require(args.length,"注册表不能为空");target.push(...args);continue}
+      if(cmd==="@facts"||cmd==="@scopes"||cmd==="@locals"){require(!event,"注册表必须在事件外");const target=cmd==="@facts"?pack.facts:cmd==="@scopes"?pack.scopes:(pack.locals??=[]);require(args.length,"注册表不能为空");target.push(...args);continue}
+      if(cmd==="@asset"){require(!event&&args.length===3,"资源格式：@asset ID 类型 版本");(pack.assets??=[]).push({id:args[0],kind:args[1],version:number(args[2],1,999999)});continue}
       if(cmd==="@event"){closeEvent();require(args.length===1&&!ids.has(args[0]),"无效或重复事件 ID");event={id:args[0],version:1,subject:"global",scope:"daily",weight:100,priority:10,cooldownMinutes:0,ttlMinutes:1440,conditions:[],entry:"",nodes:[]};ids.set(event.id,line);pack.events.push(event);continue}
       if(cmd==="@end"){require(event&&args.length===0,"无效 @end");closeEvent();continue}
       require(event,"事件外的指令");require(!event.nodes.length,"事件参数必须写在节点之前");
       switch(cmd){
         case "@version":require(args.length===1,"版本格式错误");event.version=number(rest,1,999999);break;
+        case "@mutex":require(args.length===1,"互斥组格式错误");event.mutex=rest;break;
         case "@scope":require(args.length===1,"范围格式错误");event.scope=rest;break;
         case "@subject":require(args.length===1&&["global","subject"].includes(rest),"主体应为 global 或 subject");event.subject=rest;break;
         case "@weight":require(args.length===1,"权重格式错误");event.weight=number(rest,1,10000);break;
@@ -41,9 +43,13 @@ function parseScript(source,validate){
       if(!event.entry)event.entry=id;
       switch(type){
         case "say":require(args.length===2&&args[0]==="->","say 格式：:: id say -> next");node.next=args[1];node.lines=[];break;
-        case "choice":require(!args.length,"choice 不接受额外参数");node.options=[];break;
+        case "choice":require(!args.length||args.length===2&&args[0]==="save","choice 格式：choice [save 变量]");node.options=[];if(args.length)node.saveAs=args[1];break;
+        case "wait":{require(args.length===3&&args[1]==="->","wait 格式：2s -> next");const m=/^(\d+)(ms|s)$/.exec(args[0]);require(m,"wait 单位为 ms 或 s");node.ms=number(m[1],1,300000)*(m[2]==="s"?1000:1);node.next=args[2];break}
+        case "cue":require(args.length===5&&args[3]==="->","cue 格式：类型 资源ID 动作 -> next");node.kind=args[0];node.asset=args[1];node.action=args[2];node.next=args[4];break;
+        case "set":{const x=arrow(args.join(" "));const m=/^(\S+)\s+(.+)$/.exec(x.text);require(m,"set 格式：变量 JSON值 -> next");node.name=m[1];try{node.value=JSON.parse(m[2])}catch{err("set 值必须为 JSON 字面量")}node.next=x.next;break}
+        case "random":require(!args.length,"random 后面写权重分支");node.paths=[];break;
         case "branch":{const m=/^(.+)\s+\?\s+(\S+)\s+:\s+(\S+)$/.exec(args.join(" "));require(m,"branch 格式：条件 ? yes : no");node.condition=condition(m[1]);node.yes=m[2];node.no=m[3];break}
-        case "schedule":require(args.length===4&&args[2]==="->","schedule 格式：事件ID 2h -> next");node.event=args[0];node.delayMinutes=duration(args[1],1);node.next=args[3];break;
+        case "schedule":require((args.length===4&&args[2]==="->")||(args.length===6&&args[2]==="carry"&&args[4]==="->"),"schedule 格式：事件ID 2h [carry 变量,变量] -> next");node.event=args[0];node.delayMinutes=duration(args[1],1);node.next=args[args.length-1];if(args.length===6)node.carry=args[3].split(",");break;
         case "end":require(!args.length,"end 不接受参数");break;
         default:err("未知节点类型 "+type)
       }event.nodes.push(node);continue
@@ -51,12 +57,13 @@ function parseScript(source,validate){
     require(node,"台词或选项必须在节点中");
     if(node.type==="say"&&s.startsWith("> ")){node.lines.push(s.slice(2));continue}
     if(node.type==="choice"&&s.startsWith("- ")){const a=arrow(s.slice(2));const m=/^(\S+)\s+(.+)$/.exec(a.text);require(m,"选项格式：- ID 文案 -> next");node.options.push({id:m[1],label:m[2],next:a.next});continue}
+    if(node.type==="random"&&s.startsWith("- ")){const x=arrow(s.slice(2));node.paths.push({weight:number(x.text,1,10000),next:x.next});continue}
     err("此节点不接受该内容")
   }
   closeEvent();
   if(new Set(pack.facts).size!==pack.facts.length||new Set(pack.scopes).size!==pack.scopes.length)err("注册表有重复项");
   // Attach event/line context to structural errors where possible.
-  for(const d of pack.events){const nodes=new Set(d.nodes.map(n=>n.id));for(const n of d.nodes){const edges=n.type==="say"||n.type==="schedule"?[n.next]:n.type==="branch"?[n.yes,n.no]:n.type==="choice"?n.options.map(o=>o.next):[];for(const edge of edges)if(!nodes.has(edge))throw Error("第 "+locations.get(d.id+"/"+n.id)+" 行 ["+d.id+"]：目标节点不存在 "+edge)}}
+  for(const d of pack.events){const nodes=new Set(d.nodes.map(n=>n.id));for(const n of d.nodes){const edges=["say","schedule","wait","cue","set"].includes(n.type)?[n.next]:n.type==="branch"?[n.yes,n.no]:n.type==="choice"?n.options.map(o=>o.next):n.type==="random"?n.paths.map(p=>p.next):[];for(const edge of edges)if(!nodes.has(edge))throw Error("第 "+locations.get(d.id+"/"+n.id)+" 行 ["+d.id+"]：目标节点不存在 "+edge)}}
   try{return validate(pack)}catch(e){throw Error("剧本包校验失败："+e.message)}
 }
 
