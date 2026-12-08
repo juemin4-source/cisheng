@@ -10,7 +10,7 @@ function parseScript(source,validate){
   function number(s,min,max){const n=Number(s);require(/^\d+$/.test(s)&&Number.isSafeInteger(n)&&n>=min&&n<=max,"整数超出范围："+s);return n}
   function time(s,end=false){require(/^(\d{2}):(\d{2})$/.test(s),"时间格式应为 HH:MM");const [h,m]=s.split(":").map(Number);require(m<60&&(h<24||end&&h===24&&m===0),"无效时间："+s);return h*60+m}
   function duration(s,min=0){const m=/^(\d+)(m|h|d)$/.exec(s);require(m,"时长应为 15m、2h 或 7d");const v=Number(m[1])*({m:1,h:60,d:1440}[m[2]]);require(Number.isSafeInteger(v)&&v>=min&&v<=5256000,"无效时长");return v}
-  function condition(s){const m=/^(\S+)\s+(eq|gte|exists)(?:\s+(.+))?$/.exec(s);require(m,"条件格式：事实名 eq/gte/exists [JSON值]");let c={fact:m[1],op:m[2]};if(c.fact.startsWith("local.")){c.source="local";c.fact=c.fact.slice(6)}else if(c.fact.startsWith("fact.")){c.source="fact";c.fact=c.fact.slice(5)}else if(c.fact.startsWith("flag.")){c.source="flag";c.fact=c.fact.slice(5)}if(c.op!=="exists"){require(m[3]!==undefined,"缺少条件值");try{c.value=JSON.parse(m[3])}catch{err("条件值必须是 JSON 字面量")}}else require(m[3]===undefined,"exists 不接受值");return c}
+  function condition(s){const m=/^(\S+)\s+(eq|neq|gte|lte|lt|gt|exists)(?:\s+(.+))?$/.exec(s);require(m,"条件格式：事实名 eq/gte/exists [JSON值]");let c={fact:m[1],op:m[2]};if(c.fact.startsWith("local.")){c.source="local";c.fact=c.fact.slice(6)}else if(c.fact.startsWith("fact.")){c.source="fact";c.fact=c.fact.slice(5)}else if(c.fact.startsWith("flag.")){c.source="flag";c.fact=c.fact.slice(5)}if(c.op!=="exists"){require(m[3]!==undefined,"缺少条件值");try{c.value=JSON.parse(m[3])}catch{err("条件值必须是 JSON 字面量")}}else require(m[3]===undefined,"exists 不接受值");return c}
   function arrow(s){const i=s.lastIndexOf(" -> ");require(i>=0,"缺少 -> 后续节点");const text=s.slice(0,i).trim(),next=s.slice(i+4).trim();require(text&&next&&!/\s/.test(next),"无效跳转");return {text,next}}
   function closeNode(){if(!node)return;if(node.type==="say")require(node.lines.length,"say 节点没有台词");if(node.type==="choice")require(node.options.length>=2,"choice 至少需要两个选项");node=null}
   function closeEvent(){closeNode();if(!event)return;require(event.trigger&&event.entry&&event.nodes.length,"缺少 trigger 或节点");event=null}
@@ -35,7 +35,12 @@ function parseScript(source,validate){
         case "@cooldown":event.cooldownMinutes=duration(rest);break;
         case "@ttl":event.ttlMinutes=duration(rest,1);break;
         case "@if":event.conditions.push(condition(rest));break;
-        case "@trigger":require(!event.trigger,"重复触发器");if(args[0]==="window"){require(args.length===3,"window 需要起止时刻");event.trigger={kind:"window",start:time(args[1]),end:time(args[2],true)}}else if(args[0]==="signal"){require(args.length===2,"signal 需要事件名");event.trigger={kind:"signal",name:args[1]}}else{require(rest==="followup","未知触发类型");event.trigger={kind:"followup"}}break;
+        case "@if-json":{let c;try{c=JSON.parse(rest)}catch{err("条件必须是 JSON 对象")}event.conditions.push(c);break}
+        case "@trigger":require(!event.trigger,"重复触发器");if(args[0]==="window"){require(args.length===3,"window 需要起止时刻");event.trigger={kind:"window",start:time(args[1]),end:time(args[2],true)}}else if(args[0]==="signal"){require(args.length===2,"signal 需要事件名");event.trigger={kind:"signal",name:args[1]}}
+          else if(args[0]==="weekly"){require(args.length===4,"weekly 格式：1,5 08:00 10:00");event.trigger={kind:"calendar",rule:"weekly",days:args[1].split(",").map(x=>number(x,0,6)),start:time(args[2]),end:time(args[3],true)}}
+          else if(args[0]==="monthly"){require(args.length===5,"monthly 格式：31 skip/last 08:00 10:00");event.trigger={kind:"calendar",rule:"monthly",day:number(args[1],1,31),missing:args[2],start:time(args[3]),end:time(args[4],true)}}
+          else if(args[0]==="annual"){require(args.length===5&&/^\d{2}-\d{2}$/.test(args[1]),"annual 格式：02-29 skip/last 08:00 10:00");const [m,d]=args[1].split("-");event.trigger={kind:"calendar",rule:"annual",month:number(m,1,12),day:number(d,1,31),missing:args[2],start:time(args[3]),end:time(args[4],true)}}
+          else{require(rest==="followup","未知触发类型");event.trigger={kind:"followup"}}break;
         default:err("未知参数 "+cmd)
       }continue
     }
@@ -51,6 +56,7 @@ function parseScript(source,validate){
         case "cue":require(args.length===5&&args[3]==="->","cue 格式：类型 资源ID 动作 -> next");node.kind=args[0];node.asset=args[1];node.action=args[2];node.next=args[4];break;
         case "set":{const x=arrow(args.join(" "));const m=/^(\S+)\s+(.+)$/.exec(x.text);require(m,"set 格式：变量 JSON值 -> next");node.name=m[1];try{node.value=JSON.parse(m[2])}catch{err("set 值必须为 JSON 字面量")}node.next=x.next;break}
         case "random":require(!args.length,"random 后面写权重分支");node.paths=[];break;
+        case "branch-json":{const m=/^(.+)\s+\?\s+(\S+)\s+:\s+(\S+)$/.exec(args.join(" "));require(m,"branch-json 格式：JSON ? yes : no");node.type="branch";try{node.condition=JSON.parse(m[1])}catch{err("条件必须是 JSON 对象")}node.yes=m[2];node.no=m[3];break}
         case "branch":{const m=/^(.+)\s+\?\s+(\S+)\s+:\s+(\S+)$/.exec(args.join(" "));require(m,"branch 格式：条件 ? yes : no");node.condition=condition(m[1]);node.yes=m[2];node.no=m[3];break}
         case "schedule":require((args.length===4&&args[2]==="->")||(args.length===6&&args[2]==="carry"&&args[4]==="->"),"schedule 格式：事件ID 2h [carry 变量,变量] -> next");node.event=args[0];node.delayMinutes=duration(args[1],1);node.next=args[args.length-1];if(args.length===6)node.carry=args[3].split(",");break;
         case "end":require(!args.length,"end 不接受参数");break;
