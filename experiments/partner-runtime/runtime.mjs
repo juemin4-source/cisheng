@@ -12,15 +12,28 @@ function own(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k)}
 
 function object(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
 
+function scalar(v){return v===null||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)||typeof v==="string"&&v.length<=1000}
+function templateParts(text){
+  const out=[];let pos=0;const re=/\{\{(fact|local)\.([A-Za-z0-9_.:-]{1,100})\|([^{}\r\n]{1,160})\}\}/g;let m;
+  while((m=re.exec(text))!==null){const before=text.slice(pos,m.index);check(!/\{\{|\}\}/.test(before),"malformed template");out.push({literal:before},{source:m[1],name:m[2],fallback:m[3]});pos=re.lastIndex}
+  const tail=text.slice(pos);check(!/\{\{|\}\}/.test(tail),"malformed template");out.push({literal:tail});return out
+}
+function validateTemplate(text,facts,locals){for(const p of templateParts(text))if(p.source)check((p.source==="fact"?facts:locals).has(p.name),"unknown template variable "+p.name)}
+function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if(p.literal!==undefined)return p.literal;const src=p.source==="fact"?facts:locals;const v=own(src,p.name)?src[p.name]:undefined;return scalar(v)&&v!==null&&v!==""?String(v):p.fallback}).join("").slice(0,4000)}
+function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
+function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused"].includes(i.status)){if(next===null||i.dueAt<next)next=i.dueAt}return next}
+
 function compile(input){
   const pack=copy(input);check(object(pack)&&pack.schema===1&&Array.isArray(pack.events)&&pack.events.length>0&&pack.events.length<=5000,"bad pack");
-  const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]);
-  check([...facts,...scopes].every(key),"bad registry");
-  function cond(c){check(object(c)&&facts.has(c.fact)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(c.value===null||["string","number","boolean"].includes(typeof c.value),"invalid literal")}
+  const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]),locals=new Set(pack.locals??[]), assets=new Map();
+  for(const list of [pack.facts??[],pack.scopes??[],pack.locals??[]])check(Array.isArray(list)&&list.length<=256&&new Set(list).size===list.length&&list.every(key),"bad registry");
+  check(Array.isArray(pack.assets??[])&&(pack.assets??[]).length<=10000,"bad asset registry");
+  for(const a of pack.assets??[]){check(object(a)&&key(a.id)&&!assets.has(a.id)&&["image","voice","music","animation"].includes(a.kind)&&whole(a.version,1,999999)&&Object.keys(a).every(k=>["id","kind","version"].includes(k)),"bad asset");assets.set(a.id,a)}
+  function cond(c,allowLocal=false){check(object(c)&&(c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(scalar(c.value),"invalid literal")}
   for(const d of pack.events){
     check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
     check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
-    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(cond);
+    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c));if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
     const t=d.trigger;check(object(t)&&["window","signal","followup"].includes(t.kind),"invalid trigger");
     if(t.kind==="window")check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
     if(t.kind==="signal")check(key(t.name),"invalid signal");
@@ -29,10 +42,14 @@ function compile(input){
     for(const n of d.nodes){check(key(n.id)&&!nodes.has(n.id),"duplicate node");nodes.set(n.id,n)}
     function edges(n){
       switch(n.type){
-        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");return [n.next];
-        case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");return n.options.map(o=>o.next);
-        case "branch":cond(n.condition);return [n.yes,n.no];
-        case "schedule":check(key(n.event)&&whole(n.delayMinutes,1,5256000),"bad schedule");return [n.next];
+        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));return [n.next];
+        case "wait":check(whole(n.ms,1,300000),"bad wait");return [n.next];
+        case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");return [n.next];
+        case "set":check(locals.has(n.name)&&scalar(n.value),"bad local assignment");return [n.next];
+        case "random":check(Array.isArray(n.paths)&&n.paths.length>=2&&n.paths.length<=16&&n.paths.every(p=>object(p)&&whole(p.weight,1,10000)&&key(p.next)),"bad random");return n.paths.map(p=>p.next);
+        case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");if(n.saveAs!==undefined)check(locals.has(n.saveAs),"bad choice variable");return n.options.map(o=>o.next);
+        case "branch":cond(n.condition,true);return [n.yes,n.no];
+        case "schedule":check(key(n.event)&&whole(n.delayMinutes,1,5256000),"bad schedule");if(n.carry!==undefined)check(Array.isArray(n.carry)&&n.carry.length<=32&&new Set(n.carry).size===n.carry.length&&n.carry.every(v=>locals.has(v)),"bad carry");return [n.next];
         case "end":return [];
         default:throw Error("unknown instruction "+n.type)
       }
@@ -60,44 +77,52 @@ function transition(pack,previous,input,context){
   check(object(context)&&Array.isArray(context.allowedScopes)&&whole(context.offsetMinutes,-840,840)&&whole(context.dailyBudget,0,50),"invalid context");
   const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), defs=new Map(pack.events.map(d=>[d.id,d]));
   s.now=now;s.revision++;
-  const log=[];
+  const log=[];const assets=new Map((pack.assets??[]).map(a=>[a.id,a]));
   const find=id=>s.instances.find(i=>i.id===id);
   function values(d,subject){return d.subject==="global"?(context.global??{}):own(context.subjects,subject)?context.subjects[subject]:undefined}
-  function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&values(d,subject)!==undefined}
+  function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&object(values(d,subject))}
   function eligible(d,subject){return authorized(d,subject)&&d.conditions.every(c=>testCondition(c,values(d,subject)))}
   function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
   function cooldown(d,subject){return !s.instances.some(i=>i.definition===d.id&&i.subject===subject&&i.startedAt!==null&&now-i.startedAt<d.cooldownMinutes*MIN)}
-  function busy(d,subject){return s.instances.some(i=>i.definition===d.id&&i.subject===subject&&["scheduled","waiting","running"].includes(i.status))}
-  function cancel(i,reason){if(["scheduled","waiting","running"].includes(i.status)){i.status="cancelled";i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
+  function busy(d,subject){return s.instances.some(i=>i.subject===subject&&["scheduled","waiting","running","paused"].includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
+  function cancel(i,reason){if(["scheduled","waiting","running","paused"].includes(i.status)){i.status="cancelled";i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
   function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!s.inbox.some(m=>m.id===id),"duplicate output");s.inbox.push({id,instance:i.id,at:now,kind,...payload})}
-  function create(d,subject,due,parent=null){const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null};s.instances.push(i);return i}
-  function run(i,d){i.status="running";const nodes=new Map(d.nodes.map(n=>[n.id,n]));for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
-    case "say":emit(i,"say",{text:n.lines[Math.floor(rand(s)*n.lines.length)]});i.node=n.next;break;
+  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};s.instances.push(i);return i}
+  function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=new Map(d.nodes.map(n=>[n.id,n]));for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
+    case "say":emit(i,"say",{text:renderTemplate(n.lines[Math.floor(rand(s)*n.lines.length)],values(d,i.subject),i.locals)});i.node=n.next;break;
+    case "wait":i.node=n.next;i.dueAt=now+n.ms;i.status="paused";log.push({event:"pause",id:i.id,dueAt:i.dueAt});return;
+    case "cue":{const a=assets.get(n.asset);emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action});i.node=n.next;break}
+    case "set":i.locals[n.name]=n.value;i.node=n.next;break;
+    case "random":{let r=rand(s)*n.paths.reduce((sum,p)=>sum+p.weight,0);let target=n.paths[n.paths.length-1];for(const p of n.paths){if(r<p.weight){target=p;break}r-=p.weight}i.node=target.next;break}
     case "choice":emit(i,"choice",{options:copy(n.options.map(o=>({id:o.id,label:o.label})))});i.status="waiting";return;
-    case "branch":i.node=testCondition(n.condition,values(d,i.subject))?n.yes:n.no;break;
-    case "schedule":{const child=defs.get(n.event);if(!busy(child,i.subject))create(child,i.subject,now+n.delayMinutes*MIN,i.id);i.node=n.next;break}
+    case "branch":i.node=testCondition(n.condition,conditionValues(n.condition,values(d,i.subject),i.locals))?n.yes:n.no;break;
+    case "schedule":{const child=defs.get(n.event);if(!busy(child,i.subject)){const carry={};for(const v of n.carry??[])if(own(i.locals,v))carry[v]=i.locals[v];create(child,i.subject,now+n.delayMinutes*MIN,i.id,carry)}i.node=n.next;break}
     case "end":i.status="done";log.push({event:"done",id:i.id});return;
     default:throw Error("bad node")
   }}throw Error("step limit")}
   function start(i,d){i.startedAt=now;s.starts.push(now);log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
   // Recheck even when quiet; stale or revoked instances must never resume.
   for(const i of s.instances.slice()){
-    if(!["scheduled","waiting"].includes(i.status))continue;
+    if(!["scheduled","waiting","paused"].includes(i.status))continue;
     const d=defs.get(i.definition);
     if(!d||d.version!==i.version){cancel(i,"version");continue}
     if(now>=i.expiresAt){cancel(i,"expired");continue}
     if(!authorized(d,i.subject)){cancel(i,"scope_or_subject");continue}
-    if(i.status==="waiting"&&!eligible(d,i.subject))cancel(i,"facts_changed");
+    if(["waiting","paused"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
   }
   if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
   else if(input.kind==="choose"){
     const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
     const node=d.nodes.find(n=>n.id===i.node);check(input.choiceId===i.id+":"+i.node+":choice","stale choice");const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
-    i.answer=option.id;i.node=option.next;run(i,d)
+    i.answer=option.id;if(node.saveAs!==undefined){i.locals=i.locals??{};i.locals[node.saveAs]=option.id}i.node=option.next;run(i,d)
   } else if(input.kind==="tick"||input.kind==="signal"){
+    // Resume committed performances before new starts. Quiet defers them, TTL still applies.
+    for(const i of s.instances.filter(i=>i.status==="paused"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
+      if(i.status!=="paused"||context.quiet)continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}log.push({event:"resume",id:i.id});run(i,d)
+    }
     // Due followups outrank new optional events. Never accumulate expired windows.
     for(const i of s.instances.filter(i=>i.status==="scheduled"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
-      const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}
+      if(i.status!=="scheduled")continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}
       if(!budget())break;if(!cooldown(d,i.subject)){cancel(i,"cooldown");continue}start(i,d)
     }
     let candidates=[];
@@ -119,7 +144,7 @@ function transition(pack,previous,input,context){
       if(selected)start(create(selected.d,selected.subject,now),selected.d);else log.push({event:"silence"})
     }
   }else throw Error("unknown input");
-  return {state:s,log}
+  return {state:s,log,nextWakeAt:nextWake(s)}
 }
 
 function samplePack(){
@@ -166,4 +191,4 @@ function runTests(){
   return tests
 }
 
-export { compile, initial, transition, samplePack, runTests };
+export { compile, initial, transition, samplePack, runTests, nextWake };
