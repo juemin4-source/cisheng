@@ -1,0 +1,168 @@
+// Experimental deterministic companion interpreter. No imports, no platform APIs.
+const MIN=60000, DAY=86400000;
+function copy(x){return JSON.parse(JSON.stringify(x))}
+
+function check(ok,msg){if(!ok)throw Error(msg)}
+
+function key(x){return typeof x==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(x)&&!["__proto__","prototype","constructor"].includes(x)}
+
+function whole(x,min,max){return Number.isSafeInteger(x)&&x>=min&&x<=max}
+
+function own(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k)}
+
+function object(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+
+function compile(input){
+  const pack=copy(input);check(object(pack)&&pack.schema===1&&Array.isArray(pack.events)&&pack.events.length>0&&pack.events.length<=5000,"bad pack");
+  const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]);
+  check([...facts,...scopes].every(key),"bad registry");
+  function cond(c){check(object(c)&&facts.has(c.fact)&&["eq","gte","exists"].includes(c.op),"invalid condition");if(c.op==="gte")check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(c.op==="eq")check(c.value===null||["string","number","boolean"].includes(typeof c.value),"invalid literal")}
+  for(const d of pack.events){
+    check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
+    check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
+    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(cond);
+    const t=d.trigger;check(object(t)&&["window","signal","followup"].includes(t.kind),"invalid trigger");
+    if(t.kind==="window")check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
+    if(t.kind==="signal")check(key(t.name),"invalid signal");
+    check(Array.isArray(d.nodes)&&d.nodes.length>0&&d.nodes.length<=100&&key(d.entry),"invalid graph");
+    const nodes=new Map();
+    for(const n of d.nodes){check(key(n.id)&&!nodes.has(n.id),"duplicate node");nodes.set(n.id,n)}
+    function edges(n){
+      switch(n.type){
+        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");return [n.next];
+        case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");return n.options.map(o=>o.next);
+        case "branch":cond(n.condition);return [n.yes,n.no];
+        case "schedule":check(key(n.event)&&whole(n.delayMinutes,1,5256000),"bad schedule");return [n.next];
+        case "end":return [];
+        default:throw Error("unknown instruction "+n.type)
+      }
+    }
+    const done=new Set(),active=new Set();
+    function visit(id){check(nodes.has(id),"missing node "+id);check(!active.has(id),"node cycle");if(done.has(id))return;active.add(id);edges(nodes.get(id)).forEach(visit);active.delete(id);done.add(id)}
+    visit(d.entry);check(done.size===nodes.size,"unreachable node");defs.set(d.id,d)
+  }
+  const visited=new Set(),active=new Set();
+  function visitSchedule(id){check(!active.has(id),"schedule cycle");if(visited.has(id))return;active.add(id);const d=defs.get(id);for(const n of d.nodes.filter(n=>n.type==="schedule")){const child=defs.get(n.event);check(child&&child.trigger.kind==="followup"&&child.subject===d.subject&&child.scope===d.scope,"invalid followup");visitSchedule(child.id)}active.delete(id);visited.add(id)}
+  for(const id of defs.keys())visitSchedule(id);
+  return pack
+}
+
+function initial(seed=12345){check(whole(seed,0,4294967295),"bad seed");return {schema:1,revision:0,now:0,seed,seq:0,instances:[],inbox:[],attempts:[],signals:[],starts:[]}}
+
+function rand(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296}
+
+function dayAt(now,offset){return Math.floor((now+offset*MIN)/DAY)}
+
+function testCondition(c,values){if(!own(values,c.fact)||values[c.fact]===undefined)return false;const v=values[c.fact];if(c.op==="exists")return true;if(c.op==="eq")return v===c.value;return typeof v==="number"&&Number.isFinite(v)&&v>=c.value}
+
+function transition(pack,previous,input,context){
+  check(previous.schema===1&&whole(input.now,previous.now,8640000000000000),"clock moved backwards / invalid time");
+  check(object(context)&&Array.isArray(context.allowedScopes)&&whole(context.offsetMinutes,-840,840)&&whole(context.dailyBudget,0,50),"invalid context");
+  const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), defs=new Map(pack.events.map(d=>[d.id,d]));
+  s.now=now;s.revision++;
+  const log=[];
+  const find=id=>s.instances.find(i=>i.id===id);
+  function values(d,subject){return d.subject==="global"?(context.global??{}):own(context.subjects,subject)?context.subjects[subject]:undefined}
+  function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&values(d,subject)!==undefined}
+  function eligible(d,subject){return authorized(d,subject)&&d.conditions.every(c=>testCondition(c,values(d,subject)))}
+  function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
+  function cooldown(d,subject){return !s.instances.some(i=>i.definition===d.id&&i.subject===subject&&i.startedAt!==null&&now-i.startedAt<d.cooldownMinutes*MIN)}
+  function busy(d,subject){return s.instances.some(i=>i.definition===d.id&&i.subject===subject&&["scheduled","waiting","running"].includes(i.status))}
+  function cancel(i,reason){if(["scheduled","waiting","running"].includes(i.status)){i.status="cancelled";i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason)}
+  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!s.inbox.some(m=>m.id===id),"duplicate output");s.inbox.push({id,instance:i.id,at:now,kind,...payload})}
+  function create(d,subject,due,parent=null){const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null};s.instances.push(i);return i}
+  function run(i,d){i.status="running";const nodes=new Map(d.nodes.map(n=>[n.id,n]));for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
+    case "say":emit(i,"say",{text:n.lines[Math.floor(rand(s)*n.lines.length)]});i.node=n.next;break;
+    case "choice":emit(i,"choice",{options:copy(n.options.map(o=>({id:o.id,label:o.label})))});i.status="waiting";return;
+    case "branch":i.node=testCondition(n.condition,values(d,i.subject))?n.yes:n.no;break;
+    case "schedule":{const child=defs.get(n.event);if(!busy(child,i.subject))create(child,i.subject,now+n.delayMinutes*MIN,i.id);i.node=n.next;break}
+    case "end":i.status="done";log.push({event:"done",id:i.id});return;
+    default:throw Error("bad node")
+  }}throw Error("step limit")}
+  function start(i,d){i.startedAt=now;s.starts.push(now);log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
+  // Recheck even when quiet; stale or revoked instances must never resume.
+  for(const i of s.instances.slice()){
+    if(!["scheduled","waiting"].includes(i.status))continue;
+    const d=defs.get(i.definition);
+    if(!d||d.version!==i.version){cancel(i,"version");continue}
+    if(now>=i.expiresAt){cancel(i,"expired");continue}
+    if(!authorized(d,i.subject)){cancel(i,"scope_or_subject");continue}
+    if(i.status==="waiting"&&!eligible(d,i.subject))cancel(i,"facts_changed");
+  }
+  if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
+  else if(input.kind==="choose"){
+    const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
+    const node=d.nodes.find(n=>n.id===i.node);const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
+    i.answer=option.id;i.node=option.next;run(i,d)
+  } else if(input.kind==="tick"||input.kind==="signal"){
+    // Due followups outrank new optional events. Never accumulate expired windows.
+    for(const i of s.instances.filter(i=>i.status==="scheduled"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
+      const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}
+      if(!budget())break;if(!cooldown(d,i.subject)){cancel(i,"cooldown");continue}start(i,d)
+    }
+    let candidates=[];
+    if(input.kind==="signal"){
+      check(key(input.name)&&key(input.signalId)&&key(input.subject??"global"),"bad signal");
+      if(!s.signals.includes(input.signalId)){s.signals.push(input.signalId);candidates=pack.events.filter(d=>d.trigger.kind==="signal"&&d.trigger.name===input.name).map(d=>({d,subject:d.subject==="global"?"global":input.subject})).filter(c=>c.subject)}
+    }else{
+      const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
+      candidates=pack.events.filter(d=>d.trigger.kind==="window"&&d.trigger.start<=minute&&minute<d.trigger.end).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!s.attempts.includes(c.attempt))
+    }
+    candidates=candidates.filter(c=>eligible(c.d,c.subject)&&cooldown(c.d,c.subject)&&!busy(c.d,c.subject));
+    if(budget()&&candidates.length){
+      const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);
+      // Mark every eligible window opportunity considered, including silence.
+      for(const c of candidates)if(c.attempt)s.attempts.push(c.attempt);
+      const silence=whole(context.silenceWeight,0,10000)?context.silenceWeight:0;
+      let r=rand(s)*(silence+top.reduce((n,c)=>n+c.d.weight,0)), selected;
+      for(const c of top){if(r<c.d.weight){selected=c;break}r-=c.d.weight}
+      if(selected)start(create(selected.d,selected.subject,now),selected.d);else log.push({event:"silence"})
+    }
+  }else throw Error("unknown input");
+  return {state:s,log}
+}
+
+function samplePack(){
+  const base={version:1,subject:"global",scope:"daily",weight:100,priority:10,cooldownMinutes:0,ttlMinutes:1440,conditions:[],entry:"a"};
+  const end={id:"z",type:"end"};
+  return {schema:1,facts:["minutes","active","wantsFollowup"],scopes:["daily","work"],events:[
+    {...base,id:"morning",trigger:{kind:"window",start:420,end:600},nodes:[{id:"a",type:"say",lines:["早安。","早啊，今天也慢慢来。"],next:"z"},end]},
+    {...base,id:"evening",trigger:{kind:"window",start:1260,end:1410},nodes:[{id:"a",type:"say",lines:["晚安，明天见。"],next:"z"},end]},
+    {...base,id:"lunch",trigger:{kind:"window",start:690,end:780},cooldownMinutes:10080,nodes:[{id:"a",type:"say",lines:["今天准备吃什么呀？"],next:"b"},{id:"b",type:"choice",options:[{id:"yes",label:"下午再问我吧",next:"c"},{id:"no",label:"不聊这个啦",next:"z"}]},{id:"c",type:"schedule",event:"lunch_follow",delayMinutes:120,next:"z"},end]},
+    {...base,id:"lunch_follow",trigger:{kind:"followup"},ttlMinutes:180,nodes:[{id:"a",type:"say",lines:["后来决定吃什么啦？"],next:"z"},end]},
+    {...base,id:"work_end",scope:"work",subject:"subject",trigger:{kind:"signal",name:"session.finished"},conditions:[{fact:"minutes",op:"gte",value:60}],cooldownMinutes:30,nodes:[{id:"a",type:"say",lines:["收工！","辛苦啦。"],next:"b"},{id:"b",type:"branch",condition:{fact:"active",op:"eq",value:true},yes:"c",no:"z"},{id:"c",type:"choice",options:[{id:"yes",label:"明天提醒我继续",next:"d"},{id:"no",label:"不用啦",next:"z"}]},{id:"d",type:"schedule",event:"work_follow",delayMinutes:1440,next:"z"},end]},
+    {...base,id:"work_follow",scope:"work",subject:"subject",trigger:{kind:"followup"},conditions:[{fact:"active",op:"eq",value:true}],nodes:[{id:"a",type:"say",lines:["昨天说好今天再来问问。要继续吗？"],next:"z"},end]}
+  ]}
+}
+
+function runTests(){
+  const pack=compile(samplePack()),ctx={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{minutes:90,active:true},b:{minutes:80,active:true}}};
+  const base=Date.UTC(2027,0,1), at=(h,m=0,d=0)=>base+(d*1440+h*60+m)*MIN;
+  const tick=(s,now,c=ctx)=>transition(pack,s,{kind:"tick",now},c).state;
+  const choose=(s,id,option,now,c=ctx)=>transition(pack,s,{kind:"choose",instance:id,option,now},c).state;
+  const signal=(s,id,subject,now,c=ctx)=>transition(pack,s,{kind:"signal",name:"session.finished",signalId:id,subject,now},c).state;
+  const assert=(v,m)=>check(v,m), throws=(fn)=>{let failed=false;try{fn()}catch{failed=true}assert(failed,"expected rejection")};
+  const tests=[];
+  function test(name,fn){fn();tests.push(name)}
+  test("window + same-day dedup",()=>{let s=tick(initial(),at(6));assert(!s.inbox.length,"early");s=tick(s,at(8));s=tick(s,at(9));assert(s.inbox.length===1,"repeat");s=tick(s,at(8,0,1));assert(s.inbox.length===2,"next day")});
+  test("same seed deterministic",()=>assert(JSON.stringify(tick(initial(5),at(8)))===JSON.stringify(tick(initial(5),at(8))),"not deterministic"));
+  test("quiet suppresses optional greetings",()=>assert(tick(initial(),at(8),{...ctx,quiet:true}).inbox.length===0,"quiet"));
+  test("lunch decline no followup",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"no",at(12,1));assert(s.instances.length===1&&s.instances[0].status==="done","decline")});
+  test("followup survives JSON reload and delivers once",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"yes",at(12,1));s=copy(s);s=tick(s,at(14));assert(s.inbox.length===2,"early");s=tick(s,at(14,1));s=tick(s,at(14,2));assert(s.inbox.length===3,"once")});
+  test("cancel completed parent cancels child",()=>{let s=tick(initial(),at(12));let id=s.instances[0].id;s=choose(s,id,"yes",at(12,1));s=transition(pack,s,{kind:"cancel",instance:id,now:at(13)},ctx).state;s=tick(s,at(14,1));assert(s.instances[1].status==="cancelled"&&s.inbox.length===2,"cancel")});
+  test("stale followup expires",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"yes",at(12,1));s=tick(s,at(18));assert(s.instances[1].status==="cancelled","expired")});
+  test("source subject isolation and signal dedup",()=>{let s=signal(initial(),"one","a",at(10));s=signal(s,"one","a",at(10));s=signal(s,"two","b",at(10));assert(s.instances.length===2&&s.instances[0].subject==="a"&&s.instances[1].subject==="b","isolation")});
+  test("unknown fact is not zero",()=>assert(signal(initial(),"one","a",at(10),{...ctx,subjects:{a:{active:true}}}).inbox.length===0,"unknown"));
+  test("fact recheck after delay",()=>{let s=signal(initial(),"one","a",at(10));s=choose(s,s.instances[0].id,"yes",at(10,1));s=tick(s,at(10,1,1),{...ctx,subjects:{a:{minutes:90,active:false}}});assert(s.instances[1].status==="cancelled","invalid fact")});
+  test("scope revoke cancels pending choice",()=>{let s=signal(initial(),"one","a",at(10));s=tick(s,at(10,1),{...ctx,allowedScopes:["daily"]});assert(s.instances[0].status==="cancelled","revoke");throws(()=>choose(s,s.instances[0].id,"yes",at(10,2)))});
+  test("version mismatch cancels stale instance",()=>{let s=signal(initial(),"one","a",at(10));const p=samplePack();p.events.find(d=>d.id==="work_end").version++;s=transition(compile(p),s,{kind:"tick",now:at(10,1)},ctx).state;assert(s.instances[0].reason==="version","version")});
+  test("daily budget",()=>{let c={...ctx,dailyBudget:1};let s=tick(initial(),at(8),c);s=tick(s,at(12),c);assert(s.instances.length===1,"budget")});
+  test("local timezone window",()=>assert(tick(initial(),at(0),{...ctx,offsetMinutes:480}).inbox.length===1,"offset"));
+  test("invalid graph, unknown instruction, invalid schedule",()=>{let p=samplePack();p.events[0].nodes[0].next="a";throws(()=>compile(p));p=samplePack();p.events[0].nodes[0].type="eval";throws(()=>compile(p));p=samplePack();p.events[2].nodes[2].event="morning";throws(()=>compile(p))});
+  test("clock regression and invalid choice leave previous unchanged",()=>{let s=tick(initial(),at(12));let before=JSON.stringify(s);throws(()=>tick(s,at(11)));throws(()=>choose(s,s.instances[0].id,"bad",at(12,1)));assert(JSON.stringify(s)===before,"mutated")});
+  test("repeat choice rejected",()=>{let s=tick(initial(),at(12));let id=s.instances[0].id;s=choose(s,id,"yes",at(12,1));throws(()=>choose(s,id,"yes",at(12,2)));assert(s.instances.length===2,"duplicate child")});
+  test("cooldown across days",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"no",at(12,1));s=tick(s,at(12,0,1));assert(s.instances.length===1,"cooldown")});
+  return tests
+}
+
+export { compile, initial, transition, samplePack, runTests };
