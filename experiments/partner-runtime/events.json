@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "facts": [
+    "minutes",
+    "active",
+    "wantsFollowup"
+  ],
+  "scopes": [
+    "daily",
+    "work"
+  ],
+  "events": [
+    {
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "id": "morning",
+      "trigger": {
+        "kind": "window",
+        "start": 420,
+        "end": 600
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "早安。",
+            "早啊，今天也慢慢来。"
+          ],
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "id": "evening",
+      "trigger": {
+        "kind": "window",
+        "start": 1260,
+        "end": 1410
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "晚安，明天见。"
+          ],
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 10080,
+      "ttlMinutes": 1440,
+      "conditions": [],
+      "entry": "a",
+      "id": "lunch",
+      "trigger": {
+        "kind": "window",
+        "start": 690,
+        "end": 780
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "今天准备吃什么呀？"
+          ],
+          "next": "b"
+        },
+        {
+          "id": "b",
+          "type": "choice",
+          "options": [
+            {
+              "id": "yes",
+              "label": "下午再问我吧",
+              "next": "c"
+            },
+            {
+              "id": "no",
+              "label": "不聊这个啦",
+              "next": "z"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "type": "schedule",
+          "event": "lunch_follow",
+          "delayMinutes": 120,
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "subject": "global",
+      "scope": "daily",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 180,
+      "conditions": [],
+      "entry": "a",
+      "id": "lunch_follow",
+      "trigger": {
+        "kind": "followup"
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "后来决定吃什么啦？"
+          ],
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 30,
+      "ttlMinutes": 1440,
+      "conditions": [
+        {
+          "fact": "minutes",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "entry": "a",
+      "id": "work_end",
+      "trigger": {
+        "kind": "signal",
+        "name": "session.finished"
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "收工！",
+            "辛苦啦。"
+          ],
+          "next": "b"
+        },
+        {
+          "id": "b",
+          "type": "branch",
+          "condition": {
+            "fact": "active",
+            "op": "eq",
+            "value": true
+          },
+          "yes": "c",
+          "no": "z"
+        },
+        {
+          "id": "c",
+          "type": "choice",
+          "options": [
+            {
+              "id": "yes",
+              "label": "明天提醒我继续",
+              "next": "d"
+            },
+            {
+              "id": "no",
+              "label": "不用啦",
+              "next": "z"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "type": "schedule",
+          "event": "work_follow",
+          "delayMinutes": 1440,
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "subject": "subject",
+      "scope": "work",
+      "weight": 100,
+      "priority": 10,
+      "cooldownMinutes": 0,
+      "ttlMinutes": 1440,
+      "conditions": [
+        {
+          "fact": "active",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "entry": "a",
+      "id": "work_follow",
+      "trigger": {
+        "kind": "followup"
+      },
+      "nodes": [
+        {
+          "id": "a",
+          "type": "say",
+          "lines": [
+            "昨天说好今天再来问问。要继续吗？"
+          ],
+          "next": "z"
+        },
+        {
+          "id": "z",
+          "type": "end"
+        }
+      ]
+    }
+  ]
+}
