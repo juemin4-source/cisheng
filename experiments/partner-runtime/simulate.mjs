@@ -15,7 +15,7 @@ for(let profile=0;profile<20;profile++){
      if(hour===17)send({kind:'signal',now,name:'session.finished',signalId:'s'+day,subject:day%2?'a':'b'});
      for(const i of s.instances.filter(i=>i.status==='waiting')){
        const d=pack.events.find(d=>d.id===i.definition);const n=d.nodes.find(n=>n.id===i.node);
-       if(n&&((day+profile)%3!==0)){send({kind:'choose',now,instance:i.id,option:n.options[(day+profile)%n.options.length].id});choices++;}
+       if(n&&((day+profile)%3!==0)){send({kind:'choose',now,instance:i.id,choiceId:i.id+':'+i.node+':choice',option:n.options[(day+profile)%n.options.length].id});choices++;}
      }
    }
  }
