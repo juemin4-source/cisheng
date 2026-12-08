@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN" class="life-system">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>此生 · 电脑网页版</title>
+<link rel="stylesheet" href="/design/interface.css"><link rel="stylesheet" href="/phone-workbench.css">
+<script defer src="/design/motion.js"></script><script defer src="/phone-workbench.js"></script></head>
+<body><main class="workbench">
+  <header class="mast"><img src="/design/wordmark.png" alt="" width="40" height="40"><div><small>THIS LIFE / 此生</small><h1>电脑网页版</h1></div></header>
+  <section id="pair" class="sheet" aria-labelledby="pair-title">
+    <p class="kicker">手机主本 · 局域网</p><h2 id="pair-title">连接手机手帐</h2>
+    <p>在手机《此生》打开「连接电脑手帐」，扫描并核对连接码。手机和电脑需要在同一个可互访的网络。</p>
+    <div id="qr-wrap" class="qr" hidden><canvas id="qr" aria-label="连接电脑的一次性二维码" role="img"></canvas></div>
+    <div id="pair-info" class="pair-info" hidden><span id="address"></span><span>核对码 <strong id="check"></strong></span></div>
+    <p id="pair-notice" class="caption" role="status">扫一次，之后自动同步。授权内容会留在这台电脑本地，手机息屏也能用；日记和信箱仍只留在手机。</p>
+    <button class="action primary" id="pair-start" type="button">生成二维码</button>
+    <button class="action primary" id="pair-forget" type="button" hidden>断开配对</button>
+  </section>
+</main></body></html>

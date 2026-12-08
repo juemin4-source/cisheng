@@ -1,0 +1,1886 @@
+{
+  "LS-001": {
+    "persisted": "独立磁盘手帐重开：LS-001 → scene-LS-001，吃早饭 · LS-001；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"吃早饭 · LS-001\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-002": {
+    "persisted": "独立磁盘手帐重开：LS-002 → scene-LS-002，吃午饭 · LS-002；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"吃午饭 · LS-002\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-003": {
+    "persisted": "独立磁盘手帐重开：LS-003 → scene-LS-003，吃晚饭 · LS-003；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"吃晚饭 · LS-003\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-004": {
+    "persisted": "独立磁盘手帐重开：LS-004 → scene-LS-004，喝口水 · LS-004；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"喝口水 · LS-004\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-005": {
+    "persisted": "独立磁盘手帐重开：LS-005 → scene-LS-005，准备明天早饭 · LS-005；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"准备明天早饭 · LS-005\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-006": {
+    "persisted": "独立磁盘手帐重开：LS-006 → scene-LS-006，准备便当 · LS-006；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"准备便当 · LS-006\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-007": {
+    "persisted": "独立磁盘手帐重开：LS-007 → scene-LS-007，水壶加水 · LS-007；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"水壶加水 · LS-007\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-008": {
+    "persisted": "独立磁盘手帐重开：LS-008 → scene-LS-008，下班前垫一口 · LS-008；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"下班前垫一口 · LS-008\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-009": {
+    "persisted": "独立磁盘手帐重开：LS-009 → scene-LS-009，准备睡觉 · LS-009；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"准备睡觉 · LS-009\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-010": {
+    "persisted": "独立磁盘手帐重开：LS-010 → scene-LS-010，起床 · LS-010；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"起床 · LS-010\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-011": {
+    "persisted": "独立磁盘手帐重开：LS-011 → scene-LS-011，午休醒来 · LS-011；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"午休醒来 · LS-011\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-012": {
+    "persisted": "独立磁盘手帐重开：LS-012 → scene-LS-012，睡前放手机 · LS-012；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"睡前放手机 · LS-012\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-013": {
+    "persisted": "独立磁盘手帐重开：LS-013 → scene-LS-013，睡前给设备充电 · LS-013；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"睡前给设备充电 · LS-013\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-014": {
+    "persisted": "独立磁盘手帐重开：LS-014 → scene-LS-014，早上出门准备 · LS-014；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"早上出门准备 · LS-014\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-015": {
+    "persisted": "独立磁盘手帐重开：LS-015 → scene-LS-015，周末调作息 · LS-015；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"周末调作息 · LS-015\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-016": {
+    "persisted": "独立磁盘手帐重开：LS-016 → scene-LS-016，起来活动一下 · LS-016；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"起来活动一下 · LS-016\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-017": {
+    "persisted": "独立磁盘手帐重开：LS-017 → scene-LS-017，中途歇一会儿 · LS-017；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"中途歇一会儿 · LS-017\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-018": {
+    "persisted": "独立磁盘手帐重开：LS-018 → scene-LS-018，看久电脑歇歇眼 · LS-018；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"看久电脑歇歇眼 · LS-018\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-019": {
+    "persisted": "独立磁盘手帐重开：LS-019 → scene-LS-019，画久了歇一会儿 · LS-019；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"画久了歇一会儿 · LS-019\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-020": {
+    "persisted": "独立磁盘手帐重开：LS-020 → scene-LS-020，玩久游戏歇一会儿 · LS-020；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"玩久游戏歇一会儿 · LS-020\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-021": {
+    "persisted": "独立磁盘手帐重开：LS-021 → scene-LS-021，换牙刷 · LS-021；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换牙刷 · LS-021\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-022": {
+    "persisted": "独立磁盘手帐重开：LS-022 → scene-LS-022，剪指甲 · LS-022；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"剪指甲 · LS-022\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-023": {
+    "persisted": "独立磁盘手帐重开：LS-023 → scene-LS-023，理发 · LS-023；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"理发 · LS-023\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-024": {
+    "persisted": "独立磁盘手帐重开：LS-024 → scene-LS-024，整理洗漱护理品 · LS-024；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理洗漱护理品 · LS-024\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-025": {
+    "persisted": "独立磁盘手帐重开：LS-025 → scene-LS-025，换剃须刀片 · LS-025；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换剃须刀片 · LS-025\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-026": {
+    "persisted": "独立磁盘手帐重开：LS-026 → scene-LS-026，洗梳子 · LS-026；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗梳子 · LS-026\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-027": {
+    "persisted": "独立磁盘手帐重开：LS-027 → scene-LS-027，擦眼镜 · LS-027；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦眼镜 · LS-027\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-028": {
+    "persisted": "独立磁盘手帐重开：LS-028 → scene-LS-028，洗化妆刷和粉扑 · LS-028；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗化妆刷和粉扑 · LS-028\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-029": {
+    "persisted": "独立磁盘手帐重开：LS-029 → scene-LS-029，换隐形眼镜盒 · LS-029；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换隐形眼镜盒 · LS-029\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-030": {
+    "persisted": "独立磁盘手帐重开：LS-030 → scene-LS-030，按时吃药 · LS-030；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"按时吃药 · LS-030\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-031": {
+    "persisted": "独立磁盘手帐重开：LS-031 → scene-LS-031，按期复诊 · LS-031；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"按期复诊 · LS-031\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-032": {
+    "persisted": "独立磁盘手帐重开：LS-032 → scene-LS-032，做康复训练 · LS-032；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"做康复训练 · LS-032\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-033": {
+    "persisted": "独立磁盘手帐重开：LS-033 → scene-LS-033，定期复查 · LS-033；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"定期复查 · LS-033\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-034": {
+    "persisted": "独立磁盘手帐重开：LS-034 → LS-034，记体重 · LS-034；{\"windowDays\":7,\"subject\":{\"id\":\"p:main\",\"title\":\"记体重 · LS-034\"}}",
+    "effect": "weigh；原称量均值含「平均 70.1 kg · 1 条」"
+  },
+  "LS-035": {
+    "persisted": "独立磁盘手帐重开：LS-035 → scene-LS-035，记睡眠时长 · LS-035；{\"offset\":\"480\",\"unit\":\"小时\",\"subject\":{\"id\":\"p:main\",\"title\":\"记睡眠时长 · LS-035\"}}",
+    "effect": "d471Record；原记录读数=\"37 小时\"；备注含「实测备注」"
+  },
+  "LS-036": {
+    "persisted": "独立磁盘手帐重开：LS-036 → scene-LS-036，记体温 · LS-036；{\"offset\":\"480\",\"unit\":\"℃\",\"subject\":{\"id\":\"p:main\",\"title\":\"记体温 · LS-036\"}}",
+    "effect": "d471Record；原记录读数=\"37 ℃\"；备注含「实测备注」"
+  },
+  "LS-037": {
+    "persisted": "独立磁盘手帐重开：LS-037 → scene-LS-037，记血压 · LS-037；{\"offset\":\"480\",\"unit\":\"mmHg\",\"subject\":{\"id\":\"p:main\",\"title\":\"记血压 · LS-037\"}}",
+    "effect": "d471Record；原记录读数=\"120/80 mmHg\"；备注含「实测备注」"
+  },
+  "LS-038": {
+    "persisted": "独立磁盘手帐重开：LS-038 → scene-LS-038，记运动后体感 · LS-038；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"记运动后体感 · LS-038\"}}",
+    "effect": "d471Record；原记录读数=\"手记实况\"；备注含「实测备注」"
+  },
+  "LS-039": {
+    "persisted": "独立磁盘手帐重开：LS-039 → scene-LS-039，记当下心情 · LS-039；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"记当下心情 · LS-039\"}}",
+    "effect": "d471Record；原记录读数=\"手记实况\"；备注含「实测备注」"
+  },
+  "LS-040": {
+    "persisted": "独立磁盘手帐重开：LS-040 → scene-LS-040，记疲劳程度 · LS-040；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"记疲劳程度 · LS-040\"}}",
+    "effect": "d471Record；原记录读数=\"手记实况\"；备注含「实测备注」"
+  },
+  "LS-041": {
+    "persisted": "独立磁盘手帐重开：LS-041 → scene-LS-041，约体检 · LS-041；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"约体检 · LS-041\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-042": {
+    "persisted": "独立磁盘手帐重开：LS-042 → scene-LS-042，约看牙 · LS-042；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"约看牙 · LS-042\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-043": {
+    "persisted": "独立磁盘手帐重开：LS-043 → scene-LS-043，约验光配镜 · LS-043；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"约验光配镜 · LS-043\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-044": {
+    "persisted": "独立磁盘手帐重开：LS-044 → scene-LS-044，确认疫苗预约 · LS-044；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"确认疫苗预约 · LS-044\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-045": {
+    "persisted": "独立磁盘手帐重开：LS-045 → scene-LS-045，复诊前准备 · LS-045；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"复诊前准备 · LS-045\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实复诊时间与地点\",\"done\",1796691600000]"
+  },
+  "LS-046": {
+    "persisted": "独立磁盘手帐重开：LS-046 → scene-LS-046，联系妈妈 · LS-046；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"联系妈妈 · LS-046\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-047": {
+    "persisted": "独立磁盘手帐重开：LS-047 → scene-LS-047，联系爸爸 · LS-047；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"联系爸爸 · LS-047\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-048": {
+    "persisted": "独立磁盘手帐重开：LS-048 → scene-LS-048，给家里打电话 · LS-048；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"给家里打电话 · LS-048\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-049": {
+    "persisted": "独立磁盘手帐重开：LS-049 → scene-LS-049，联系老朋友 · LS-049；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"联系老朋友 · LS-049\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-050": {
+    "persisted": "独立磁盘手帐重开：LS-050 → scene-LS-050，回家看看 · LS-050；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"回家看看 · LS-050\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-051": {
+    "persisted": "独立磁盘手帐重开：LS-051 → scene-LS-051，和伴侣待在一起 · LS-051；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"和伴侣待在一起 · LS-051\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-052": {
+    "persisted": "独立磁盘手帐重开：LS-052 → scene-LS-052，陪孩子玩 · LS-052；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"陪孩子玩 · LS-052\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-053": {
+    "persisted": "独立磁盘手帐重开：LS-053 → scene-LS-053，准备家人生日 · LS-053；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"annual\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备家人生日 · LS-053\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认日期与计划\",\"done\",1796691600000]"
+  },
+  "LS-054": {
+    "persisted": "独立磁盘手帐重开：LS-054 → scene-LS-054，准备朋友生日 · LS-054；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"annual\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备朋友生日 · LS-054\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认日期\",\"done\",1796691600000]"
+  },
+  "LS-055": {
+    "persisted": "独立磁盘手帐重开：LS-055 → scene-LS-055，准备结婚纪念日 · LS-055；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"annual\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备结婚纪念日 · LS-055\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"商量一起度过的方式\",\"done\",1796691600000]"
+  },
+  "LS-056": {
+    "persisted": "独立磁盘手帐重开：LS-056 → scene-LS-056，节前问候一声 · LS-056；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"annual\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"节前问候一声 · LS-056\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实节日日期\",\"done\",1796691600000]"
+  },
+  "LS-057": {
+    "persisted": "独立磁盘手帐重开：LS-057 → scene-LS-057，准备家庭聚餐 · LS-057；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备家庭聚餐 · LS-057\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认参与人和时间\",\"done\",1796691600000]"
+  },
+  "LS-058": {
+    "persisted": "独立磁盘手帐重开：LS-058 → scene-LS-058，重新拾起旧爱好 · LS-058；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"重新拾起旧爱好 · LS-058\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-059": {
+    "persisted": "独立磁盘手帐重开：LS-059 → scene-LS-059，接着画画 · LS-059；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着画画 · LS-059\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-060": {
+    "persisted": "独立磁盘手帐重开：LS-060 → scene-LS-060，接着练琴 · LS-060；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着练琴 · LS-060\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-061": {
+    "persisted": "独立磁盘手帐重开：LS-061 → scene-LS-061，接着运动 · LS-061；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着运动 · LS-061\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-062": {
+    "persisted": "独立磁盘手帐重开：LS-062 → scene-LS-062，接着学外语 · LS-062；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着学外语 · LS-062\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-063": {
+    "persisted": "独立磁盘手帐重开：LS-063 → scene-LS-063，接着看书 · LS-063；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着看书 · LS-063\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-064": {
+    "persisted": "独立磁盘手帐重开：LS-064 → scene-LS-064，接着玩没通的游戏 · LS-064；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接着玩没通的游戏 · LS-064\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-065": {
+    "persisted": "独立磁盘手帐重开：LS-065 → scene-LS-065，看看以前的愿望 · LS-065；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看以前的愿望 · LS-065\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「以前的愿望 · 原件」"
+  },
+  "LS-066": {
+    "persisted": "独立磁盘手帐重开：LS-066 → scene-LS-066，翻翻旧照片 · LS-066；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻旧照片 · LS-066\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Photo → d471RecallShow；翻出的原件=[\"photo:k-1\"]；原内容含「旧照片 · 原件」"
+  },
+  "LS-067": {
+    "persisted": "独立磁盘手帐重开：LS-067 → scene-LS-067，翻翻旧日记 · LS-067；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻旧日记 · LS-067\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「旧日记 · 原件」"
+  },
+  "LS-068": {
+    "persisted": "独立磁盘手帐重开：LS-068 → scene-LS-068，翻翻以前的旅行 · LS-068；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻以前的旅行 · LS-068\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「以前的旅行 · 原件」"
+  },
+  "LS-069": {
+    "persisted": "独立磁盘手帐重开：LS-069 → scene-LS-069，听听以前喜欢的歌 · LS-069；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"听听以前喜欢的歌 · LS-069\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「听听以前喜欢的歌 · 原件」"
+  },
+  "LS-070": {
+    "persisted": "独立磁盘手帐重开：LS-070 → scene-LS-070，随便翻条旧收藏 · LS-070；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"随便翻条旧收藏 · LS-070\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「随便翻条旧收藏 · 原件」"
+  },
+  "LS-071": {
+    "persisted": "独立磁盘手帐重开：LS-071 → LS-071，取快递 · LS-071；{\"kind\":\"once\",\"version\":1,\"title\":\"取快递 · LS-071\",\"roomId\":\"life\",\"dueAt\":1796778000000,\"graceMinutes\":1440}",
+    "effect": "complete_delegation；取件完成时间=1796778000000"
+  },
+  "LS-072": {
+    "persisted": "独立磁盘手帐重开：LS-072 → scene-LS-072，开会 · LS-072；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"开会 · LS-072\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-073": {
+    "persisted": "独立磁盘手帐重开：LS-073 → scene-LS-073，接人 · LS-073；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"接人 · LS-073\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-074": {
+    "persisted": "独立磁盘手帐重开：LS-074 → scene-LS-074，赴约 · LS-074；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"赴约 · LS-074\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-075": {
+    "persisted": "独立磁盘手帐重开：LS-075 → scene-LS-075，出门 · LS-075；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"出门 · LS-075\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-076": {
+    "persisted": "独立磁盘手帐重开：LS-076 → scene-LS-076，取洗好的衣服 · LS-076；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"取洗好的衣服 · LS-076\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-077": {
+    "persisted": "独立磁盘手帐重开：LS-077 → scene-LS-077，领证件 · LS-077；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"领证件 · LS-077\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-078": {
+    "persisted": "独立磁盘手帐重开：LS-078 → scene-LS-078，还租来的东西 · LS-078；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"还租来的东西 · LS-078\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-079": {
+    "persisted": "独立磁盘手帐重开：LS-079 → scene-LS-079，倒班下班后安排 · LS-079；{\"zone\":\"480\",\"start\":\"1796745600000\",\"types\":\"白班@08:00-17:00;夜班@22:00-06:00;休息@休\",\"sequence\":\"白班\",\"offset\":\"30\",\"anchorMode\":\"actualEnd\",\"subject\":{\"id\":\"p:main\",\"title\":\"倒班下班后安排 · LS-079\",\"phase\":\"cycle\"}}",
+    "effect": "a471Override；单日跨午夜班段=[1796824800000,1796853600000]"
+  },
+  "LS-080": {
+    "persisted": "独立磁盘手帐重开：LS-080 → scene-LS-080，上班前准备 · LS-080；{\"zone\":\"480\",\"start\":\"1796745600000\",\"types\":\"白班@08:00-17:00;夜班@22:00-06:00;休息@休\",\"sequence\":\"白班\",\"offset\":\"-30\",\"anchorMode\":\"plannedStart\",\"subject\":{\"id\":\"p:main\",\"title\":\"上班前准备 · LS-080\",\"phase\":\"cycle\"}}",
+    "effect": "a471Override；单日跨午夜班段=[1796824800000,1796853600000]"
+  },
+  "LS-081": {
+    "persisted": "独立磁盘手帐重开：LS-081 → scene-LS-081，夜班后补觉休息 · LS-081；{\"zone\":\"480\",\"start\":\"1796745600000\",\"types\":\"白班@08:00-17:00;夜班@22:00-06:00;休息@休\",\"sequence\":\"白班\",\"offset\":\"30\",\"anchorMode\":\"plannedEnd\",\"subject\":{\"id\":\"p:main\",\"title\":\"夜班后补觉休息 · LS-081\",\"phase\":\"cycle\"}}",
+    "effect": "a471Override；单日跨午夜班段=[1796824800000,1796853600000]"
+  },
+  "LS-082": {
+    "persisted": "独立磁盘手帐重开：LS-082 → scene-LS-082，会议间隙留空 · LS-082；{\"zone\":\"480\",\"from\":\"1796659200000\",\"to\":\"1796659200000\",\"open\":\"600\",\"close\":\"720\",\"minMinutes\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"会议间隙留空 · LS-082\",\"phase\":\"window\"}}",
+    "effect": "a471Reserve；实际占用起止=[1796695200000,1796702400000]"
+  },
+  "LS-083": {
+    "persisted": "独立磁盘手帐重开：LS-083 → scene-LS-083，查日程冲突 · LS-083；{\"zone\":\"480\",\"from\":\"1796659200000\",\"to\":\"1796659200000\",\"open\":\"600\",\"close\":\"720\",\"minMinutes\":\"60\",\"subject\":{\"id\":\"p:main\",\"title\":\"查日程冲突 · LS-083\",\"phase\":\"window\"}}",
+    "effect": "a471Busy → a471Busy → a471AllowOverlap；冲突双方及重叠时段=[[\"交接 × 面谈\",\"2026-12-08 10:30 — 2026-12-08 11:00\"]]；确认绑定该冲突=[\"p:busy:k-1|p:busy:k-2|1796695200000|1796698800000|1796697000000|1796700600000\"]；未确认的冲突数=0；两份原安排仍保留=[[\"交接\",1796695200000,1796698800000],[\"面谈\",1796697000000,1796700600000]]"
+  },
+  "LS-084": {
+    "persisted": "独立磁盘手帐重开：LS-084 → scene-LS-084，找段空闲时间 · LS-084；{\"zone\":\"480\",\"from\":\"1796659200000\",\"to\":\"1796659200000\",\"open\":\"600\",\"close\":\"720\",\"minMinutes\":\"60\",\"subject\":{\"id\":\"p:main\",\"title\":\"找段空闲时间 · LS-084\",\"phase\":\"window\"}}",
+    "effect": "a471Reserve；实际占用起止=[1796695200000,1796702400000]"
+  },
+  "LS-085": {
+    "persisted": "独立磁盘手帐重开：LS-085 → scene-LS-085，项目交付 · LS-085；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"项目交付 · LS-085\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核对交付清单\",\"done\",1796691600000]"
+  },
+  "LS-086": {
+    "persisted": "独立磁盘手帐重开：LS-086 → scene-LS-086，交作业 · LS-086；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"交作业 · LS-086\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-087": {
+    "persisted": "独立磁盘手帐重开：LS-087 → scene-LS-087，报名截止 · LS-087；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"报名截止 · LS-087\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-088": {
+    "persisted": "独立磁盘手帐重开：LS-088 → scene-LS-088，续签合同 · LS-088；{\"zone\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:term0\",\"title\":\"续签合同 · LS-088\",\"phase\":\"undecided\",\"startAt\":1797901200000,\"plannedAt\":1797296400000,\"endAt\":1799283600000}}",
+    "effect": "e471ContractNotice；实际通知时间=[1796605200000]"
+  },
+  "LS-089": {
+    "persisted": "独立磁盘手帐重开：LS-089 → scene-LS-089，交报销 · LS-089；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"交报销 · LS-089\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-090": {
+    "persisted": "独立磁盘手帐重开：LS-090 → scene-LS-090，交申请材料 · LS-090；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"交申请材料 · LS-090\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-091": {
+    "persisted": "独立磁盘手帐重开：LS-091 → scene-LS-091，还书 · LS-091；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"还书 · LS-091\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-092": {
+    "persisted": "独立磁盘手帐重开：LS-092 → scene-LS-092，回重要邮件 · LS-092；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"回重要邮件 · LS-092\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-093": {
+    "persisted": "独立磁盘手帐重开：LS-093 → scene-LS-093，交作品 · LS-093；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"交作品 · LS-093\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-094": {
+    "persisted": "独立磁盘手帐重开：LS-094 → scene-LS-094，交资料 · LS-094；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"交资料 · LS-094\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-095": {
+    "persisted": "独立磁盘手帐重开：LS-095 → scene-LS-095，看退款到了没 · LS-095；{\"offset\":\"480\",\"object\":\"看退款到了没\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"看退款到了没 · LS-095\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-096": {
+    "persisted": "独立磁盘手帐重开：LS-096 → scene-LS-096，等客户回复 · LS-096；{\"offset\":\"480\",\"object\":\"等客户回复\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等客户回复 · LS-096\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-097": {
+    "persisted": "独立磁盘手帐重开：LS-097 → scene-LS-097，等签证结果 · LS-097；{\"offset\":\"480\",\"object\":\"等签证结果\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等签证结果 · LS-097\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-098": {
+    "persisted": "独立磁盘手帐重开：LS-098 → scene-LS-098，等快递物流 · LS-098；{\"offset\":\"480\",\"object\":\"等快递物流\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等快递物流 · LS-098\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-099": {
+    "persisted": "独立磁盘手帐重开：LS-099 → scene-LS-099，等面试结果 · LS-099；{\"offset\":\"480\",\"object\":\"等面试结果\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等面试结果 · LS-099\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-100": {
+    "persisted": "独立磁盘手帐重开：LS-100 → scene-LS-100，等审核结果 · LS-100；{\"offset\":\"480\",\"object\":\"等审核结果\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等审核结果 · LS-100\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-101": {
+    "persisted": "独立磁盘手帐重开：LS-101 → scene-LS-101，等售后回复 · LS-101；{\"offset\":\"480\",\"object\":\"等售后回复\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等售后回复 · LS-101\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-102": {
+    "persisted": "独立磁盘手帐重开：LS-102 → scene-LS-102，等别人回消息 · LS-102；{\"offset\":\"480\",\"object\":\"等别人回消息\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等别人回消息 · LS-102\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-103": {
+    "persisted": "独立磁盘手帐重开：LS-103 → scene-LS-103，等维修结果 · LS-103；{\"offset\":\"480\",\"object\":\"等维修结果\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等维修结果 · LS-103\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-104": {
+    "persisted": "独立磁盘手帐重开：LS-104 → scene-LS-104，等押金退回 · LS-104；{\"offset\":\"480\",\"object\":\"等押金退回\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"等押金退回 · LS-104\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-105": {
+    "persisted": "独立磁盘手帐重开：LS-105 → scene-LS-105，等借出的书还回来 · LS-105；{\"offset\":\"480\",\"object\":\"等借出的书还回来\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"等借出的书还回来 · LS-105\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-106": {
+    "persisted": "独立磁盘手帐重开：LS-106 → scene-LS-106，等样品寄到 · LS-106；{\"offset\":\"480\",\"object\":\"等样品寄到\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等样品寄到 · LS-106\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-107": {
+    "persisted": "独立磁盘手帐重开：LS-107 → scene-LS-107，等报销到账 · LS-107；{\"offset\":\"480\",\"object\":\"等报销到账\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"等报销到账 · LS-107\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-108": {
+    "persisted": "独立磁盘手帐重开：LS-108 → LS-108，出门前查行李 · LS-108；{\"subject\":{\"id\":\"p:main\",\"title\":\"出门前查行李 · LS-108\",\"phase\":\"travel_plan\",\"plannedAt\":1797555600000},\"rule\":{\"id\":\"p:packing-0\",\"kind\":\"anchor\",\"offsetsMinutes\":[-10080]}}",
+    "effect": "travelDone；准备项及确认时刻=[\"证件与票据\",1796691600000]"
+  },
+  "LS-109": {
+    "persisted": "独立磁盘手帐重开：LS-109 → scene-LS-109，开会前备资料 · LS-109；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开会前备资料 · LS-109\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认议程\",\"done\",1796691600000]"
+  },
+  "LS-110": {
+    "persisted": "独立磁盘手帐重开：LS-110 → scene-LS-110，面试前准备 · LS-110；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"面试前准备 · LS-110\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实时间和地点\",\"done\",1796691600000]"
+  },
+  "LS-111": {
+    "persisted": "独立磁盘手帐重开：LS-111 → scene-LS-111，演出前准备 · LS-111；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"演出前准备 · LS-111\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实演出安排\",\"done\",1796691600000]"
+  },
+  "LS-112": {
+    "persisted": "独立磁盘手帐重开：LS-112 → scene-LS-112，出行前查证件 · LS-112；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"出行前查证件 · LS-112\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实证件有效期\",\"done\",1796691600000]"
+  },
+  "LS-113": {
+    "persisted": "独立磁盘手帐重开：LS-113 → scene-LS-113，准备婚礼 · LS-113；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备婚礼 · LS-113\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核对婚礼事项\",\"done\",1796691600000]"
+  },
+  "LS-114": {
+    "persisted": "独立磁盘手帐重开：LS-114 → scene-LS-114，搬家打包 · LS-114；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"搬家打包 · LS-114\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"分类物品\",\"done\",1796691600000]"
+  },
+  "LS-115": {
+    "persisted": "独立磁盘手帐重开：LS-115 → scene-LS-115，考前准备 · LS-115；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"考前准备 · LS-115\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实考试安排\",\"done\",1796691600000]"
+  },
+  "LS-116": {
+    "persisted": "独立磁盘手帐重开：LS-116 → scene-LS-116，见客户前准备 · LS-116；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"见客户前准备 · LS-116\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认会面时间\",\"done\",1796691600000]"
+  },
+  "LS-117": {
+    "persisted": "独立磁盘手帐重开：LS-117 → scene-LS-117，准备家庭活动 · LS-117；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备家庭活动 · LS-117\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认参与人\",\"done\",1796691600000]"
+  },
+  "LS-118": {
+    "persisted": "独立磁盘手帐重开：LS-118 → scene-LS-118，出差准备 · LS-118；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"出差准备 · LS-118\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认交通与住宿\",\"done\",1796691600000]"
+  },
+  "LS-119": {
+    "persisted": "独立磁盘手帐重开：LS-119 → scene-LS-119，开学准备 · LS-119；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开学准备 · LS-119\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实开学安排\",\"done\",1796691600000]"
+  },
+  "LS-120": {
+    "persisted": "独立磁盘手帐重开：LS-120 → scene-LS-120，读完写几句感想 · LS-120；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"读完写几句感想 · LS-120\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"记下读后感\",\"done\",1796691600000]"
+  },
+  "LS-121": {
+    "persisted": "独立磁盘手帐重开：LS-121 → scene-LS-121，项目完事复盘 · LS-121；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1,2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"项目完事复盘 · LS-121\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"回顾做得好的事\",\"done\",1796691600000]"
+  },
+  "LS-122": {
+    "persisted": "独立磁盘手帐重开：LS-122 → scene-LS-122，整理会议纪要 · LS-122；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"整理会议纪要 · LS-122\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"整理会议记录\",\"done\",1796691600000]"
+  },
+  "LS-123": {
+    "persisted": "独立磁盘手帐重开：LS-123 → scene-LS-123，整理旅行照片 · LS-123；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"整理旅行照片 · LS-123\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"筛选照片\",\"done\",1796691600000]"
+  },
+  "LS-124": {
+    "persisted": "独立磁盘手帐重开：LS-124 → scene-LS-124，活动完报销 · LS-124；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1,2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"活动完报销 · LS-124\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"整理票据\",\"done\",1796691600000]"
+  },
+  "LS-125": {
+    "persisted": "独立磁盘手帐重开：LS-125 → scene-LS-125，整理访谈录音 · LS-125；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"整理访谈录音 · LS-125\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"备份录音\",\"done\",1796691600000]"
+  },
+  "LS-126": {
+    "persisted": "独立磁盘手帐重开：LS-126 → scene-LS-126，交付后看对方反馈 · LS-126；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"交付后看对方反馈 · LS-126\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"确认对方反馈\",\"done\",1796691600000]"
+  },
+  "LS-127": {
+    "persisted": "独立磁盘手帐重开：LS-127 → scene-LS-127，整理毕业资料 · LS-127；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"整理毕业资料 · LS-127\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"整理资料\",\"done\",1796691600000]"
+  },
+  "LS-128": {
+    "persisted": "独立磁盘手帐重开：LS-128 → scene-LS-128，接上中断的创作 · LS-128；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"创作\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-129": {
+    "persisted": "独立磁盘手帐重开：LS-129 → scene-LS-129，接着做角色设计 · LS-129；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"做角色设计\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-130": {
+    "persisted": "独立磁盘手帐重开：LS-130 → scene-LS-130，接着做独立游戏 · LS-130；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"做独立游戏\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-131": {
+    "persisted": "独立磁盘手帐重开：LS-131 → scene-LS-131，接着写剧本 · LS-131；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"写剧本\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-132": {
+    "persisted": "独立磁盘手帐重开：LS-132 → scene-LS-132，接着剪视频 · LS-132；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"剪视频\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-133": {
+    "persisted": "独立磁盘手帐重开：LS-133 → scene-LS-133，接着学课程 · LS-133；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"学课程\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-134": {
+    "persisted": "独立磁盘手帐重开：LS-134 → scene-LS-134，接着整理资料 · LS-134；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理资料\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-135": {
+    "persisted": "独立磁盘手帐重开：LS-135 → scene-LS-135，接着练乐器 · LS-135；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"练乐器\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-136": {
+    "persisted": "独立磁盘手帐重开：LS-136 → scene-LS-136，读一本书 · LS-136；{\"offset\":\"480\",\"unit\":\"页\",\"subject\":{\"id\":\"p:main\",\"title\":\"读一本书 · LS-136\"}}",
+    "effect": "d471Record；原记录读数=\"37 页\"；备注含「实测备注」"
+  },
+  "LS-137": {
+    "persisted": "独立磁盘手帐重开：LS-137 → scene-LS-137，看课程进度 · LS-137；{\"offset\":\"480\",\"unit\":\"%\",\"subject\":{\"id\":\"p:main\",\"title\":\"看课程进度 · LS-137\"}}",
+    "effect": "d471Record；原记录读数=\"37 %\"；备注含「实测备注」"
+  },
+  "LS-138": {
+    "persisted": "独立磁盘手帐重开：LS-138 → scene-LS-138，看作品进度 · LS-138；{\"offset\":\"480\",\"unit\":\"%\",\"subject\":{\"id\":\"p:main\",\"title\":\"看作品进度 · LS-138\"}}",
+    "effect": "d471Record；原记录读数=\"37 %\"；备注含「实测备注」"
+  },
+  "LS-139": {
+    "persisted": "独立磁盘手帐重开：LS-139 → scene-LS-139，看游戏通关进度 · LS-139；{\"offset\":\"480\",\"unit\":\"%\",\"subject\":{\"id\":\"p:main\",\"title\":\"看游戏通关进度 · LS-139\"}}",
+    "effect": "d471Record；原记录读数=\"37 %\"；备注含「实测备注」"
+  },
+  "LS-140": {
+    "persisted": "独立磁盘手帐重开：LS-140 → scene-LS-140，看写作字数 · LS-140；{\"offset\":\"480\",\"unit\":\"字\",\"subject\":{\"id\":\"p:main\",\"title\":\"看写作字数 · LS-140\"}}",
+    "effect": "d471Record；原记录读数=\"37 字\"；备注含「实测备注」"
+  },
+  "LS-141": {
+    "persisted": "独立磁盘手帐重开：LS-141 → scene-LS-141，看论文进度 · LS-141；{\"offset\":\"480\",\"unit\":\"%\",\"subject\":{\"id\":\"p:main\",\"title\":\"看论文进度 · LS-141\"}}",
+    "effect": "d471Record；原记录读数=\"37 %\"；备注含「实测备注」"
+  },
+  "LS-142": {
+    "persisted": "独立磁盘手帐重开：LS-142 → scene-LS-142，看项目阶段进度 · LS-142；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"看项目阶段进度 · LS-142\"}}",
+    "effect": "d471Record；原记录读数=\"手记实况\"；备注含「实测备注」"
+  },
+  "LS-143": {
+    "persisted": "独立磁盘手帐重开：LS-143 → scene-LS-143，每周过一遍待办 · LS-143；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"每周过一遍待办 · LS-143\",\"plannedAt\":1797296400000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-144": {
+    "persisted": "独立磁盘手帐重开：LS-144 → scene-LS-144，今天安排一览 · LS-144；{\"offset\":\"480\",\"gap\":\"1\",\"window\":\"7\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"今天安排一览 · LS-144\",\"plannedAt\":1796778000000}}",
+    "effect": "a471Busy → d471ReportSave；当日已选日程=[\"交接会议 · 2026-12-08 10:00 – 2026-12-08 10:30\"]；保存期数=1；所选原实例的本期汇总含「交接会议 · 2026-12-08 10:00 – 2026-12-08 10:30」；冻结的来源明细含「交接会议 · 2026-12-08 10:00 – 2026-12-08 10:30」"
+  },
+  "LS-145": {
+    "persisted": "独立磁盘手帐重开：LS-145 → scene-LS-145，本周会议一览 · LS-145；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"本周会议一览 · LS-145\",\"plannedAt\":1797296400000}}",
+    "effect": "b3Appointment → d471ReportSave；保存期数=1；所选原实例的本期汇总含「项目例会 · 2026-12-09 09:00 – 2026-12-09 09:30」；冻结的来源明细含「项目例会 · 2026-12-09 09:00 – 2026-12-09 09:30」"
+  },
+  "LS-146": {
+    "persisted": "独立磁盘手帐重开：LS-146 → scene-LS-146，近期截止日一览 · LS-146；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"30\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"近期截止日一览 · LS-146\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ReportSave；保存期数=1；所选原实例的本期汇总含「2026-12-11 09:00 · 已登记安排」；冻结的来源明细含「2026-12-11 09:00 · 已登记安排」"
+  },
+  "LS-147": {
+    "persisted": "独立磁盘手帐重开：LS-147 → scene-LS-147，在等的事一览 · LS-147；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"在等的事一览 · LS-147\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ReportSave；保存期数=1；所选原实例的本期汇总含「等待跟进」；冻结的来源明细含「等待跟进」"
+  },
+  "LS-148": {
+    "persisted": "独立磁盘手帐重开：LS-148 → scene-LS-148，每月过一遍项目 · LS-148；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"每月过一遍项目 · LS-148\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-149": {
+    "persisted": "独立磁盘手帐重开：LS-149 → scene-LS-149，看看学习时间 · LS-149；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看学习时间 · LS-149\",\"plannedAt\":1797296400000}}",
+    "effect": "d471WorkStart → d471WorkEnd → d471ReportSave；保存期数=1；所选原实例的本期汇总含「17.00 分钟」；冻结的来源明细含「17.00 分钟」"
+  },
+  "LS-150": {
+    "persisted": "独立磁盘手帐重开：LS-150 → scene-LS-150，看看创作时间 · LS-150；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看创作时间 · LS-150\",\"plannedAt\":1797296400000}}",
+    "effect": "d471WorkStart → d471WorkEnd → d471ReportSave；保存期数=1；所选原实例的本期汇总含「17.00 分钟」；冻结的来源明细含「17.00 分钟」"
+  },
+  "LS-151": {
+    "persisted": "独立磁盘手帐重开：LS-151 → scene-LS-151，翻翻收藏的文章 · LS-151；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻收藏的文章 · LS-151\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「收藏的文章 · 原件」"
+  },
+  "LS-152": {
+    "persisted": "独立磁盘手帐重开：LS-152 → scene-LS-152，翻翻以前的灵感 · LS-152；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻以前的灵感 · LS-152\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「以前的灵感 · 原件」"
+  },
+  "LS-153": {
+    "persisted": "独立磁盘手帐重开：LS-153 → scene-LS-153，看看旧项目断点 · LS-153；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看旧项目断点 · LS-153\",\"plannedAt\":1799283600000}}",
+    "effect": "d471RecallShow；翻出的原件=[\"trace:k-4\"]；原内容含「旧项目断点 · 原件」"
+  },
+  "LS-154": {
+    "persisted": "独立磁盘手帐重开：LS-154 → scene-LS-154，翻翻没读的书 · LS-154；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻没读的书 · LS-154\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「没读的书 · 原件」"
+  },
+  "LS-155": {
+    "persisted": "独立磁盘手帐重开：LS-155 → scene-LS-155，翻翻以前的笔记 · LS-155；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻以前的笔记 · LS-155\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「以前的笔记 · 原件」"
+  },
+  "LS-156": {
+    "persisted": "独立磁盘手帐重开：LS-156 → scene-LS-156，翻翻收藏的视频 · LS-156；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻收藏的视频 · LS-156\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471RecallShow；翻出的原件=[\"source:ob:k-1\"]；原内容含「收藏的视频 · 原件」"
+  },
+  "LS-157": {
+    "persisted": "独立磁盘手帐重开：LS-157 → scene-LS-157，换床单 · LS-157；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换床单 · LS-157\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-158": {
+    "persisted": "独立磁盘手帐重开：LS-158 → scene-LS-158，洗被套 · LS-158；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗被套 · LS-158\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-159": {
+    "persisted": "独立磁盘手帐重开：LS-159 → scene-LS-159，换枕套 · LS-159；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换枕套 · LS-159\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-160": {
+    "persisted": "独立磁盘手帐重开：LS-160 → scene-LS-160，洗枕芯 · LS-160；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗枕芯 · LS-160\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-161": {
+    "persisted": "独立磁盘手帐重开：LS-161 → scene-LS-161，清床垫 · LS-161；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清床垫 · LS-161\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-162": {
+    "persisted": "独立磁盘手帐重开：LS-162 → scene-LS-162，晒被子 · LS-162；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"晒被子 · LS-162\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-163": {
+    "persisted": "独立磁盘手帐重开：LS-163 → scene-LS-163，吸床底灰 · LS-163；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"吸床底灰 · LS-163\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-164": {
+    "persisted": "独立磁盘手帐重开：LS-164 → scene-LS-164，整理衣柜 · LS-164；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理衣柜 · LS-164\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-165": {
+    "persisted": "独立磁盘手帐重开：LS-165 → scene-LS-165，擦床头柜 · LS-165；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦床头柜 · LS-165\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-166": {
+    "persisted": "独立磁盘手帐重开：LS-166 → LS-166，洗衣服 · LS-166；{\"subject\":{\"id\":\"p:main\",\"title\":\"洗衣服 · LS-166\",\"phase\":\"loading\"},\"rule\":{\"id\":\"p:wash\",\"kind\":\"anchor\",\"offsetsMinutes\":[45]}}",
+    "effect": "load → refreshLifeEngine → hang；晾晒执行人=\"helper\"；待办状态=\"completed\""
+  },
+  "LS-167": {
+    "persisted": "独立磁盘手帐重开：LS-167 → scene-LS-167，烘衣服 · LS-167；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"烘衣服 · LS-167\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-168": {
+    "persisted": "独立磁盘手帐重开：LS-168 → scene-LS-168，手洗衣服 · LS-168；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"手洗衣服 · LS-168\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-169": {
+    "persisted": "独立磁盘手帐重开：LS-169 → scene-LS-169，泡带污渍的衣服 · LS-169；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"泡带污渍的衣服 · LS-169\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-170": {
+    "persisted": "独立磁盘手帐重开：LS-170 → scene-LS-170，熨衣服 · LS-170；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"熨衣服 · LS-170\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-171": {
+    "persisted": "独立磁盘手帐重开：LS-171 → scene-LS-171，洗鞋 · LS-171；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗鞋 · LS-171\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-172": {
+    "persisted": "独立磁盘手帐重开：LS-172 → scene-LS-172，晾衣服 · LS-172；{\"minutes\":\"13\",\"subject\":{\"id\":\"p:main\",\"title\":\"晾衣服 · LS-172\",\"phase\":\"timer\"}}",
+    "effect": "a471Start → a471EndTimer；倒计时长毫秒=780000；原计时实际跨度=[[240000]]"
+  },
+  "LS-173": {
+    "persisted": "独立磁盘手帐重开：LS-173 → scene-LS-173，洗毛巾 · LS-173；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗毛巾 · LS-173\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-174": {
+    "persisted": "独立磁盘手帐重开：LS-174 → scene-LS-174，洗浴巾 · LS-174；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗浴巾 · LS-174\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-175": {
+    "persisted": "独立磁盘手帐重开：LS-175 → scene-LS-175，收换季衣服 · LS-175；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收换季衣服 · LS-175\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-176": {
+    "persisted": "独立磁盘手帐重开：LS-176 → scene-LS-176，整理衣帽架 · LS-176；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理衣帽架 · LS-176\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-177": {
+    "persisted": "独立磁盘手帐重开：LS-177 → scene-LS-177，收拾鞋柜 · LS-177；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾鞋柜 · LS-177\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-178": {
+    "persisted": "独立磁盘手帐重开：LS-178 → scene-LS-178，清洗衣篮 · LS-178；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清洗衣篮 · LS-178\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-179": {
+    "persisted": "独立磁盘手帐重开：LS-179 → scene-LS-179，扫地 · LS-179；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"扫地 · LS-179\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-180": {
+    "persisted": "独立磁盘手帐重开：LS-180 → scene-LS-180，拖地 · LS-180；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"拖地 · LS-180\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-181": {
+    "persisted": "独立磁盘手帐重开：LS-181 → scene-LS-181，吸尘 · LS-181；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"吸尘 · LS-181\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-182": {
+    "persisted": "独立磁盘手帐重开：LS-182 → scene-LS-182，清沙发 · LS-182；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清沙发 · LS-182\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-183": {
+    "persisted": "独立磁盘手帐重开：LS-183 → scene-LS-183，洗沙发套 · LS-183；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗沙发套 · LS-183\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-184": {
+    "persisted": "独立磁盘手帐重开：LS-184 → scene-LS-184，清地毯 · LS-184；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清地毯 · LS-184\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-185": {
+    "persisted": "独立磁盘手帐重开：LS-185 → scene-LS-185，擦桌子 · LS-185；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦桌子 · LS-185\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-186": {
+    "persisted": "独立磁盘手帐重开：LS-186 → scene-LS-186，擦窗户 · LS-186；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦窗户 · LS-186\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-187": {
+    "persisted": "独立磁盘手帐重开：LS-187 → scene-LS-187，洗窗帘 · LS-187；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗窗帘 · LS-187\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-188": {
+    "persisted": "独立磁盘手帐重开：LS-188 → scene-LS-188，擦门把手 · LS-188；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦门把手 · LS-188\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-189": {
+    "persisted": "独立磁盘手帐重开：LS-189 → scene-LS-189，掸灰 · LS-189；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"掸灰 · LS-189\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-190": {
+    "persisted": "独立磁盘手帐重开：LS-190 → scene-LS-190，收拾阳台 · LS-190；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾阳台 · LS-190\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-191": {
+    "persisted": "独立磁盘手帐重开：LS-191 → scene-LS-191，整理玄关 · LS-191；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理玄关 · LS-191\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-192": {
+    "persisted": "独立磁盘手帐重开：LS-192 → scene-LS-192，擦灯具 · LS-192；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦灯具 · LS-192\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-193": {
+    "persisted": "独立磁盘手帐重开：LS-193 → scene-LS-193，清冰箱 · LS-193；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清冰箱 · LS-193\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-194": {
+    "persisted": "独立磁盘手帐重开：LS-194 → scene-LS-194，擦灶台 · LS-194；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦灶台 · LS-194\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-195": {
+    "persisted": "独立磁盘手帐重开：LS-195 → scene-LS-195，洗油烟机 · LS-195；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗油烟机 · LS-195\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-196": {
+    "persisted": "独立磁盘手帐重开：LS-196 → scene-LS-196，洗水槽 · LS-196；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗水槽 · LS-196\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-197": {
+    "persisted": "独立磁盘手帐重开：LS-197 → scene-LS-197，擦微波炉 · LS-197；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦微波炉 · LS-197\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-198": {
+    "persisted": "独立磁盘手帐重开：LS-198 → scene-LS-198，洗烤箱 · LS-198；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗烤箱 · LS-198\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-199": {
+    "persisted": "独立磁盘手帐重开：LS-199 → scene-LS-199，洗空气炸锅 · LS-199；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗空气炸锅 · LS-199\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-200": {
+    "persisted": "独立磁盘手帐重开：LS-200 → scene-LS-200，洗菜板 · LS-200；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗菜板 · LS-200\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-201": {
+    "persisted": "独立磁盘手帐重开：LS-201 → scene-LS-201，擦橱柜 · LS-201；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦橱柜 · LS-201\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-202": {
+    "persisted": "独立磁盘手帐重开：LS-202 → scene-LS-202，洗垃圾桶 · LS-202；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗垃圾桶 · LS-202\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-203": {
+    "persisted": "独立磁盘手帐重开：LS-203 → scene-LS-203，清厨房下水口 · LS-203；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清厨房下水口 · LS-203\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-204": {
+    "persisted": "独立磁盘手帐重开：LS-204 → scene-LS-204，收拾碗柜 · LS-204；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾碗柜 · LS-204\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-205": {
+    "persisted": "独立磁盘手帐重开：LS-205 → scene-LS-205，打扫卫生间 · LS-205；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"打扫卫生间 · LS-205\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-206": {
+    "persisted": "独立磁盘手帐重开：LS-206 → scene-LS-206，刷马桶 · LS-206；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"刷马桶 · LS-206\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-207": {
+    "persisted": "独立磁盘手帐重开：LS-207 → scene-LS-207，洗洗手盆 · LS-207；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗洗手盆 · LS-207\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-208": {
+    "persisted": "独立磁盘手帐重开：LS-208 → scene-LS-208，擦浴室镜 · LS-208；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦浴室镜 · LS-208\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-209": {
+    "persisted": "独立磁盘手帐重开：LS-209 → scene-LS-209，洗淋浴间 · LS-209；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗淋浴间 · LS-209\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-210": {
+    "persisted": "独立磁盘手帐重开：LS-210 → scene-LS-210，清地漏 · LS-210；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清地漏 · LS-210\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-211": {
+    "persisted": "独立磁盘手帐重开：LS-211 → scene-LS-211，洗浴帘 · LS-211；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗浴帘 · LS-211\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-212": {
+    "persisted": "独立磁盘手帐重开：LS-212 → scene-LS-212，洗浴室地垫 · LS-212；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗浴室地垫 · LS-212\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-213": {
+    "persisted": "独立磁盘手帐重开：LS-213 → scene-LS-213，除水垢 · LS-213；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"除水垢 · LS-213\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-214": {
+    "persisted": "独立磁盘手帐重开：LS-214 → scene-LS-214，加洗手液 · LS-214；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"加洗手液 · LS-214\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-215": {
+    "persisted": "独立磁盘手帐重开：LS-215 → scene-LS-215，洗洗衣机 · LS-215；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗洗衣机 · LS-215\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-216": {
+    "persisted": "独立磁盘手帐重开：LS-216 → scene-LS-216，清洗衣机滤网 · LS-216；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清洗衣机滤网 · LS-216\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-217": {
+    "persisted": "独立磁盘手帐重开：LS-217 → scene-LS-217，洗空调滤网 · LS-217；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗空调滤网 · LS-217\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-218": {
+    "persisted": "独立磁盘手帐重开：LS-218 → scene-LS-218，清吸尘器 · LS-218；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清吸尘器 · LS-218\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-219": {
+    "persisted": "独立磁盘手帐重开：LS-219 → scene-LS-219，清扫地机 · LS-219；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清扫地机 · LS-219\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-220": {
+    "persisted": "独立磁盘手帐重开：LS-220 → scene-LS-220，洗加湿器 · LS-220；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗加湿器 · LS-220\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-221": {
+    "persisted": "独立磁盘手帐重开：LS-221 → scene-LS-221，洗饮水机 · LS-221；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗饮水机 · LS-221\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-222": {
+    "persisted": "独立磁盘手帐重开：LS-222 → scene-LS-222，擦电风扇 · LS-222；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦电风扇 · LS-222\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-223": {
+    "persisted": "独立磁盘手帐重开：LS-223 → scene-LS-223，洗洗碗机 · LS-223；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗洗碗机 · LS-223\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-224": {
+    "persisted": "独立磁盘手帐重开：LS-224 → scene-LS-224，洗咖啡机 · LS-224；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗咖啡机 · LS-224\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-225": {
+    "persisted": "独立磁盘手帐重开：LS-225 → scene-LS-225，倒垃圾 · LS-225；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"倒垃圾 · LS-225\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-226": {
+    "persisted": "独立磁盘手帐重开：LS-226 → scene-LS-226，分一下可回收物 · LS-226；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"分一下可回收物 · LS-226\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-227": {
+    "persisted": "独立磁盘手帐重开：LS-227 → scene-LS-227，约上门保洁 · LS-227；{\"offset\":\"480\",\"object\":\"约上门保洁\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"约上门保洁 · LS-227\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-228": {
+    "persisted": "独立磁盘手帐重开：LS-228 → scene-LS-228，周末大扫除 · LS-228；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"周末大扫除 · LS-228\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"清理公共区域\",\"done\",1796691600000]"
+  },
+  "LS-229": {
+    "persisted": "独立磁盘手帐重开：LS-229 → scene-LS-229，看看近期家务 · LS-229；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看近期家务 · LS-229\",\"plannedAt\":1797296400000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-230": {
+    "persisted": "独立磁盘手帐重开：LS-230 → scene-LS-230，巡一眼家里卫生 · LS-230；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"巡一眼家里卫生 · LS-230\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-231": {
+    "persisted": "独立磁盘手帐重开：LS-231 → scene-LS-231，换季收拾屋子 · LS-231；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"换季收拾屋子 · LS-231\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"整理换季衣物\",\"done\",1796691600000]"
+  },
+  "LS-232": {
+    "persisted": "独立磁盘手帐重开：LS-232 → scene-LS-232，节前大扫除 · LS-232；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"节前大扫除 · LS-232\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"整理空间\",\"done\",1796691600000]"
+  },
+  "LS-233": {
+    "persisted": "独立磁盘手帐重开：LS-233 → scene-LS-233，摸摸土干没干 · LS-233；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"摸摸土干没干 · LS-233\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"偏干\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-234": {
+    "persisted": "独立磁盘手帐重开：LS-234 → scene-LS-234，给植物浇水 · LS-234；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"给植物浇水 · LS-234\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-235": {
+    "persisted": "独立磁盘手帐重开：LS-235 → scene-LS-235，修剪枝叶 · LS-235；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"修剪枝叶 · LS-235\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-236": {
+    "persisted": "独立磁盘手帐重开：LS-236 → scene-LS-236，摘枯叶 · LS-236；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"摘枯叶 · LS-236\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-237": {
+    "persisted": "独立磁盘手帐重开：LS-237 → scene-LS-237，看看要不要换盆 · LS-237；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看要不要换盆 · LS-237\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"需要换盆\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-238": {
+    "persisted": "独立磁盘手帐重开：LS-238 → scene-LS-238，擦擦花盆 · LS-238；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"擦擦花盆 · LS-238\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-239": {
+    "persisted": "独立磁盘手帐重开：LS-239 → scene-LS-239，喂饭确认 · LS-239；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"喂饭确认 · LS-239\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-240": {
+    "persisted": "独立磁盘手帐重开：LS-240 → scene-LS-240，给宠物换水 · LS-240；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"给宠物换水 · LS-240\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-241": {
+    "persisted": "独立磁盘手帐重开：LS-241 → scene-LS-241，铲猫砂 · LS-241；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"铲猫砂 · LS-241\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-242": {
+    "persisted": "独立磁盘手帐重开：LS-242 → scene-LS-242，遛狗 · LS-242；{\"offset\":\"480\",\"slots\":\"08:57\",\"weekdays\":\"2\",\"start\":\"1796659200000\",\"end\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"遛狗 · LS-242\",\"phase\":\"ready\"}}",
+    "effect": "r471ConfirmSlot；本时段结案=\"completed\"；本次确认人=[\"helper\"]"
+  },
+  "LS-243": {
+    "persisted": "独立磁盘手帐重开：LS-243 → scene-LS-243，洗宠物用品 · LS-243；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗宠物用品 · LS-243\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-244": {
+    "persisted": "独立磁盘手帐重开：LS-244 → scene-LS-244，洗宠物饭碗 · LS-244；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗宠物饭碗 · LS-244\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-245": {
+    "persisted": "独立磁盘手帐重开：LS-245 → scene-LS-245，洗宠物窝 · LS-245；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗宠物窝 · LS-245\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-246": {
+    "persisted": "独立磁盘手帐重开：LS-246 → scene-LS-246，洗宠物饮水机 · LS-246；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗宠物饮水机 · LS-246\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-247": {
+    "persisted": "独立磁盘手帐重开：LS-247 → scene-LS-247，收宠物玩具 · LS-247；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收宠物玩具 · LS-247\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-248": {
+    "persisted": "独立磁盘手帐重开：LS-248 → scene-LS-248，收拾宠物角落 · LS-248；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾宠物角落 · LS-248\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-249": {
+    "persisted": "独立磁盘手帐重开：LS-249 → scene-LS-249，猫粮快没了 · LS-249；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"猫粮\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-250": {
+    "persisted": "独立磁盘手帐重开：LS-250 → scene-LS-250，猫砂补货 · LS-250；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"猫砂\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-251": {
+    "persisted": "独立磁盘手帐重开：LS-251 → scene-LS-251，咖啡豆补货 · LS-251；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"咖啡豆\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-252": {
+    "persisted": "独立磁盘手帐重开：LS-252 → scene-LS-252，纸巾补货 · LS-252；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"纸巾\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 包」"
+  },
+  "LS-253": {
+    "persisted": "独立磁盘手帐重开：LS-253 → scene-LS-253，卫生纸补货 · LS-253；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"卫生纸\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 卷」"
+  },
+  "LS-254": {
+    "persisted": "独立磁盘手帐重开：LS-254 → scene-LS-254，洗衣液补货 · LS-254；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗衣液\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 瓶」"
+  },
+  "LS-255": {
+    "persisted": "独立磁盘手帐重开：LS-255 → scene-LS-255，洗洁精补货 · LS-255；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗洁精\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 瓶」"
+  },
+  "LS-256": {
+    "persisted": "独立磁盘手帐重开：LS-256 → scene-LS-256，牙膏补货 · LS-256；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"牙膏\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 支」"
+  },
+  "LS-257": {
+    "persisted": "独立磁盘手帐重开：LS-257 → scene-LS-257，洗发水补货 · LS-257；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗发水\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 瓶」"
+  },
+  "LS-258": {
+    "persisted": "独立磁盘手帐重开：LS-258 → scene-LS-258，沐浴露补货 · LS-258；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"沐浴露\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 瓶」"
+  },
+  "LS-259": {
+    "persisted": "独立磁盘手帐重开：LS-259 → scene-LS-259，垃圾袋补货 · LS-259；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"垃圾袋\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 卷」"
+  },
+  "LS-260": {
+    "persisted": "独立磁盘手帐重开：LS-260 → scene-LS-260，饮用水补货 · LS-260；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"饮用水\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 箱」"
+  },
+  "LS-261": {
+    "persisted": "独立磁盘手帐重开：LS-261 → scene-LS-261，常备口粮补货 · LS-261；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"常备口粮\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-262": {
+    "persisted": "独立磁盘手帐重开：LS-262 → scene-LS-262，打印耗材补货 · LS-262；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"打印耗材\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 盒」"
+  },
+  "LS-263": {
+    "persisted": "独立磁盘手帐重开：LS-263 → scene-LS-263，颜料补货 · LS-263；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"颜料\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 支」"
+  },
+  "LS-264": {
+    "persisted": "独立磁盘手帐重开：LS-264 → scene-LS-264，摄影耗材补货 · LS-264；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"摄影耗材\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 盒」"
+  },
+  "LS-265": {
+    "persisted": "独立磁盘手帐重开：LS-265 → scene-LS-265，宠物用品补货 · LS-265；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"宠物用品\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 件」"
+  },
+  "LS-266": {
+    "persisted": "独立磁盘手帐重开：LS-266 → scene-LS-266，看看猫粮还剩多少 · LS-266；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"猫粮\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-267": {
+    "persisted": "独立磁盘手帐重开：LS-267 → scene-LS-267，看看日用品缺啥 · LS-267；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看日用品缺啥 · LS-267\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-268": {
+    "persisted": "独立磁盘手帐重开：LS-268 → scene-LS-268，看看家里缺啥 · LS-268；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看家里缺啥 · LS-268\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-269": {
+    "persisted": "独立磁盘手帐重开：LS-269 → scene-LS-269，看看工作室缺啥耗材 · LS-269；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看工作室缺啥耗材 · LS-269\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-270": {
+    "persisted": "独立磁盘手帐重开：LS-270 → scene-LS-270，点一点旅行装备 · LS-270；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"点一点旅行装备 · LS-270\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-271": {
+    "persisted": "独立磁盘手帐重开：LS-271 → scene-LS-271，看看冰箱还剩啥 · LS-271；{\"offset\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看冰箱还剩啥 · LS-271\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-272": {
+    "persisted": "独立磁盘手帐重开：LS-272 → scene-LS-272，查食品保质期 · LS-272；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查食品保质期 · LS-272\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-273": {
+    "persisted": "独立磁盘手帐重开：LS-273 → scene-LS-273，查冷冻食品日期 · LS-273；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查冷冻食品日期 · LS-273\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-274": {
+    "persisted": "独立磁盘手帐重开：LS-274 → scene-LS-274，查调料保质期 · LS-274；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查调料保质期 · LS-274\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-275": {
+    "persisted": "独立磁盘手帐重开：LS-275 → scene-LS-275，查化妆品保质期 · LS-275；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查化妆品保质期 · LS-275\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-276": {
+    "persisted": "独立磁盘手帐重开：LS-276 → scene-LS-276，查常备药有效期 · LS-276；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查常备药有效期 · LS-276\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-277": {
+    "persisted": "独立磁盘手帐重开：LS-277 → scene-LS-277，查宠物粮保质期 · LS-277；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查宠物粮保质期 · LS-277\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-278": {
+    "persisted": "独立磁盘手帐重开：LS-278 → scene-LS-278，查礼品券过期日 · LS-278；{\"offset\":\"480\",\"gap\":\"7\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查礼品券过期日 · LS-278\",\"plannedAt\":1797296400000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-279": {
+    "persisted": "独立磁盘手帐重开：LS-279 → scene-LS-279，收回借出去的东西 · LS-279；{\"offset\":\"480\",\"object\":\"收回借出去的东西\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"收回借出去的东西 · LS-279\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-280": {
+    "persisted": "独立磁盘手帐重开：LS-280 → scene-LS-280，还借来的东西 · LS-280；{\"offset\":\"480\",\"object\":\"还借来的东西\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"还借来的东西 · LS-280\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-281": {
+    "persisted": "独立磁盘手帐重开：LS-281 → scene-LS-281，记着借出去的相机 · LS-281；{\"offset\":\"480\",\"object\":\"记着借出去的相机\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"记着借出去的相机 · LS-281\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-282": {
+    "persisted": "独立磁盘手帐重开：LS-282 → scene-LS-282，记着借出去的书 · LS-282；{\"offset\":\"480\",\"object\":\"记着借出去的书\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"记着借出去的书 · LS-282\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-283": {
+    "persisted": "独立磁盘手帐重开：LS-283 → scene-LS-283，还租来的设备 · LS-283；{\"offset\":\"480\",\"object\":\"还租来的设备\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"还租来的设备 · LS-283\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-284": {
+    "persisted": "独立磁盘手帐重开：LS-284 → scene-LS-284，交接共用的东西 · LS-284；{\"offset\":\"480\",\"object\":\"交接共用的东西\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"件\",\"subject\":{\"id\":\"p:main\",\"title\":\"交接共用的东西 · LS-284\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-285": {
+    "persisted": "独立磁盘手帐重开：LS-285 → scene-LS-285，租房合同到期 · LS-285；{\"zone\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:term0\",\"title\":\"租房合同到期 · LS-285\",\"phase\":\"undecided\",\"startAt\":1797901200000,\"plannedAt\":1797296400000,\"endAt\":1799283600000}}",
+    "effect": "e471ContractNotice；实际通知时间=[1796605200000]"
+  },
+  "LS-286": {
+    "persisted": "独立磁盘手帐重开：LS-286 → scene-LS-286，物业合同到期 · LS-286；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"物业合同到期 · LS-286\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-287": {
+    "persisted": "独立磁盘手帐重开：LS-287 → scene-LS-287，设备保修快到期 · LS-287；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"设备保修快到期 · LS-287\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-288": {
+    "persisted": "独立磁盘手帐重开：LS-288 → scene-LS-288，家电延保快到期 · LS-288；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"家电延保快到期 · LS-288\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-289": {
+    "persisted": "独立磁盘手帐重开：LS-289 → scene-LS-289，宽带合约到期 · LS-289；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"宽带合约到期 · LS-289\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-290": {
+    "persisted": "独立磁盘手帐重开：LS-290 → scene-LS-290，家财险到期 · LS-290；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"家财险到期 · LS-290\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-291": {
+    "persisted": "独立磁盘手帐重开：LS-291 → scene-LS-291，换净水器滤芯 · LS-291；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换净水器滤芯 · LS-291\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-292": {
+    "persisted": "独立磁盘手帐重开：LS-292 → scene-LS-292，换空净滤芯 · LS-292；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换空净滤芯 · LS-292\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-293": {
+    "persisted": "独立磁盘手帐重开：LS-293 → scene-LS-293，维护打印机 · LS-293；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"维护打印机 · LS-293\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-294": {
+    "persisted": "独立磁盘手帐重开：LS-294 → scene-LS-294，保养咖啡机 · LS-294；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"保养咖啡机 · LS-294\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-295": {
+    "persisted": "独立磁盘手帐重开：LS-295 → scene-LS-295，保养自行车 · LS-295；{\"zone\":\"480\",\"gap\":\"180\",\"delta\":\"\",\"logic\":\"or\",\"unit\":\"公里\",\"fresh\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"保养自行车\",\"phase\":\"tracking\"}}",
+    "effect": "e471ServiceDone；实际保养原点=1796605200000"
+  },
+  "LS-296": {
+    "persisted": "独立磁盘手帐重开：LS-296 → scene-LS-296，保养相机镜头 · LS-296；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"保养相机镜头 · LS-296\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-297": {
+    "persisted": "独立磁盘手帐重开：LS-297 → scene-LS-297，查电脑硬盘健康 · LS-297；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"查电脑硬盘健康 · LS-297\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"正常\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-298": {
+    "persisted": "独立磁盘手帐重开：LS-298 → scene-LS-298，看设备用了多久 · LS-298；{\"offset\":\"480\",\"unit\":\"小时\",\"subject\":{\"id\":\"p:main\",\"title\":\"看设备用了多久 · LS-298\"}}",
+    "effect": "d471Record；原记录读数=\"37 小时\"；备注含「实测备注」"
+  },
+  "LS-299": {
+    "persisted": "独立磁盘手帐重开：LS-299 → scene-LS-299，车子保养 · LS-299；{\"zone\":\"480\",\"gap\":\"180\",\"delta\":\"5000\",\"logic\":\"or\",\"unit\":\"公里\",\"fresh\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"车子保养\",\"phase\":\"tracking\"}}",
+    "effect": "e471ServiceDone；实际保养原点=1796605200000；保养里程原点=5250"
+  },
+  "LS-300": {
+    "persisted": "独立磁盘手帐重开：LS-300 → scene-LS-300，查车胎和胎压 · LS-300；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"查车胎和胎压 · LS-300\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"正常\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-301": {
+    "persisted": "独立磁盘手帐重开：LS-301 → scene-LS-301，记一下车里程 · LS-301；{\"offset\":\"480\",\"unit\":\"公里\",\"subject\":{\"id\":\"p:main\",\"title\":\"记一下车里程 · LS-301\"}}",
+    "effect": "d471Record；原记录读数=\"37 公里\"；备注含「实测备注」"
+  },
+  "LS-302": {
+    "persisted": "独立磁盘手帐重开：LS-302 → scene-LS-302，看自行车骑了多少 · LS-302；{\"offset\":\"480\",\"unit\":\"公里\",\"subject\":{\"id\":\"p:main\",\"title\":\"看自行车骑了多少 · LS-302\"}}",
+    "effect": "d471Record；原记录读数=\"37 公里\"；备注含「实测备注」"
+  },
+  "LS-303": {
+    "persisted": "独立磁盘手帐重开：LS-303 → scene-LS-303，车险续保 · LS-303；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"车险续保 · LS-303\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-304": {
+    "persisted": "独立磁盘手帐重开：LS-304 → scene-LS-304，车辆年检 · LS-304；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"车辆年检 · LS-304\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-305": {
+    "persisted": "独立磁盘手帐重开：LS-305 → scene-LS-305，驾照换证 · LS-305；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"驾照换证 · LS-305\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-306": {
+    "persisted": "独立磁盘手帐重开：LS-306 → scene-LS-306，续停车月卡 · LS-306；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"续停车月卡 · LS-306\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-307": {
+    "persisted": "独立磁盘手帐重开：LS-307 → scene-LS-307，续车辆通行证 · LS-307；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"续车辆通行证 · LS-307\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-308": {
+    "persisted": "独立磁盘手帐重开：LS-308 → scene-LS-308，洗车 · LS-308；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"洗车 · LS-308\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-309": {
+    "persisted": "独立磁盘手帐重开：LS-309 → scene-LS-309，收拾车里 · LS-309；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾车里 · LS-309\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-310": {
+    "persisted": "独立磁盘手帐重开：LS-310 → scene-LS-310，清后备厢 · LS-310；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清后备厢 · LS-310\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-311": {
+    "persisted": "独立磁盘手帐重开：LS-311 → scene-LS-311，查车上常备品 · LS-311；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"查车上常备品 · LS-311\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"齐全\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-312": {
+    "persisted": "独立磁盘手帐重开：LS-312 → scene-LS-312，对信用卡账单 · LS-312；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"对信用卡账单\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-313": {
+    "persisted": "独立磁盘手帐重开：LS-313 → scene-LS-313，还信用卡 · LS-313；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"还信用卡\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-314": {
+    "persisted": "独立磁盘手帐重开：LS-314 → scene-LS-314，还房贷 · LS-314；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"3\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"还房贷\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-315": {
+    "persisted": "独立磁盘手帐重开：LS-315 → scene-LS-315，还车贷 · LS-315；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"3\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"还车贷\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-316": {
+    "persisted": "独立磁盘手帐重开：LS-316 → scene-LS-316，交房租 · LS-316；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交房租\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-317": {
+    "persisted": "独立磁盘手帐重开：LS-317 → scene-LS-317，对水电账单 · LS-317；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"对水电账单\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-318": {
+    "persisted": "独立磁盘手帐重开：LS-318 → scene-LS-318，交物业费 · LS-318；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交物业费\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-319": {
+    "persisted": "独立磁盘手帐重开：LS-319 → scene-LS-319，交宽带费 · LS-319；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交宽带费\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-320": {
+    "persisted": "独立磁盘手帐重开：LS-320 → scene-LS-320，充话费 · LS-320；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"充话费\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-321": {
+    "persisted": "独立磁盘手帐重开：LS-321 → scene-LS-321，交保费 · LS-321；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"3\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交保费\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-322": {
+    "persisted": "独立磁盘手帐重开：LS-322 → scene-LS-322，交课程分期 · LS-322；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"3\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交课程分期\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-323": {
+    "persisted": "独立磁盘手帐重开：LS-323 → scene-LS-323，交固定服务费 · LS-323；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交固定服务费\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-324": {
+    "persisted": "独立磁盘手帐重开：LS-324 → scene-LS-324，交工作室房租 · LS-324；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交工作室房租\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-325": {
+    "persisted": "独立磁盘手帐重开：LS-325 → scene-LS-325，对家庭共同账单 · LS-325；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"我:50、家人:50\",\"subject\":{\"id\":\"p:main\",\"title\":\"对家庭共同账单\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-326": {
+    "persisted": "独立磁盘手帐重开：LS-326 → scene-LS-326，理一遍年度开销 · LS-326；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"365\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍年度开销 · LS-326\",\"plannedAt\":1799283600000}}",
+    "effect": "b3Due → d471ReportSave；保存期数=1；所选原实例的本期汇总含「已付：12.34」；冻结的来源明细含「已付：12.34」"
+  },
+  "LS-327": {
+    "persisted": "独立磁盘手帐重开：LS-327 → scene-LS-327，软件续费 · LS-327；{\"zone\":\"480\",\"leads\":\"7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"软件续费 · LS-327\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000]"
+  },
+  "LS-328": {
+    "persisted": "独立磁盘手帐重开：LS-328 → scene-LS-328，收项目尾款 · LS-328；{\"offset\":\"480\",\"object\":\"收项目尾款\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"收项目尾款 · LS-328\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-329": {
+    "persisted": "独立磁盘手帐重开：LS-329 → scene-LS-329，看预计回款 · LS-329；{\"offset\":\"480\",\"object\":\"看预计回款\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"看预计回款 · LS-329\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-330": {
+    "persisted": "独立磁盘手帐重开：LS-330 → scene-LS-330，盯着押金退还 · LS-330；{\"offset\":\"480\",\"object\":\"盯着押金退还\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"盯着押金退还 · LS-330\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-331": {
+    "persisted": "独立磁盘手帐重开：LS-331 → scene-LS-331，待报销的钱 · LS-331；{\"offset\":\"480\",\"object\":\"待报销的钱\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"待报销的钱 · LS-331\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-332": {
+    "persisted": "独立磁盘手帐重开：LS-332 → scene-LS-332，记着借出去的钱 · LS-332；{\"offset\":\"480\",\"object\":\"记着借出去的钱\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"记着借出去的钱 · LS-332\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-333": {
+    "persisted": "独立磁盘手帐重开：LS-333 → scene-LS-333，看售后赔付到了没 · LS-333；{\"offset\":\"480\",\"object\":\"看售后赔付到了没\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"unit\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"看售后赔付到了没 · LS-333\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part；实收付或归还数量=2；已确认/总量含「2 / 5」"
+  },
+  "LS-334": {
+    "persisted": "独立磁盘手帐重开：LS-334 → scene-LS-334，未来30天要交的钱 · LS-334；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"30\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"未来30天要交的钱 · LS-334\",\"plannedAt\":1797296400000}}",
+    "effect": "b3Due → d471ReportSave；保存期数=1；所选原实例的本期汇总含「待付：67.66」；冻结的来源明细含「待付：67.66」"
+  },
+  "LS-335": {
+    "persisted": "独立磁盘手帐重开：LS-335 → scene-LS-335，本月大事小事 · LS-335；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"30\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"本月大事小事 · LS-335\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-336": {
+    "persisted": "独立磁盘手帐重开：LS-336 → scene-LS-336，本月固定支出 · LS-336；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"30\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"本月固定支出 · LS-336\",\"plannedAt\":1799283600000}}",
+    "effect": "b3Due → d471ReportSave；保存期数=1；所选原实例的本期汇总含「已付：12.34」；冻结的来源明细含「已付：12.34」"
+  },
+  "LS-337": {
+    "persisted": "独立磁盘手帐重开：LS-337 → scene-LS-337，一年订阅花了多少 · LS-337；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"365\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"一年订阅花了多少 · LS-337\",\"plannedAt\":1799283600000}}",
+    "effect": "b3Due → d471ReportSave；保存期数=1；所选原实例的本期汇总含「已付：12.34」；冻结的来源明细含「已付：12.34」"
+  },
+  "LS-338": {
+    "persisted": "独立磁盘手帐重开：LS-338 → scene-LS-338，待收的钱一览 · LS-338；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"待收的钱一览 · LS-338\",\"plannedAt\":1797296400000}}",
+    "effect": "r471Part → d471ReportSave；新建表单默认方向=\"future\"；保存期数=1；所选原实例的本期汇总含「USD · 待收：37.42」；冻结的来源明细含「USD · 待收：37.42」"
+  },
+  "LS-339": {
+    "persisted": "独立磁盘手帐重开：LS-339 → scene-LS-339，还没结的账单 · LS-339；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"7\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"还没结的账单 · LS-339\",\"plannedAt\":1797296400000}}",
+    "effect": "b3Due → d471ReportSave；新建表单默认方向=\"future\"；保存期数=1；所选原实例的本期汇总含「CNY · 待付：37.42」；冻结的来源明细含「CNY · 待付：37.42」"
+  },
+  "LS-340": {
+    "persisted": "独立磁盘手帐重开：LS-340 → scene-LS-340，近期大额支出预告 · LS-340；{\"offset\":\"480\",\"gap\":\"7\",\"window\":\"30\",\"scope\":\"future\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"近期大额支出预告 · LS-340\",\"plannedAt\":1797296400000}}",
+    "effect": "b3Due → d471ReportSave；保存期数=1；所选原实例的本期汇总含「待付：67.66」；冻结的来源明细含「待付：67.66」"
+  },
+  "LS-341": {
+    "persisted": "独立磁盘手帐重开：LS-341 → scene-LS-341，订阅续费 · LS-341；{\"zone\":\"480\",\"leads\":\"7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"订阅续费 · LS-341\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000]"
+  },
+  "LS-342": {
+    "persisted": "独立磁盘手帐重开：LS-342 → scene-LS-342，试用快结束了 · LS-342；{\"zone\":\"480\",\"gap\":\"7\",\"subject\":{\"id\":\"p:term0\",\"title\":\"试用快结束了 · LS-342\",\"phase\":\"undecided\",\"startAt\":1797901200000,\"plannedAt\":1797296400000,\"endAt\":1799283600000}}",
+    "effect": "e471ContractNotice；实际通知时间=[1796605200000]"
+  },
+  "LS-343": {
+    "persisted": "独立磁盘手帐重开：LS-343 → scene-LS-343，合同快到期 · LS-343；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"合同快到期 · LS-343\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-344": {
+    "persisted": "独立磁盘手帐重开：LS-344 → scene-LS-344，会员快到期 · LS-344；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"会员快到期 · LS-344\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-345": {
+    "persisted": "独立磁盘手帐重开：LS-345 → scene-LS-345，域名续费 · LS-345；{\"zone\":\"480\",\"leads\":\"7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"域名续费 · LS-345\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000]"
+  },
+  "LS-346": {
+    "persisted": "独立磁盘手帐重开：LS-346 → scene-LS-346，云盘续费 · LS-346；{\"zone\":\"480\",\"leads\":\"7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"云盘续费 · LS-346\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000]"
+  },
+  "LS-347": {
+    "persisted": "独立磁盘手帐重开：LS-347 → scene-LS-347，软件授权到期 · LS-347；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"软件授权到期 · LS-347\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-348": {
+    "persisted": "独立磁盘手帐重开：LS-348 → scene-LS-348，健身卡到期 · LS-348；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"健身卡到期 · LS-348\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-349": {
+    "persisted": "独立磁盘手帐重开：LS-349 → scene-LS-349，看课程啥时候过期 · LS-349；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"看课程啥时候过期 · LS-349\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-350": {
+    "persisted": "独立磁盘手帐重开：LS-350 → scene-LS-350，理一遍订阅 · LS-350；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍订阅 · LS-350\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-351": {
+    "persisted": "独立磁盘手帐重开：LS-351 → scene-LS-351，看看会员还要不要续 · LS-351；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看会员还要不要续 · LS-351\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-352": {
+    "persisted": "独立磁盘手帐重开：LS-352 → LS-352，查自动续费 · LS-352；{\"offset\":480,\"days\":30,\"subject\":{\"id\":\"p:main\",\"title\":\"查自动续费 · LS-352\"},\"rule\":{\"id\":\"p:b3digest\",\"kind\":\"digest\",\"startsAt\":1796778000000,\"cooldownDays\":30}}",
+    "effect": "b3Sub；年化支出含「120.00」"
+  },
+  "LS-353": {
+    "persisted": "独立磁盘手帐重开：LS-353 → scene-LS-353，清闲置账号和服务 · LS-353；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"清闲置账号和服务 · LS-353\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-354": {
+    "persisted": "独立磁盘手帐重开：LS-354 → LS-354，护照快到期 · LS-354；{\"subject\":{\"id\":\"p:main\",\"title\":\"护照快到期 · LS-354\",\"phase\":\"valid\",\"endAt\":1831251600000},\"rule\":{\"id\":\"p:passport\",\"kind\":\"anchor\",\"offsetsMinutes\":[-43200,-10080,-1440]}}",
+    "effect": "refreshLifeEngine → renew → replacePassport；保留原证及更新期限=[1831251600000,1865811600000]"
+  },
+  "LS-355": {
+    "persisted": "独立磁盘手帐重开：LS-355 → scene-LS-355，身份证快到期 · LS-355；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"身份证快到期 · LS-355\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-356": {
+    "persisted": "独立磁盘手帐重开：LS-356 → scene-LS-356，看签证有效期 · LS-356；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"看签证有效期 · LS-356\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-357": {
+    "persisted": "独立磁盘手帐重开：LS-357 → scene-LS-357，居留许可到期 · LS-357；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"居留许可到期 · LS-357\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-358": {
+    "persisted": "独立磁盘手帐重开：LS-358 → scene-LS-358，工作许可到期 · LS-358；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"工作许可到期 · LS-358\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-359": {
+    "persisted": "独立磁盘手帐重开：LS-359 → scene-LS-359，看资格证有效期 · LS-359；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"看资格证有效期 · LS-359\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-360": {
+    "persisted": "独立磁盘手帐重开：LS-360 → scene-LS-360，查一遍证件有效期 · LS-360；{\"offset\":\"480\",\"gap\":\"30\",\"lead\":\"7\",\"subject\":{\"id\":\"p:main\",\"title\":\"查一遍证件有效期 · LS-360\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  },
+  "LS-361": {
+    "persisted": "独立磁盘手帐重开：LS-361 → scene-LS-361，备份项目文件 · LS-361；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份项目文件 · LS-361\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-362": {
+    "persisted": "独立磁盘手帐重开：LS-362 → scene-LS-362，备份照片 · LS-362；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份照片 · LS-362\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-363": {
+    "persisted": "独立磁盘手帐重开：LS-363 → scene-LS-363，备份手机 · LS-363；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份手机 · LS-363\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-364": {
+    "persisted": "独立磁盘手帐重开：LS-364 → scene-LS-364，备份电脑 · LS-364；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份电脑 · LS-364\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-365": {
+    "persisted": "独立磁盘手帐重开：LS-365 → scene-LS-365，备份重要文档 · LS-365；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份重要文档 · LS-365\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-366": {
+    "persisted": "独立磁盘手帐重开：LS-366 → scene-LS-366，清下载文件夹 · LS-366；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"清下载文件夹 · LS-366\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-367": {
+    "persisted": "独立磁盘手帐重开：LS-367 → scene-LS-367，整理素材库 · LS-367；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理素材库 · LS-367\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-368": {
+    "persisted": "独立磁盘手帐重开：LS-368 → scene-LS-368，试一下备份能不能恢复 · LS-368；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"试一下备份能不能恢复 · LS-368\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"成功恢复\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-369": {
+    "persisted": "独立磁盘手帐重开：LS-369 → scene-LS-369，看看硬盘还剩多少 · LS-369；{\"offset\":\"480\",\"unit\":\"GB\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看硬盘还剩多少 · LS-369\"}}",
+    "effect": "d471Record；原记录读数=\"37 GB\"；备注含「实测备注」"
+  },
+  "LS-370": {
+    "persisted": "独立磁盘手帐重开：LS-370 → scene-LS-370，换主力电脑 · LS-370；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"主力电脑\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-371": {
+    "persisted": "独立磁盘手帐重开：LS-371 → scene-LS-371，换手机 · LS-371；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"手机\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-372": {
+    "persisted": "独立磁盘手帐重开：LS-372 → scene-LS-372，换相机 · LS-372；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"相机\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-373": {
+    "persisted": "独立磁盘手帐重开：LS-373 → scene-LS-373，换硬盘 · LS-373；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"硬盘\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-374": {
+    "persisted": "独立磁盘手帐重开：LS-374 → scene-LS-374，换信用卡 · LS-374；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"信用卡\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-375": {
+    "persisted": "独立磁盘手帐重开：LS-375 → scene-LS-375，换家里设备 · LS-375；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"家里设备\",\"phase\":\"prepare\"}}",
+    "effect": "e471Replace；角色更替=[\"p:new\"]；新对象接任时刻=1796605200000"
+  },
+  "LS-376": {
+    "persisted": "独立磁盘手帐重开：LS-376 → LS-376，理一遍收藏品 · LS-376；{\"intervalDays\":30,\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍收藏品 · LS-376\",\"phase\":\"ready\",\"plannedAt\":1796778000000},\"rule\":{\"id\":\"p:local:check:0\",\"kind\":\"anchor\",\"offsetsMinutes\":[0]}}",
+    "effect": "refreshLifeEngine → checkStart → checkConfirm → checkFinish；藏品原位置含「书房第一层」"
+  },
+  "LS-377": {
+    "persisted": "独立磁盘手帐重开：LS-377 → scene-LS-377，理一遍书架 · LS-377；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍书架 · LS-377\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-378": {
+    "persisted": "独立磁盘手帐重开：LS-378 → scene-LS-378，理一遍摄影器材 · LS-378；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍摄影器材 · LS-378\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-379": {
+    "persisted": "独立磁盘手帐重开：LS-379 → scene-LS-379，理一遍画材 · LS-379；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍画材 · LS-379\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-380": {
+    "persisted": "独立磁盘手帐重开：LS-380 → scene-LS-380，理一遍模型收藏 · LS-380；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍模型收藏 · LS-380\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-381": {
+    "persisted": "独立磁盘手帐重开：LS-381 → scene-LS-381，理一遍衣服 · LS-381；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"理一遍衣服 · LS-381\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-382": {
+    "persisted": "独立磁盘手帐重开：LS-382 → scene-LS-382，清闲置物品 · LS-382；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"清闲置物品 · LS-382\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult；原条目核实结果=\"找到\"；原位置含「第二层」"
+  },
+  "LS-383": {
+    "persisted": "独立磁盘手帐重开：LS-383 → LS-383，确认东西放哪儿了 · LS-383；{\"subject\":{\"id\":\"p:main\",\"title\":\"确认东西放哪儿了 · LS-383\"}}",
+    "effect": "storagePlace → storageItem；硬盘实际位置含「家 › 书房」"
+  },
+  "LS-384": {
+    "persisted": "独立磁盘手帐重开：LS-384 → scene-LS-384，找人修东西 · LS-384；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"找人修东西\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-385": {
+    "persisted": "独立磁盘手帐重开：LS-385 → scene-LS-385，送修手机 · LS-385；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"送修手机\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-386": {
+    "persisted": "独立磁盘手帐重开：LS-386 → scene-LS-386，送修电脑 · LS-386；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"送修电脑\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-387": {
+    "persisted": "独立磁盘手帐重开：LS-387 → scene-LS-387，约修家电 · LS-387；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"约修家电\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-388": {
+    "persisted": "独立磁盘手帐重开：LS-388 → scene-LS-388，约房屋维修 · LS-388；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"约房屋维修\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-389": {
+    "persisted": "独立磁盘手帐重开：LS-389 → scene-LS-389，送车去保养 · LS-389；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"送车去保养\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-390": {
+    "persisted": "独立磁盘手帐重开：LS-390 → scene-LS-390，约保洁上门 · LS-390；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"约保洁上门\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-391": {
+    "persisted": "独立磁盘手帐重开：LS-391 → scene-LS-391，托人照看宠物 · LS-391；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"托人照看宠物\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-392": {
+    "persisted": "独立磁盘手帐重开：LS-392 → scene-LS-392，开始一个人住 · LS-392；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开始一个人住\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认住所与常用账单\",\"done\",1796691600000]"
+  },
+  "LS-393": {
+    "persisted": "独立磁盘手帐重开：LS-393 → scene-LS-393，买了一辆车 · LS-393；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"买了一辆车\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认车辆资料\",\"done\",1796691600000]"
+  },
+  "LS-394": {
+    "persisted": "独立磁盘手帐重开：LS-394 → scene-LS-394，养了一只猫 · LS-394；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"养了一只猫\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认照护安排\",\"done\",1796691600000]"
+  },
+  "LS-395": {
+    "persisted": "独立磁盘手帐重开：LS-395 → scene-LS-395，开始创业 · LS-395；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开始创业\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"梳理合同与资金义务\",\"done\",1796691600000]"
+  },
+  "LS-396": {
+    "persisted": "独立磁盘手帐重开：LS-396 → scene-LS-396，有了自己的工作室 · LS-396；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"有了自己的工作室\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认租赁与设备\",\"done\",1796691600000]"
+  },
+  "LS-397": {
+    "persisted": "独立磁盘手帐重开：LS-397 → scene-LS-397，准备搬家 · LS-397；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"准备搬家\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认搬运日期\",\"done\",1796691600000]"
+  },
+  "LS-398": {
+    "persisted": "独立磁盘手帐重开：LS-398 → scene-LS-398，开始一起住 · LS-398；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开始一起住\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认共同开支约定\",\"done\",1796691600000]"
+  },
+  "LS-399": {
+    "persisted": "独立磁盘手帐重开：LS-399 → scene-LS-399，开始新创作项目 · LS-399；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开始新创作项目\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"记录项目目标与文件位置\",\"done\",1796691600000]"
+  },
+  "LS-400": {
+    "persisted": "独立磁盘手帐重开：LS-400 → scene-LS-400，新养了一盆植物 · LS-400；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"新养了一盆植物\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认植物及养护条件\",\"done\",1796691600000]"
+  },
+  "LS-401": {
+    "persisted": "独立磁盘手帐重开：LS-401 → scene-LS-401，开了新订阅 · LS-401；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"开了新订阅\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实试用与续费期限\",\"done\",1796691600000]"
+  },
+  "LS-402": {
+    "persisted": "独立磁盘手帐重开：LS-402 → scene-LS-402，新办了张信用卡 · LS-402；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"新办了张信用卡\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实出账与还款日期\",\"done\",1796691600000]"
+  },
+  "LS-403": {
+    "persisted": "独立磁盘手帐重开：LS-403 → scene-LS-403，毕业 · LS-403；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"毕业\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认资料与证件\",\"done\",1796691600000]"
+  },
+  "LS-404": {
+    "persisted": "独立磁盘手帐重开：LS-404 → scene-LS-404，入职 · LS-404；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"入职\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认入职资料及安排\",\"done\",1796691600000]"
+  },
+  "LS-405": {
+    "persisted": "独立磁盘手帐重开：LS-405 → scene-LS-405，换工作 · LS-405；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"换工作\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认旧工作交接\",\"done\",1796691600000]"
+  },
+  "LS-406": {
+    "persisted": "独立磁盘手帐重开：LS-406 → scene-LS-406，离职 · LS-406；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"离职\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"交接工作资料\",\"done\",1796691600000]"
+  },
+  "LS-407": {
+    "persisted": "独立磁盘手帐重开：LS-407 → scene-LS-407，退休 · LS-407；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"退休\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实未结事务\",\"done\",1796691600000]"
+  },
+  "LS-408": {
+    "persisted": "独立磁盘手帐重开：LS-408 → scene-LS-408，结婚 · LS-408；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"结婚\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认双方约定与安排\",\"done\",1796691600000]"
+  },
+  "LS-409": {
+    "persisted": "独立磁盘手帐重开：LS-409 → scene-LS-409，家里添了新成员 · LS-409；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"家里添了新成员\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认实际照护责任\",\"done\",1796691600000]"
+  },
+  "LS-410": {
+    "persisted": "独立磁盘手帐重开：LS-410 → scene-LS-410，把车卖了 · LS-410；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"把车卖了\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认实际交车\",\"done\",1796691600000]"
+  },
+  "LS-411": {
+    "persisted": "独立磁盘手帐重开：LS-411 → scene-LS-411，搬离旧家 · LS-411；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"搬离旧家\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认实际退租交接\",\"done\",1796691600000]"
+  },
+  "LS-412": {
+    "persisted": "独立磁盘手帐重开：LS-412 → scene-LS-412，给项目收尾 · LS-412；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"给项目收尾\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认交付与资料归档\",\"done\",1796691600000]"
+  },
+  "LS-413": {
+    "persisted": "独立磁盘手帐重开：LS-413 → scene-LS-413，放下了一项旧爱好 · LS-413；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"放下了一项旧爱好\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认是否保留资料与记录\",\"done\",1796691600000]"
+  },
+  "LS-414": {
+    "persisted": "独立磁盘手帐重开：LS-414 → scene-LS-414，告别宠物后收起提醒 · LS-414；{\"zone\":\"480\",\"retire\":\"\",\"subject\":{\"id\":\"p:round0\",\"title\":\"告别宠物后收起提醒\",\"phase\":\"open\"}}",
+    "effect": "e471ItemDone；事项及实绩=[\"确认哪些照护提醒不再需要\",\"done\",1796691600000]"
+  },
+  "LS-415": {
+    "persisted": "独立磁盘手帐重开：LS-415 → scene-LS-415，准备出门旅行 · LS-415；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"准备出门旅行 · LS-415\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-416": {
+    "persisted": "独立磁盘手帐重开：LS-416 → scene-LS-416，旅行回来了 · LS-416；{\"zone\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"旅行回来了 · LS-416\",\"phase\":\"return\"}}",
+    "effect": "a471Return；原排班规则被静默=false"
+  },
+  "LS-417": {
+    "persisted": "独立磁盘手帐重开：LS-417 → scene-LS-417，出差中 · LS-417；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"出差中 · LS-417\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-418": {
+    "persisted": "独立磁盘手帐重开：LS-418 → scene-LS-418，项目冲刺中 · LS-418；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"项目冲刺中 · LS-418\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-419": {
+    "persisted": "独立磁盘手帐重开：LS-419 → scene-LS-419，放空休息几天 · LS-419；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"放空休息几天 · LS-419\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-420": {
+    "persisted": "独立磁盘手帐重开：LS-420 → scene-LS-420，临时调班 · LS-420；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"临时调班 · LS-420\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-421": {
+    "persisted": "独立磁盘手帐重开：LS-421 → scene-LS-421，家里来客人住 · LS-421；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"家里来客人住 · LS-421\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-422": {
+    "persisted": "独立磁盘手帐重开：LS-422 → scene-LS-422，暂时换地方住 · LS-422；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"暂时换地方住 · LS-422\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-423": {
+    "persisted": "独立磁盘手帐重开：LS-423 → scene-LS-423，放假啦 · LS-423；{\"zone\":\"480\",\"start\":\"1796691600000\",\"end\":\"1796864400000\",\"policies\":\"base:shiftNotice/mute\",\"subject\":{\"id\":\"p:main\",\"title\":\"放假啦 · LS-423\",\"phase\":\"ready\"}}",
+    "effect": "a471ModeEnable；原排班规则被静默=true"
+  },
+  "LS-424": {
+    "persisted": "独立磁盘手帐重开：LS-424 → scene-LS-424，半年回顾托管提醒 · LS-424；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"半年回顾托管提醒 · LS-424\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471Review；原实例核对含「条启用规则」；快照样本=[\"original\"]；下次核对时刻=1796778000000"
+  },
+  "LS-425": {
+    "persisted": "独立磁盘手帐重开：LS-425 → scene-LS-425，长期没回应的提醒 · LS-425；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"长期没回应的提醒 · LS-425\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "refreshLifeEngine → a471Review；原实例核对含「当前有未处理事项」；快照样本=[\"original\"]；下次核对时刻=1796950800000"
+  },
+  "LS-426": {
+    "persisted": "独立磁盘手帐重开：LS-426 → scene-LS-426，暂停的提醒快恢复 · LS-426；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"暂停的提醒快恢复 · LS-426\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471ScheduleResume → a471Review；原实例计划恢复时刻=1796778000000；原实例核对含「计划」；快照样本=[\"original\"]；下次核对时刻=1796778000000"
+  },
+  "LS-427": {
+    "persisted": "独立磁盘手帐重开：LS-427 → scene-LS-427，清理过时记录 · LS-427；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"清理过时记录 · LS-427\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "refreshLifeEngine → a471Review；原实例核对含「最近可见记录」；快照样本=[\"original\"]；下次核对时刻=1796950800000"
+  },
+  "LS-428": {
+    "persisted": "独立磁盘手帐重开：LS-428 → scene-LS-428，异常提醒核对 · LS-428；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"异常提醒核对 · LS-428\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "refreshLifeEngine → set_life_policy_enabled → a471Review；原实例核对含「对应提醒规则已停用」；快照样本=[\"original\"]；下次核对时刻=1796950800000"
+  },
+  "LS-429": {
+    "persisted": "独立磁盘手帐重开：LS-429 → scene-LS-429，通知权限检查 · LS-429；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"通知权限检查 · LS-429\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471External → a471Review；人工结果=[[\"issue\",\"本人核实：通知权限检查\"]]；快照中的人工结果=\"issue\"；下次核对时刻=1796778000000"
+  },
+  "LS-430": {
+    "persisted": "独立磁盘手帐重开：LS-430 → scene-LS-430，同步状态检查 · LS-430；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"同步状态检查 · LS-430\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471External → a471Review；人工结果=[[\"issue\",\"本人核实：同步状态检查\"]]；快照中的人工结果=\"issue\"；下次核对时刻=1796778000000"
+  },
+  "LS-431": {
+    "persisted": "独立磁盘手帐重开：LS-431 → scene-LS-431，旧备份恢复核对 · LS-431；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"旧备份恢复核对 · LS-431\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471External → a471Review；人工结果=[[\"issue\",\"本人核实：旧备份恢复核对\"]]；快照中的人工结果=\"issue\"；下次核对时刻=1796778000000"
+  },
+  "LS-432": {
+    "persisted": "独立磁盘手帐重开：LS-432 → scene-LS-432，合并重复提醒 · LS-432；{\"zone\":\"480\",\"gap\":\"1\",\"subject\":{\"id\":\"p:main\",\"title\":\"合并重复提醒 · LS-432\",\"phase\":\"maintenance\",\"plannedAt\":1796691600000}}",
+    "effect": "a471Merge → a471Review；归并关系含「归并 copy → original」；保留项暂停数=0；下次核对时刻=1796778000000"
+  },
+  "LS-433": {
+    "persisted": "独立磁盘手帐重开：LS-433 → scene-LS-048，联系家里人 · LS-433；{\"offset\":\"480\",\"gap\":\"4\",\"cool\":\"14\",\"first\":\"1797037200000\",\"subject\":{\"id\":\"p:main\",\"title\":\"联系家里人 · LS-433\",\"phase\":\"ready\",\"plannedAt\":1797037200000}}",
+    "effect": "r471InviteActual；实际发生时刻=1796605200000；按实绩推算下次=1796950800000"
+  },
+  "LS-434": {
+    "persisted": "独立磁盘手帐重开：LS-434 → scene-LS-434，对一下账单 · LS-434；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"对一下账单\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-435": {
+    "persisted": "独立磁盘手帐重开：LS-435 → scene-LS-435，记得还款 · LS-435；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"记得还款\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-436": {
+    "persisted": "独立磁盘手帐重开：LS-436 → scene-LS-157，换床单 · LS-436；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"换床单 · LS-436\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-437": {
+    "persisted": "独立磁盘手帐重开：LS-437 → scene-LS-303，车险续保 · LS-437；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"车险续保 · LS-437\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-438": {
+    "persisted": "独立磁盘手帐重开：LS-438 → scene-LS-299，车子保养 · LS-438；{\"zone\":\"480\",\"gap\":\"180\",\"delta\":\"5000\",\"logic\":\"or\",\"unit\":\"公里\",\"fresh\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"车子保养\",\"phase\":\"tracking\"}}",
+    "effect": "e471ServiceDone；实际保养原点=1796605200000；保养里程原点=5250"
+  },
+  "LS-439": {
+    "persisted": "独立磁盘手帐重开：LS-439 → scene-LS-439，按里程保养 · LS-439；{\"zone\":\"480\",\"gap\":\"\",\"delta\":\"5000\",\"logic\":\"or\",\"unit\":\"公里\",\"fresh\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"按里程保养\",\"phase\":\"tracking\"}}",
+    "effect": "e471ServiceDone；实际保养原点=1796605200000；保养里程原点=5250"
+  },
+  "LS-440": {
+    "persisted": "独立磁盘手帐重开：LS-440 → scene-LS-304，记得年检 · LS-440；{\"zone\":\"480\",\"leads\":\"30,7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"记得年检 · LS-440\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000,1796778000000]"
+  },
+  "LS-441": {
+    "persisted": "独立磁盘手帐重开：LS-441 → scene-LS-249，猫粮补货 · LS-441；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"猫粮\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 袋」"
+  },
+  "LS-442": {
+    "persisted": "独立磁盘手帐重开：LS-442 → scene-LS-442，约宠物医院 · LS-442；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"约宠物医院 · LS-442\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-443": {
+    "persisted": "独立磁盘手帐重开：LS-443 → scene-LS-443，拍成长照 · LS-443；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"拍成长照 · LS-443\",\"plannedAt\":1799283600000}}",
+    "effect": "send_photo → d471Photo；链接的原照片=[[\"k-1\",\"纪念照\"]]"
+  },
+  "LS-444": {
+    "persisted": "独立磁盘手帐重开：LS-444 → scene-LS-365，备份资料 · LS-444；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份资料 · LS-444\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-445": {
+    "persisted": "独立磁盘手帐重开：LS-445 → scene-LS-445，每月过一遍事 · LS-445；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"每月过一遍事 · LS-445\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-446": {
+    "persisted": "独立磁盘手帐重开：LS-446 → scene-LS-324，交工作室租金 · LS-446；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"\",\"subject\":{\"id\":\"p:main\",\"title\":\"交工作室租金\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-447": {
+    "persisted": "独立磁盘手帐重开：LS-447 → scene-LS-447，收拾工作室 · LS-447；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾工作室 · LS-447\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-448": {
+    "persisted": "独立磁盘手帐重开：LS-448 → scene-LS-448，保养设备 · LS-448；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"保养设备 · LS-448\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-449": {
+    "persisted": "独立磁盘手帐重开：LS-449 → scene-LS-449，耗材补货 · LS-449；{\"offset\":\"480\",\"threshold\":\"2\",\"subject\":{\"id\":\"p:main\",\"title\":\"耗材\",\"phase\":\"quiet\"}}",
+    "effect": "d471Set；本次实盘=[[1796691600000,7]]；实盘余额含「7 件」"
+  },
+  "LS-450": {
+    "persisted": "独立磁盘手帐重开：LS-450 → scene-LS-128，接着创作 · LS-450；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"创作\",\"drawerId\":\"creative\",\"plannedAt\":1796691600000}}",
+    "effect": "d471WorkStart → d471WorkEnd；关联原时迹=\"k-4\"；累计实际时长含「17.00 分钟」"
+  },
+  "LS-451": {
+    "persisted": "独立磁盘手帐重开：LS-451 → scene-LS-451，退租交接 · LS-451；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"退租交接\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-452": {
+    "persisted": "独立磁盘手帐重开：LS-452 → scene-LS-114，列打包清单 · LS-452；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2,0\",\"subject\":{\"id\":\"p:round0\",\"title\":\"列打包清单 · LS-452\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"分类物品\",\"done\",1796691600000]"
+  },
+  "LS-453": {
+    "persisted": "独立磁盘手帐重开：LS-453 → scene-LS-453，确认搬家日期 · LS-453；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"确认搬家日期 · LS-453\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-454": {
+    "persisted": "独立磁盘手帐重开：LS-454 → scene-LS-454，收拾新家 · LS-454；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"收拾新家 · LS-454\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-455": {
+    "persisted": "独立磁盘手帐重开：LS-455 → scene-LS-112，查出行证件 · LS-455；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"planned\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"查出行证件 · LS-455\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实证件有效期\",\"done\",1796691600000]"
+  },
+  "LS-456": {
+    "persisted": "独立磁盘手帐重开：LS-456 → scene-LS-456，确认出发日期 · LS-456；{\"offset\":\"480\",\"first\":\"1796778000000\",\"subject\":{\"id\":\"p:main\",\"title\":\"确认出发日期 · LS-456\",\"phase\":\"ready\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → r471OnceDone；实绩时刻=1796778000000；结案状态=\"已完成\""
+  },
+  "LS-457": {
+    "persisted": "独立磁盘手帐重开：LS-457 → LS-108，出门前查行李 · LS-457；{\"subject\":{\"id\":\"p:main\",\"title\":\"出门前查行李 · LS-457\",\"phase\":\"travel_plan\",\"plannedAt\":1797555600000},\"rule\":{\"id\":\"p:packing-0\",\"kind\":\"anchor\",\"offsetsMinutes\":[-10080]}}",
+    "effect": "travelDone；准备项及确认时刻=[\"证件与票据\",1796691600000]"
+  },
+  "LS-458": {
+    "persisted": "独立磁盘手帐重开：LS-458 → scene-LS-458，托人照看家和宠物 · LS-458；{\"zone\":\"480\",\"gap\":\"7\",\"person\":\"接手人\",\"currency\":\"CNY\",\"subject\":{\"id\":\"p:main\",\"title\":\"托人照看家和宠物\",\"phase\":\"prepare\",\"plannedAt\":1797296400000}}",
+    "effect": "e471Send → e471Accept；签收明细含「接手人已签收」"
+  },
+  "LS-459": {
+    "persisted": "独立磁盘手帐重开：LS-459 → scene-LS-459，回来整理照片 · LS-459；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"actual\",\"time\":\"09:00\",\"offsets\":\"0,1\",\"subject\":{\"id\":\"p:round0\",\"title\":\"回来整理照片 · LS-459\",\"phase\":\"open\"}}",
+    "effect": "e471EventAnchor → e471ItemDone；事项及实绩=[\"筛选旅行照片\",\"done\",1796691600000]"
+  },
+  "LS-460": {
+    "persisted": "独立磁盘手帐重开：LS-460 → scene-LS-325，对共同账单 · LS-460；{\"zone\":\"480\",\"monthStart\":\"1796086800000\",\"dueDay\":\"5\",\"statementDay\":\"25\",\"count\":\"1200\",\"unit\":\"CNY\",\"direction\":\"out\",\"expected\":\"\",\"members\":\"我:50、家人:50\",\"subject\":{\"id\":\"p:main\",\"title\":\"对共同账单\",\"phase\":\"billing\"}}",
+    "effect": "e471BillVerify → e471BillPay；本期应付/已付（分）=[2083,342]"
+  },
+  "LS-461": {
+    "persisted": "独立磁盘手帐重开：LS-461 → scene-LS-461，分工打扫 · LS-461；{\"members\":\"甲,乙\",\"gap\":\"7\",\"zone\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"分工打扫 · LS-461\",\"phase\":\"turn_0\",\"plannedAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → a471TurnDone；非成员丙不能登记轮值=\"INVALID_ARGUMENT\"；本轮预定与实际执行人=\"预定 甲 → 实际 乙\"；轮值实绩时刻=1796778000000；下轮责任人与时刻=[\"本轮轮到 乙\",1797382800000]"
+  },
+  "LS-462": {
+    "persisted": "独立磁盘手帐重开：LS-462 → scene-LS-462，记得纪念日 · LS-462；{\"zone\":\"480\",\"retire\":\"\",\"anchorType\":\"annual\",\"time\":\"09:00\",\"offsets\":\"-7,-2\",\"subject\":{\"id\":\"p:round0\",\"title\":\"记得纪念日 · LS-462\",\"phase\":\"open\",\"plannedAt\":1797296400000}}",
+    "effect": "e471ItemDone；事项及实绩=[\"核实纪念日\",\"done\",1796691600000]"
+  },
+  "LS-463": {
+    "persisted": "独立磁盘手帐重开：LS-463 → scene-LS-463，翻翻一起拍的旧照 · LS-463；{\"offset\":\"480\",\"gap\":\"30\",\"minAge\":\"30\",\"cool\":\"90\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"翻翻一起拍的旧照 · LS-463\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Photo → d471RecallShow；翻出的原件=[\"photo:k-1\"]；原内容含「一起拍的旧照 · 原件」"
+  },
+  "LS-464": {
+    "persisted": "独立磁盘手帐重开：LS-464 → scene-LS-096，等对方反馈 · LS-464；{\"offset\":\"480\",\"object\":\"等对方反馈\",\"mode\":\"ask\",\"gap\":\"7\",\"first\":\"1797296400000\",\"subject\":{\"id\":\"p:main\",\"title\":\"等对方反馈 · LS-464\",\"phase\":\"ready\",\"plannedAt\":1797296400000}}",
+    "effect": "r471FollowDone；实际结果=[[\"confirmed\",1796691600000]]"
+  },
+  "LS-465": {
+    "persisted": "独立磁盘手帐重开：LS-465 → scene-LS-465，整理素材 · LS-465；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"整理素材 · LS-465\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-466": {
+    "persisted": "独立磁盘手帐重开：LS-466 → scene-LS-361，备份项目 · LS-466；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"备份项目 · LS-466\",\"phase\":\"ready\"}}",
+    "effect": "r471Complete；实际发生时刻=1796605200000；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-467": {
+    "persisted": "独立磁盘手帐重开：LS-467 → scene-LS-467，看看项目进展 · LS-467；{\"offset\":\"480\",\"gap\":\"30\",\"window\":\"7\",\"scope\":\"past\",\"sources\":\"source\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看项目进展 · LS-467\",\"plannedAt\":1799283600000}}",
+    "effect": "d471Record → d471ReportSave；保存期数=1；所选原实例的本期汇总含「1 条实际记录」；冻结的来源明细含「1 条实际记录」"
+  },
+  "LS-468": {
+    "persisted": "独立磁盘手帐重开：LS-468 → scene-LS-233，摸摸土干没干 · LS-468；{\"offset\":\"480\",\"gap\":\"4\",\"anchor\":\"unknown\",\"subject\":{\"id\":\"p:main\",\"title\":\"摸摸土干没干 · LS-468\",\"phase\":\"ready\"}}",
+    "effect": "r471Inspect；实际发生时刻=1796605200000；核实结果=\"偏干\"；执行人=\"helper\"；按实绩推算下次=1796950800000"
+  },
+  "LS-469": {
+    "persisted": "独立磁盘手帐重开：LS-469 → scene-LS-469，记一下养护情况 · LS-469；{\"offset\":\"480\",\"subject\":{\"id\":\"p:main\",\"title\":\"记一下养护情况 · LS-469\"}}",
+    "effect": "d471Record；原记录读数=\"手记实况\"；备注含「实测备注」"
+  },
+  "LS-470": {
+    "persisted": "独立磁盘手帐重开：LS-470 → scene-LS-341，订阅快续费了 · LS-470；{\"zone\":\"480\",\"leads\":\"7,1\",\"subject\":{\"id\":\"p:term0\",\"title\":\"订阅快续费了 · LS-470\",\"phase\":\"open\",\"endAt\":1796778000000}}",
+    "effect": "refreshLifeEngine → e471Seen；到期节点实核时间=[1796778000000,1796778000000]"
+  },
+  "LS-471": {
+    "persisted": "独立磁盘手帐重开：LS-471 → scene-LS-471，看看还要不要留着 · LS-471；{\"offset\":\"480\",\"gap\":\"30\",\"subject\":{\"id\":\"p:main\",\"title\":\"看看还要不要留着 · LS-471\",\"plannedAt\":1799283600000}}",
+    "effect": "d471ItemAdd → d471ItemResult → d471FinishRound；原条目核实结果=\"需处理\"；轮次实绩含「需处理」"
+  }
+}

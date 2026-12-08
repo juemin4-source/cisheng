@@ -1,0 +1,169 @@
+{
+  "$description": "《此生》视觉基线 v0.1。产品高保真 V1.0b 方向 B 优先；素材库 v1 补充。未接入产品。",
+  "$extensions": {
+    "this-life": {
+      "version": "0.1.0",
+      "status": "proposed",
+      "sources": {
+        "B": "../../THIS_LIFE_high_fidelity_v1b.html · Visual direction B",
+        "L": "../user/THIS_LIFE_素材库_v1.html · LIFE_CSS / 面板 / 素材",
+        "W": "../../desktop/web/style.css · 当前响应式实现",
+        "P": "本轮归纳或修订，需评审后接入"
+      },
+      "contrastChecks": [
+        ["color.text.primary", "color.surface.app", 4.5],
+        ["color.text.secondary", "color.surface.app", 4.5],
+        ["color.text.secondary", "color.surface.content", 4.5],
+        ["color.action.on-primary", "color.action.primary", 4.5],
+        ["color.action.on-primary", "color.action.primary-hover", 4.5],
+        ["color.action.on-primary", "color.action.primary-pressed", 4.5],
+        ["color.action.on-selected", "color.action.selected", 4.5],
+        ["color.text.primary", "color.surface.titlebar-top", 4.5],
+        ["color.text.primary", "color.surface.titlebar-bottom", 4.5],
+        ["color.text.primary", "component.chat.incoming", 4.5],
+        ["component.chat.outgoing-ink", "component.chat.outgoing", 4.5],
+        ["color.text.primary", "component.letter.paper", 4.5],
+        ["color.status.danger-ink", "color.status.danger-bg", 4.5],
+        ["color.status.warning-ink", "color.status.warning-bg", 4.5],
+        ["color.status.info-ink", "color.status.info-bg", 4.5],
+        ["color.border.control", "color.surface.app", 3],
+        ["color.border.control", "color.surface.content", 3],
+        ["color.border.focus", "color.surface.app", 3],
+        ["color.border.focus", "color.surface.content", 3]
+      ]
+    }
+  },
+  "base": {
+    "color": {
+      "$type": "color",
+      "ink": {"$value":"#292A24","$description":"B：主墨色。"},
+      "ink-muted": {"$value":"#676156","$description":"P：收深 B 的 #777369；时间、说明等小字也用可读的墨色。"},
+      "frame": {"$value":"#38372F","$description":"B：窗口框。"},
+      "paper": {"$value":"#FAF5ED","$description":"B：桌面底纸。"},
+      "paper-bright": {"$value":"#FFFAF3","$description":"B：窗口和内容层。"},
+      "paper-recessed": {"$value":"#F4F0E4","$description":"B：此刻条的衬纸。"},
+      "paper-letter": {"$value":"#FCF6E9","$description":"L：原素材库主纸色，收回到信纸层。"},
+      "paper-grid": {"$value":"#DED5C94D","$description":"B：12px 方格的线色。"},
+      "paper-rule": {"$value":"#DED7CA","$description":"B：内容分隔，不独立表达可操作边界。"},
+      "paper-control": {"$value":"#8E897E","$description":"B：默认按钮边框。"},
+      "titlebar-top": {"$value":"#E1DEDB","$description":"B：窗口标题栏亮部。"},
+      "titlebar-bottom": {"$value":"#D3D0CC","$description":"B：窗口标题栏暗部。"},
+      "olive-dark": {"$value":"#596431","$description":"L：深橄榄，作为白字主操作底色。"},
+      "olive-hover": {"$value":"#505D2D","$description":"B 原主按钮框色；P 分配给悬停。"},
+      "olive-pressed": {"$value":"#424B2B","$description":"B 关键数字墨色；P 同时作为按下色。"},
+      "olive-fill": {"$value":"#748346","$description":"B 原主按钮底色；仅非文字填充，例如进度。"},
+      "olive-pale": {"$value":"#E8EACB","$description":"B：选中面。"},
+      "bubble-olive": {"$value":"#E8EBCE","$description":"B：消息气泡浅绿。"},
+      "bubble-ink": {"$value":"#303927","$description":"B：消息气泡墨色。"},
+      "white": {"$value":"#FFFFFF","$description":"B：原主按钮白字。"},
+      "clay": {"$value":"#863F2E","$description":"L：红色徽章墨色。"},
+      "clay-pale": {"$value":"#F1D9CC","$description":"L：红色徽章底色。"},
+      "amber-ink": {"$value":"#795B29","$description":"L：黄色徽章墨色。"},
+      "amber-pale": {"$value":"#F9E9BC","$description":"L：黄色徽章底色。"},
+      "slate-ink": {"$value":"#485E75","$description":"L：蓝色徽章墨色。"},
+      "slate-pale": {"$value":"#DDE4E8","$description":"L：蓝色徽章底色。"},
+      "wax": {"$value":"#AC654E","$description":"L：火漆色，插画和标记，不是错误色。"},
+      "brass": {"$value":"#C79C61","$description":"L：铜金色，插画和标记，不是警告色。"},
+      "scrim": {"$value":"#292A2466","$description":"P：对话框遮罩，不是阴影。"}
+    },
+    "space": {
+      "$type": "dimension",
+      "1":{"$value":"4px"}, "2":{"$value":"6px"}, "3":{"$value":"8px"},
+      "4":{"$value":"12px"}, "5":{"$value":"16px"}, "6":{"$value":"20px"},
+      "7":{"$value":"24px"}, "8":{"$value":"32px"}
+    },
+    "radius": {
+      "$type": "dimension",
+      "flat":{"$value":"2px","$description":"L：标签或小物件。"},
+      "frame":{"$value":"6px","$description":"B：主窗口。"},
+      "control":{"$value":"7px","$description":"B：按键和输入。"},
+      "bubble":{"$value":"8px","$description":"B：对话圆角，用 2px 定方向。"},
+      "pill":{"$value":"13px","$description":"B：轻量选中底或搜索，不用于大卡片。"}
+    },
+    "stroke": {"$type":"dimension","hairline":{"$value":"1px"},"focus":{"$value":"2px"}},
+    "shadow": {
+      "$type": "shadow",
+      "none":{"$value":"none","$description":"P：正文、列表行和消息默认平放。"},
+      "control":{"$value":"1px 2px 0 #39442132","$description":"B：有按压反馈的按钮。"},
+      "window":{"$value":"2px 3px 0 #5E56451A","$description":"B：纸张堆叠的短硬影。"}
+    },
+    "time": {"$type":"duration","none":{"$value":"0ms"},"fast":{"$value":"120ms"},"standard":{"$value":"200ms"},"ceremony":{"$value":"240ms"}}
+  },
+  "color": {
+    "$type":"color",
+    "text": {"primary":{"$value":"{base.color.ink}"},"secondary":{"$value":"{base.color.ink-muted}"}},
+    "surface": {
+      "app":{"$value":"{base.color.paper}"},"content":{"$value":"{base.color.paper-bright}"},"quiet":{"$value":"{base.color.paper-recessed}"},
+      "titlebar-top":{"$value":"{base.color.titlebar-top}"},"titlebar-bottom":{"$value":"{base.color.titlebar-bottom}"},"scrim":{"$value":"{base.color.scrim}"}
+    },
+    "border": {
+      "frame":{"$value":"{base.color.frame}"},"divider":{"$value":"{base.color.paper-rule}"},"control":{"$value":"{base.color.paper-control}"},"focus":{"$value":"{base.color.olive-dark}"}
+    },
+    "action": {
+      "primary":{"$value":"{base.color.olive-dark}"},"primary-hover":{"$value":"{base.color.olive-hover}"},"primary-pressed":{"$value":"{base.color.olive-pressed}"},
+      "on-primary":{"$value":"{base.color.white}"},"selected":{"$value":"{base.color.olive-pale}"},"on-selected":{"$value":"{base.color.olive-pressed}"},
+      "progress":{"$value":"{base.color.olive-fill}"}
+    },
+    "status": {
+      "danger-ink":{"$value":"{base.color.clay}"},"danger-bg":{"$value":"{base.color.clay-pale}"},
+      "warning-ink":{"$value":"{base.color.amber-ink}"},"warning-bg":{"$value":"{base.color.amber-pale}"},
+      "info-ink":{"$value":"{base.color.slate-ink}"},"info-bg":{"$value":"{base.color.slate-pale}"}
+    },
+    "art": {"wax":{"$value":"{base.color.wax}"},"brass":{"$value":"{base.color.brass}"}}
+  },
+  "type": {
+    "family": {
+      "$type":"fontFamily",
+      "ui":{"$value":"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif","$description":"B/L 的无衬线方向；P：补齐多端中文回退。"},
+      "reading":{"$value":"'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif","$description":"P：只给阅读型信文和个别章节标题。不加载外部字体。"}
+    },
+    "size": {
+      "$type":"dimension",
+      "caption":{"$value":"12px"},"label":{"$value":"13px"},"body":{"$value":"15px"},"reading":{"$value":"17px"},
+      "section":{"$value":"20px"},"page":{"$value":"24px"},"identity":{"$value":"28px"},"metric":{"$value":"32px"}
+    },
+    "leading": {"$type":"number","tight":{"$value":1.25},"body":{"$value":1.55},"reading":{"$value":1.8}},
+    "weight": {"$type":"fontWeight","regular":{"$value":400},"emphasis":{"$value":600},"strong":{"$value":700}}
+  },
+  "layout": {
+    "$type":"dimension",
+    "gutter-compact":{"$value":"{base.space.5}"},"gutter-medium":{"$value":"{base.space.7}"},"gutter-wide":{"$value":"{base.space.8}"},
+    "compact-max":{"$value":"680px","$description":"W：视口宽度参考，不是设备型号。"},
+    "medium-max":{"$value":"1100px","$description":"W：视口宽度参考，不是高保真外层断点。"},
+    "reading-max":{"$value":"640px","$description":"P：信文阅读栏上限，宽屏不撑满。"},
+    "touch-min":{"$value":"44px","$description":"P：触屏项目基线；图标视觉尺寸不等于点击区域。"}
+  },
+  "icon": {
+    "$type":"dimension",
+    "compact":{"$value":"16px","$description":"L：窗口内小图符。"},
+    "control":{"$value":"24px","$description":"L：标准功能 SVG 的盒子。"},
+    "navigation":{"$value":"27px","$description":"B/L：导航图符的视觉高度。"},
+    "avatar":{"$value":"36px","$description":"W：会话头像位；用户上传头像优先。"}
+  },
+  "motion": {
+    "$type":"duration",
+    "control":{"$value":"{base.time.fast}"},"layer":{"$value":"{base.time.standard}"},
+    "letter-open":{"$value":"{base.time.ceremony}"},"reduced":{"$value":"{base.time.none}"}
+  },
+  "component": {
+    "desk": {
+      "grid-color":{"$type":"color","$value":"{base.color.paper-grid}"},
+      "grid-step":{"$type":"dimension","$value":"12px","$description":"B：只在桌面空白区，不进消息或长文。"}
+    },
+    "window": {
+      "radius":{"$type":"dimension","$value":"{base.radius.frame}"},
+      "shadow":{"$type":"shadow","$value":"{base.shadow.window}"}
+    },
+    "chat": {
+      "incoming":{"$type":"color","$value":"{color.surface.content}"},
+      "outgoing":{"$type":"color","$value":"{base.color.bubble-olive}"},
+      "outgoing-ink":{"$type":"color","$value":"{base.color.bubble-ink}"},
+      "radius":{"$type":"dimension","$value":"{base.radius.bubble}"},
+      "direction-corner":{"$type":"dimension","$value":"{base.radius.flat}"}
+    },
+    "letter": {
+      "paper":{"$type":"color","$value":"{base.color.paper-letter}"},
+      "max-width":{"$type":"dimension","$value":"{layout.reading-max}"}
+    }
+  }
+}

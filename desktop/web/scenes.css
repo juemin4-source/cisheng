@@ -1,0 +1,14 @@
+#scene-dialog { width:min(43rem,94vw); max-height:86dvh; box-sizing:border-box; border:1px solid #bbb5aa; border-radius:16px; padding:1.2rem; background:#fffcf6; color:#302f2a; overflow:auto; }
+#scene-dialog::backdrop {background:rgb(35 35 31 / .4)}
+#scene-dialog header,.scene-search,.scene-list-row {display:flex;align-items:center;gap:.65rem}
+#scene-dialog header {justify-content:space-between} #scene-dialog h2 {margin:0;font-size:1.35rem}
+#scene-dialog h3,#scene-dialog h4 {margin:1.3rem 0 .5rem} #scene-dialog p {white-space:pre-line;overflow-wrap:anywhere}
+#scene-dialog :is(button,input,textarea,select,summary) {font:inherit;min-height:2.5rem}
+#scene-dialog :is(input:not([type=checkbox]),textarea,select) {display:block;box-sizing:border-box;width:100%;padding:.5rem;border:1px solid #aba99e;border-radius:6px;background:#fff;color:inherit}
+#scene-dialog textarea {min-height:5rem} #scene-dialog fieldset {min-width:0;border:1px solid #cfcabf;border-radius:8px}
+#scene-dialog label {display:block;margin:.65rem 0;font-weight:500} #scene-dialog label:has(input[type=checkbox]) {display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.5rem}
+#scene-dialog small,#scene-dialog label span {display:block} #scene-dialog :is(button,summary) {cursor:pointer}
+#scene-dialog button {padding:.4rem .75rem;margin:.15rem;border:1px solid #aaa89b;border-radius:8px;background:#fff;color:inherit}
+#scene-dialog button.primary {background:#355f4a;color:#fff} #scene-dialog summary {margin-top:1rem;font-weight:bold}
+.scene-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.3rem}.scene-grid button {text-align:left;overflow-wrap:anywhere}.scene-grid small {font-size:.75em;font-weight:normal;margin-top:.25rem}
+.scene-list-row label {flex:1;min-width:0} #scene-dialog article {border-top:1px solid #cdc8bc;padding:.65rem 0} #scene-status:empty {display:none} #scene-status {color:#79452d}

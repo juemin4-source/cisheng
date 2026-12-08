@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>此生 · 像素私人桌面 / 视觉对照板 v0.1</title>
+<link rel="stylesheet" href="this-life.tokens.css">
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:var(--tl-color-text-primary); background:var(--tl-color-surface-app); font:var(--tl-type-weight-regular) var(--tl-type-size-body)/var(--tl-type-leading-body) var(--tl-type-family-ui) }
+:where(h1,h2,h3,p,figure,dl,dd) { margin:0 }
+a { color:var(--tl-color-action-primary); text-underline-offset:3px }
+:where(a, summary):focus-visible { outline:var(--tl-base-stroke-focus) solid var(--tl-color-border-focus); outline-offset:3px }
+img { max-width:100%; object-fit:contain }
+.page { width:min(100%,1168px); margin:auto; padding:0 var(--tl-layout-gutter-wide) var(--tl-base-space-8) }
+.mast { display:flex; align-items:center; gap:var(--tl-base-space-4); justify-content:space-between; padding:var(--tl-base-space-5) 0; border-bottom:1px solid var(--tl-color-border-control) }
+.mast p,.caption,.eyebrow,.sample-note,.surfaces dd,.footer { font-size:var(--tl-type-size-caption); color:var(--tl-color-text-secondary) }
+.eyebrow { font-weight:var(--tl-type-weight-emphasis); letter-spacing:.08em }
+.brand { display:block; width:112px }
+.hero { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:var(--tl-base-space-7); padding:var(--tl-base-space-8) var(--tl-base-space-7); margin:var(--tl-base-space-7) 0 var(--tl-base-space-8); border:1px solid var(--tl-color-border-divider); background-image:linear-gradient(var(--tl-component-desk-grid-color) 1px,transparent 1px),linear-gradient(90deg,var(--tl-component-desk-grid-color) 1px,transparent 1px); background-size:var(--tl-component-desk-grid-step) var(--tl-component-desk-grid-step) }
+.hero h1 { font-size:clamp(var(--tl-type-size-page),4vw,var(--tl-type-size-metric)); line-height:var(--tl-type-leading-tight); letter-spacing:.03em; margin:var(--tl-base-space-3) 0 var(--tl-base-space-4) }
+.hero-copy { padding:var(--tl-base-space-4); background:var(--tl-color-surface-app) }
+.hero p:not(.eyebrow) { max-width:35em; color:var(--tl-color-text-secondary) }
+.hero img { display:block; width:min(100%,262px); justify-self:end }
+section + section { margin-top:var(--tl-base-space-8) }
+.section-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:var(--tl-base-space-5); margin-bottom:var(--tl-base-space-3) }
+.section-head h2 { font-size:var(--tl-type-size-section); line-height:var(--tl-type-leading-tight) }
+.specimens { display:grid; grid-template-columns:1fr 1fr; gap:var(--tl-base-space-5); align-items:start }
+.window { background:var(--tl-color-surface-content); border:var(--tl-base-stroke-hairline) solid var(--tl-color-border-frame); border-radius:var(--tl-component-window-radius); box-shadow:var(--tl-component-window-shadow); min-width:0 }
+.titlebar { padding:var(--tl-base-space-1) var(--tl-base-space-4); display:flex; align-items:center; gap:var(--tl-base-space-3); font-size:var(--tl-type-size-label); border-bottom:var(--tl-base-stroke-hairline) solid var(--tl-color-border-frame); border-radius:calc(var(--tl-component-window-radius) - 1px) calc(var(--tl-component-window-radius) - 1px) 0 0; background:linear-gradient(var(--tl-color-surface-titlebar-top),var(--tl-color-surface-titlebar-bottom)) }
+.titlebar::before { content:''; background:var(--tl-color-action-progress); width:6px; height:6px; outline:1px solid var(--tl-color-border-frame) }
+.values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--tl-base-space-4) }
+.values div { border-top:1px solid var(--tl-color-border-control); padding-top:var(--tl-base-space-3) }
+.values h3 { font-size:var(--tl-type-size-body); margin-bottom:var(--tl-base-space-1) }
+.values p { color:var(--tl-color-text-secondary); font-size:var(--tl-type-size-label) }
+.room { padding:var(--tl-base-space-4) var(--tl-base-space-5) var(--tl-base-space-5) }
+.room-head { display:flex; gap:var(--tl-base-space-3); align-items:center; border-bottom:1px solid var(--tl-color-border-divider); padding-bottom:var(--tl-base-space-3) }
+.avatar { width:var(--tl-icon-avatar); height:var(--tl-icon-avatar); background:var(--tl-color-surface-quiet); border:1px solid var(--tl-color-border-control); border-radius:var(--tl-base-radius-frame); padding:2px }
+.transcript { display:grid; gap:var(--tl-base-space-3); margin-top:var(--tl-base-space-4) }
+.transcript time { text-align:center; font-variant-numeric:tabular-nums }
+.bubble { justify-self:start; max-width:min(100%,34em); padding:var(--tl-base-space-3) var(--tl-base-space-4); border:1px solid var(--tl-color-border-divider); border-radius:var(--tl-component-chat-radius); border-start-start-radius:var(--tl-component-chat-direction-corner); background:var(--tl-component-chat-incoming); overflow-wrap:anywhere }
+.bubble p { margin-top:2px }
+.bubble.out { justify-self:end; background:var(--tl-component-chat-outgoing); color:var(--tl-component-chat-outgoing-ink); border-start-start-radius:var(--tl-component-chat-radius); border-start-end-radius:var(--tl-component-chat-direction-corner) }
+.bubble.out small { color:inherit }
+.letter-alert { display:flex; align-items:center; gap:var(--tl-base-space-3); padding:var(--tl-base-space-3); border-top:1px solid var(--tl-color-border-divider); margin-top:var(--tl-base-space-2) }
+.letter-alert img { width:36px; height:32px }
+.letter-alert p { font-weight:var(--tl-type-weight-emphasis) }
+.letter-stage { padding:var(--tl-base-space-5); display:grid; gap:var(--tl-base-space-4) }
+.cover { display:grid; grid-template-columns:minmax(68px,105px) minmax(0,1fr); align-items:center; gap:var(--tl-base-space-4); min-width:0 }
+.cover h3 { font-size:var(--tl-type-size-body) }
+.trigger { list-style:none; display:inline-flex; align-items:center; min-height:var(--tl-layout-touch-min); justify-content:center; padding:var(--tl-base-space-2) var(--tl-base-space-5); color:var(--tl-color-action-on-primary); background:var(--tl-color-action-primary); border:1px solid var(--tl-color-action-primary-hover); border-radius:var(--tl-base-radius-control); box-shadow:var(--tl-base-shadow-control); cursor:pointer; font-weight:var(--tl-type-weight-emphasis); transition:background var(--tl-motion-control) }
+.trigger::-webkit-details-marker { display:none }
+.trigger:hover { background:var(--tl-color-action-primary-hover) }
+.trigger:active { background:var(--tl-color-action-primary-pressed); translate:1px 1px }
+.letter-stage .close, details[open] .trigger .open { display:none }
+.letter-stage details[open] .trigger .close { display:inline }
+.paper { display:grid; gap:var(--tl-base-space-4); border:1px solid var(--tl-color-border-control); background:var(--tl-component-letter-paper); box-shadow:var(--tl-component-window-shadow); padding:var(--tl-base-space-5); margin-top:var(--tl-base-space-4); max-width:var(--tl-component-letter-max-width); font-family:var(--tl-type-family-reading); font-size:var(--tl-type-size-reading); line-height:var(--tl-type-leading-reading) }
+.paper figure { justify-self:end; display:flex; align-items:center; gap:var(--tl-base-space-2); font:var(--tl-type-size-caption)/var(--tl-type-leading-body) var(--tl-type-family-ui) }
+.paper img { width:32px; height:40px }
+details[open] .paper { animation:arrive var(--tl-motion-letter-open) ease-out both }
+@keyframes arrive { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) { details[open] .paper { animation:none } .trigger { transition:none } .trigger:active { translate:none } }
+.surfaces { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--tl-base-space-4) }
+.swatch { border:1px solid var(--tl-color-border-divider); height:48px; background:var(--swatch); border-radius:var(--tl-base-radius-flat) }
+.surfaces dt { font-weight:var(--tl-type-weight-emphasis); font-size:var(--tl-type-size-label); margin-top:var(--tl-base-space-1) }
+.surfaces dd { overflow-wrap:anywhere }
+.footer { border-top:1px solid var(--tl-color-border-divider); margin-top:var(--tl-base-space-8); padding-top:var(--tl-base-space-4); display:flex; flex-wrap:wrap; gap:var(--tl-base-space-2) var(--tl-base-space-5) }
+.footer a { display:inline-flex; align-items:center; min-height:var(--tl-layout-touch-min) }
+@media (max-width:1100px) { .page { padding-inline:var(--tl-layout-gutter-medium) } }
+@media (max-width:680px) {
+  .page { padding-inline:var(--tl-layout-gutter-compact) }
+  .hero, .specimens { grid-template-columns:1fr }
+  .hero { padding:var(--tl-base-space-4); gap:var(--tl-base-space-3) }
+  .hero img { width:142px }
+  .values { grid-template-columns:1fr }
+  .surfaces { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+</style>
+</head>
+<body class="tl-spec">
+<main class="page">
+  <header class="mast">
+    <img class="brand" src="../../entry/src/main/resources/base/media/brand_this_life_logo.png" alt="此生 · THIS LIFE" width="112" height="54">
+    <p>视觉对照板 v0.1 · 待评审</p>
+  </header>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">视觉方向 B / 像素私人桌面</p>
+      <h1>平常顺手，来信郑重。</h1>
+      <p>像自己的桌面，不像复古系统的展品。纸底统一，窗口分区；铃兰、信封与邮戳只在它们有用时出现。</p>
+    </div>
+    <img src="../../entry/src/main/resources/base/media/decor_chat_header_desktop.png" alt="">
+  </div>
+  <section aria-labelledby="principles">
+    <header class="section-head"><h2 id="principles">纸、窗、物，各司其职</h2><p class="caption">从 V1.0b 提炼，不照搬旧页面</p></header>
+    <div class="values">
+      <div><h3>纸 · 让文字安静</h3><p>桌面留一点方格。进入对话和信文，先让内容被读清楚。</p></div>
+      <div><h3>窗 · 让边界清楚</h3><p>标题条用来分区，细框和短影只留给有层次的容器。</p></div>
+      <div><h3>物 · 让动作有分量</h3><p>保留识别用的像素头像，以及拆信才需要的封面、印记和信纸。</p></div>
+    </div>
+  </section>
+  <section aria-labelledby="specimens">
+    <header class="section-head"><h2 id="specimens">同一张桌面，两种使用节奏</h2><p class="caption">演示内容 · 不读写实际手帐</p></header>
+    <div class="specimens">
+      <article class="window" aria-labelledby="chat-title">
+        <h3 class="titlebar" id="chat-title">01 / 聊天 · 日常密度</h3>
+        <div class="room">
+          <div class="room-head"><img class="avatar" src="../../entry/src/main/resources/base/media/avatars_life_lily.png" alt=""><b>此生</b></div>
+          <div class="transcript">
+            <time class="caption">20:14</time>
+            <div class="bubble out"><small class="caption">我</small><p>今天走得慢一点，路过的桂花很香。</p></div>
+            <div class="bubble"><small class="caption">此生</small><p>那就把桂花也记下来。</p></div>
+            <div class="letter-alert"><img src="../../desktop/web/mail/closed_wax.png" alt=""><div><p>每日信箱</p><small class="caption">今天有一封信 · 未拆</small></div></div>
+          </div>
+        </div>
+      </article>
+      <article class="window" aria-labelledby="letter-title">
+        <h3 class="titlebar" id="letter-title">02 / 来信 · 阅读密度</h3>
+        <div class="letter-stage">
+          <div class="cover"><img src="../../desktop/web/mail/closed_wax.png" width="164" height="106" alt=""><div><p class="caption">每日信箱 · 样信</p><h3>给走慢一点的今天</h3></div></div>
+          <details>
+            <summary class="trigger"><span class="open">拆开样信</span><span class="close">合上样信</span></summary>
+            <div class="paper">
+              <p>有些日子不需要再多做一件事。记得那段路上有桂花，就已经给今天留了一个很好找的位置。</p>
+              <figure><img src="../../desktop/web/mail/stamp_moon.png" width="67" height="94" alt=""><figcaption>此生 · 样信邮戳</figcaption></figure>
+            </div>
+          </details>
+          <p class="sample-note">信纸容纳正文；邮戳做结尾，不替代文字。拆信只影响此对照板。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="colors">
+    <header class="section-head"><h2 id="colors">先记住角色，再记颜色</h2><p class="caption">直接引用 v0.1 Token</p></header>
+    <dl class="surfaces">
+      <div><div class="swatch" style="--swatch:var(--tl-color-surface-app)" aria-hidden="true"></div><dt>桌面纸</dt><dd>color.surface.app</dd></div>
+      <div><div class="swatch" style="--swatch:var(--tl-color-surface-content)" aria-hidden="true"></div><dt>内容白</dt><dd>color.surface.content</dd></div>
+      <div><div class="swatch" style="--swatch:var(--tl-color-action-primary)" aria-hidden="true"></div><dt>主操作</dt><dd>color.action.primary</dd></div>
+      <div><div class="swatch" style="--swatch:var(--tl-color-action-selected)" aria-hidden="true"></div><dt>选中面</dt><dd>color.action.selected</dd></div>
+      <div><div class="swatch" style="--swatch:var(--tl-component-letter-paper)" aria-hidden="true"></div><dt>正文信纸</dt><dd>component.letter.paper</dd></div>
+    </dl>
+  </section>
+  <footer class="footer">
+    <a href="THIS_LIFE_visual_system_v01.md">设计阐述</a>
+    <a href="this-life.tokens.json">Token 源文件</a>
+    <a href="../../THIS_LIFE_high_fidelity_v1b.html">高保真 V1.0b</a>
+    <a href="../user/THIS_LIFE_素材库_v1.html">素材库 v1</a>
+  </footer>
+</main>
+</body>
+</html>

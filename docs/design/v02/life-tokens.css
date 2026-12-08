@@ -1,0 +1,144 @@
+/* THIS LIFE / Design Tokens v0.2 — proposed baseline, not final approval */
+:root{
+  --life-color-canvas: #F0F2ED;
+  --life-color-surface: #FBFCF9;
+  --life-color-white: #FFFFFF;
+  --life-color-ink: #242C25;
+  --life-color-muted: #616C61;
+  --life-color-strong: #435745;
+  --life-color-line: #DCE2DA;
+  --life-color-control: #879287;
+  --life-color-action: #28332A;
+  --life-color-mark: #698D36;
+  --life-color-focus: #456B32;
+  --life-color-success: #356B48;
+  --life-color-warning: #805419;
+  --life-color-error: #A23838;
+  --life-color-success-bg: #E7F2E7;
+  --life-color-warning-bg: #FFF2D8;
+  --life-color-error-bg: #FBE9E8;
+  --life-space-0: 0px;
+  --life-space-1: 4px;
+  --life-space-2: 8px;
+  --life-space-3: 12px;
+  --life-space-4: 16px;
+  --life-space-5: 20px;
+  --life-space-6: 24px;
+  --life-space-8: 32px;
+  --life-space-10: 40px;
+  --life-space-12: 48px;
+  --life-space-16: 64px;
+  --life-radius-sm: 8px;
+  --life-radius-input: 12px;
+  --life-radius-avatar: 16px;
+  --life-radius-card: 24px;
+  --life-radius-large: 32px;
+  --life-radius-pill: 999px;
+  --life-radius-organic: 60px 28px 52px 28px;
+  --life-radius-organic-wide: 72px 38px 65px 39px;
+  --life-stroke-hairline: 1px;
+  --life-stroke-icon: 1.65px;
+  --life-stroke-focus: 2px;
+  --life-type-sans: Inter, "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --life-type-serif: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --life-type-number: Georgia, "Times New Roman", serif;
+  --life-type-caption: 12px;
+  --life-type-body: 14px;
+  --life-type-body-mobile: 16px;
+  --life-type-label: 12px;
+  --life-type-section: 20px;
+  --life-type-title: clamp(36px, 5vw, 66px);
+  --life-type-hero: clamp(30px, 4vw, 54px);
+  --life-type-display: 49px;
+  --life-type-weight-normal: 400;
+  --life-type-weight-medium: 500;
+  --life-type-weight-bold: 600;
+  --life-type-line-body: 1.6;
+  --life-type-line-heading: 1.2;
+  --life-type-track-title: -0.035em;
+  --life-type-track-label: 0.14em;
+  --life-type-tabular: tabular-nums;
+  --life-motion-none: 0ms;
+  --life-motion-press: 120ms;
+  --life-motion-feedback: 160ms;
+  --life-motion-dialog: 170ms;
+  --life-motion-page: 190ms;
+  --life-motion-content: 220ms;
+  --life-motion-ambient: 19s;
+  --life-motion-ambient-expressive: 11s;
+  --life-motion-ease: cubic-bezier(.2,.75,.2,1);
+  --life-motion-ease-ambient: ease-in-out;
+  --life-shadow-subtle: 0 3px 15px #263D1D08;
+  --life-shadow-floating: 0 14px 40px #2D3C2614;
+  --life-shadow-overlay: 0 20px 55px #20272126;
+  --life-size-tap: 44px;
+  --life-size-icon: 20px;
+  --life-size-icon-small: 16px;
+  --life-size-icon-large: 24px;
+  --life-size-nav-width: 204px;
+  --life-size-rail-width: 304px;
+  --life-size-mobile-max: 560px;
+  --life-size-tablet-max: 1080px;
+  --life-size-content-max: 1600px;
+  --life-semantic-background: var(--life-color-canvas);
+  --life-semantic-panel: var(--life-color-surface);
+  --life-semantic-text: var(--life-color-ink);
+  --life-semantic-text-secondary: var(--life-color-muted);
+  --life-semantic-text-emphasis: var(--life-color-strong);
+  --life-semantic-divider: var(--life-color-line);
+  --life-semantic-border-control: var(--life-color-control);
+  --life-semantic-primary: var(--life-color-action);
+  --life-semantic-on-primary: var(--life-color-white);
+  --life-semantic-selection: var(--life-color-mark);
+  --life-semantic-focus: var(--life-color-focus);
+  --life-semantic-positive: var(--life-color-success);
+  --life-semantic-caution: var(--life-color-warning);
+  --life-semantic-negative: var(--life-color-error);
+  --life-component-button-radius: var(--life-radius-pill);
+  --life-component-button-min-height: var(--life-size-tap);
+  --life-component-button-padding-x: var(--life-space-4);
+  --life-component-input-radius: var(--life-radius-input);
+  --life-component-input-min-height: var(--life-size-tap);
+  --life-component-panel-radius: var(--life-radius-card);
+  --life-component-panel-padding: var(--life-inset-card);
+  --life-component-list-gap: var(--life-gap-icon-text);
+  --life-component-list-padding-y: var(--life-space-3);
+  --life-component-avatar-size: var(--life-size-tap);
+  --life-component-avatar-radius: var(--life-radius-avatar);
+  --life-component-section-gap: var(--life-layout-section-gap);
+  --life-component-dialog-radius: var(--life-radius-large);
+  --life-component-hero-radius: var(--life-radius-organic-wide);
+  --life-component-nav-height: var(--life-size-tap);
+  --life-layout-page-inset: var(--life-space-5);
+  --life-layout-page-inset-narrow: var(--life-space-4);
+  --life-layout-section-gap: var(--life-space-6);
+  --life-layout-card-gap: var(--life-space-3);
+  --life-layout-columns: 4;
+  --life-layout-gutter: var(--life-space-3);
+  --life-inset-card: var(--life-space-5);
+  --life-inset-hero: var(--life-space-6);
+  --life-inset-list: var(--life-space-4);
+  --life-inset-control: var(--life-space-3);
+  --life-gap-icon-text: var(--life-space-3);
+  --life-component-list-padding-x: var(--life-inset-list);
+  --life-component-hero-padding: var(--life-inset-hero);
+  --life-component-input-padding-x: var(--life-inset-control);
+  --life-component-nav-icon-size: var(--life-size-icon-large);
+  --life-component-nav-icon-gap: var(--life-space-1);
+  --life-component-nav-padding-x: var(--life-space-2);
+  --life-component-nav-min-height: var(--life-space-16);
+}
+[data-life-ambient="citrus"]{ --life-ambient-base:#eef2df; --life-ambient-1:#ffb28d; --life-ambient-2:#8fc963; --life-ambient-3:#f5e99c; --life-ambient-4:#72c8b0; }
+[data-life-ambient="rain"]{ --life-ambient-base:#e9eff9; --life-ambient-1:#c6bdf2; --life-ambient-2:#80c7e8; --life-ambient-3:#d7ecf7; --life-ambient-4:#87a8db; }
+[data-life-ambient="dusk"]{ --life-ambient-base:#f5e6e8; --life-ambient-1:#ffc1a8; --life-ambient-2:#c8a8dc; --life-ambient-3:#f7e2aa; --life-ambient-4:#a6a0d9; }
+[data-life-ambient="lake"]{ --life-ambient-base:#e0efeb; --life-ambient-1:#c2ead2; --life-ambient-2:#70c7b7; --life-ambient-3:#e4f2be; --life-ambient-4:#7fbdd9; }
+[data-life-ambient="mineral"]{ --life-ambient-base:#eee9e0; --life-ambient-1:#e4c6a4; --life-ambient-2:#b9c4ae; --life-ambient-3:#f4e9d5; --life-ambient-4:#b3c5c5; }
+[data-life-ambient="original"]{ --life-ambient-base:#e8efe5; --life-ambient-1:#f8c5a2; --life-ambient-2:#b5d98c; --life-ambient-3:#f8f2cd; --life-ambient-4:#9bcac2; }
+[data-life-ambient]{--life-ambient-strength:.85;--life-ambient-field:radial-gradient(ellipse at 78% 15%,var(--life-ambient-1),transparent 55%),radial-gradient(ellipse at 68% 82%,var(--life-ambient-2),transparent 57%),radial-gradient(ellipse at 9% 20%,var(--life-ambient-3),transparent 60%),radial-gradient(ellipse at 100% 100%,var(--life-ambient-4),transparent 65%),var(--life-ambient-base)}
+@media(max-width:560px){:root{--life-type-title:38px;--life-type-hero:32px;--life-type-display:42px;--life-component-hero-radius:var(--life-radius-organic)}}
+[data-life-motion="off"]{--life-motion-press:0ms;--life-motion-feedback:0ms;--life-motion-dialog:0ms;--life-motion-page:0ms;--life-motion-content:0ms;--life-motion-ambient:0ms;--life-motion-ambient-expressive:0ms}
+@media(prefers-reduced-motion:reduce){:root{--life-motion-press:0ms;--life-motion-feedback:0ms;--life-motion-dialog:0ms;--life-motion-page:0ms;--life-motion-content:0ms;--life-motion-ambient:0ms;--life-motion-ambient-expressive:0ms}}
+
+/* Responsive page inset: use this alias on screen containers. */
+:root{--life-layout-page-inset-current:var(--life-layout-page-inset)}
+@media(max-width:360px){:root{--life-layout-page-inset-current:var(--life-layout-page-inset-narrow)}}

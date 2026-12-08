@@ -1,0 +1,4171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>此生 · 生活配置与运行组件实验室（V02 修订版）</title>
+  <style>
+/* 《此生 · 生活配置实验室 V02 修订版》 — 四阶段生命周期与配置/运行分离实验台 */
+:root {
+  color-scheme: light;
+  --desk-paper: #F6F4EF;
+  --card-sheet: #FFFFFF;
+  --paper-warm: #FCF9F2;
+  --paper-inset: #EFECE4;
+  --paper-chat: #F2F0E9;
+  --ink-primary: #1E201D;
+  --ink-secondary: #555951;
+  --ink-muted: #73776E;
+  --olive-trust: #3B5234;
+  --olive-hover: #2D4027;
+  --olive-soft: #E6EDE2;
+  --olive-border: #ADC0A5;
+  --amber-craft: #9E561D;
+  --amber-soft: #FDF3E7;
+  --amber-border: #E4C199;
+  --slate-honest: #38526B;
+  --slate-soft: #EAF0F6;
+  --slate-border: #B2C5D8;
+  --plum-warm: #784254;
+  --plum-soft: #F7EDF0;
+  --plum-border: #D9B8C3;
+  --danger-ink: #993535;
+  --danger-soft: #FBECEC;
+  --rule-hairline: #DFDCD3;
+  --rule-strong: #C2BEB2;
+  --shadow-sheet: 0 1px 2px rgba(30, 32, 29, 0.05), 0 6px 20px rgba(30, 32, 29, 0.035);
+  --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--desk-paper);
+  background-image: radial-gradient(rgba(90, 94, 86, 0.07) 1px, transparent 0);
+  background-size: 20px 20px;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--olive-trust);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top Atelier Bar */
+.lab-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 244, 239, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.lab-topbar-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 10px clamp(12px, 2.4vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.lab-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lab-seal {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--olive-trust);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.lab-brand-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.lab-brand-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding-left: 9px;
+  margin-left: 6px;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.lab-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--paper-inset);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--rule-hairline);
+  max-width: 100%;
+}
+
+.lab-mode-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lab-mode-btn[aria-selected="true"] {
+  background: var(--card-sheet);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.lab-mode-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--olive-soft);
+  color: var(--olive-trust);
+}
+
+.lab-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lab-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--rule-hairline);
+  background: var(--card-sheet);
+  max-width: 100%;
+}
+
+.lab-pill-badge.olive { background: var(--olive-soft); color: var(--olive-trust); border-color: var(--olive-border); }
+.lab-pill-badge.amber { background: var(--amber-soft); color: var(--amber-craft); border-color: var(--amber-border); }
+.lab-pill-badge.slate { background: var(--slate-soft); color: var(--slate-honest); border-color: var(--slate-border); }
+.lab-pill-badge.plum { background: var(--plum-soft); color: var(--plum-warm); border-color: var(--plum-border); }
+
+/* Main Container */
+.lab-main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 18px clamp(12px, 2.4vw, 34px) 52px;
+}
+
+/* 4-Stage Lifecycle Ribbon Banner */
+.lifecycle-banner {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 13px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  box-shadow: var(--shadow-sheet);
+}
+
+.lc-step {
+  padding: 6px 10px;
+  border-left: 3px solid var(--rule-strong);
+  min-width: 0;
+}
+
+.lc-step.priority {
+  border-left-color: var(--olive-trust);
+  background: var(--olive-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.lc-step small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.lc-step.priority small {
+  color: var(--olive-trust);
+}
+
+.lc-step strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 1px;
+}
+
+.lc-step span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+/* Workbench Layout */
+.lab-workbench {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.nav-rail {
+  position: sticky;
+  top: 68px;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 14px;
+  padding: 10px 8px;
+  box-shadow: var(--shadow-sheet);
+  scrollbar-width: thin;
+}
+
+.nav-group { margin-bottom: 10px; }
+.nav-group:last-child { margin-bottom: 0; }
+
+.nav-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  padding: 4px 7px;
+}
+
+.nav-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-item:hover { background: var(--desk-paper); }
+.nav-item[aria-current="true"] {
+  background: var(--olive-soft);
+  border-color: var(--olive-border);
+  color: var(--olive-trust);
+  font-weight: 600;
+}
+
+.nav-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+.nav-item[aria-current="true"] .nav-num { color: var(--olive-trust); font-weight: 700; }
+.nav-title-wrap { min-width: 0; }
+.nav-title { display: block; font-size: 12.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-paradigm { display: block; font-size: 10.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.nav-dot.ready { background: #4B7A3E; }
+.nav-dot.explore { background: #C9782B; }
+
+.mobile-picker-bar {
+  display: none;
+  margin-bottom: 12px;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.mobile-picker-bar select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card-sheet);
+  padding: 0 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+/* Stage */
+.stage-wrap {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.stage-header {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 15px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stage-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.stage-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.6vw, 29px);
+  font-weight: 700;
+  line-height: 1.26;
+}
+
+.stage-subtitle {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+  font-size: 13.8px;
+}
+
+.discover-strip {
+  margin-top: 10px;
+  padding: 7px 11px;
+  background: var(--desk-paper);
+  border-radius: 8px;
+  border: 1px solid var(--rule-hairline);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+/* Core Two-Column Arena: Left Stage 02 Setup (1x), Right Stage 03 Daily Runtime (1000x) + Stage 04 */
+.stage-theater {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 15px;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panel-card.setup-card {
+  border-top: 3px solid var(--slate-honest);
+}
+
+.panel-card.daily-card {
+  border-top: 4px solid var(--olive-trust);
+}
+
+.panel-topbar {
+  padding: 11px 16px;
+  background: linear-gradient(180deg, #FAF8F4 0%, #F2EFE7 100%);
+  border-bottom: 1px solid var(--rule-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.panel-step-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--olive-trust);
+}
+
+.panel-step-tag.slate { color: var(--slate-honest); }
+
+.panel-topbar h2 {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.panel-body {
+  padding: 16px;
+  min-width: 0;
+}
+
+/* Dedicated High-Frequency Daily Widget Surface */
+.daily-widget-surface {
+  background: linear-gradient(180deg, #FBFDF9 0%, #F1F5EE 100%);
+  border-bottom: 1px solid var(--olive-border);
+  padding: 15px 16px;
+}
+
+.daily-widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.daily-widget-head strong {
+  font-size: 13px;
+  color: var(--olive-trust);
+}
+
+/* Buttons & Inputs */
+.btn {
+  border: 1px solid var(--rule-strong);
+  background: var(--card-sheet);
+  color: var(--ink-primary);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.8px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  transition: background 120ms, border-color 120ms;
+}
+
+.btn:hover:not(:disabled) { background: var(--desk-paper); border-color: var(--ink-secondary); }
+.btn.primary { background: var(--olive-trust); border-color: var(--olive-trust); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--olive-hover); }
+.btn.soft { background: var(--olive-soft); border-color: var(--olive-border); color: var(--olive-trust); }
+.btn.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-craft); }
+.btn.slate { background: var(--slate-soft); border-color: var(--slate-border); color: var(--slate-honest); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--ink-secondary); }
+.btn.ghost:hover:not(:disabled) { background: var(--paper-inset); color: var(--ink-primary); }
+.btn.sm { padding: 4px 9px; min-height: 29px; font-size: 12px; border-radius: 7px; }
+
+.clean-input, .clean-select {
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #fff;
+  min-height: 35px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.inline-input {
+  border: 0;
+  border-bottom: 2px solid var(--olive-border);
+  background: var(--paper-warm);
+  padding: 2px 7px;
+  border-radius: 4px 4px 0 0;
+  font-weight: 600;
+  min-width: 56px;
+}
+
+/* Contract Box */
+.contract-box {
+  margin-top: 14px;
+  background: var(--paper-warm);
+  border: 1px solid var(--amber-border);
+  border-radius: 11px;
+  padding: 12px 14px;
+}
+
+.contract-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--amber-craft);
+}
+
+.contract-text { font-size: 13px; line-height: 1.58; }
+
+.contract-omitted {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+/* Custom Scenario Components */
+.cc-ledger {
+  background: linear-gradient(145deg, #252E38 0%, #1B222A 100%);
+  color: #F4F6F8;
+  border-radius: 13px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.cc-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cc-slider-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.cc-slider-box input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: #9BD384;
+}
+
+.shift-palette, .room-chip-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.shift-stamp {
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-weight: 700;
+  font-size: 12.5px;
+  background: #fff;
+}
+
+.shift-stamp.active { box-shadow: 0 0 0 2px var(--olive-trust); border-color: var(--olive-trust); }
+.shift-badge-d { background: #FFF4D9; color: #8A5800; border-color: #E8C97A; }
+.shift-badge-e { background: #E7F0FA; color: #24527A; border-color: #A8C7E8; }
+.shift-badge-n { background: #2D2A4A; color: #EAE8FF; border-color: #544F80; }
+.shift-badge-off { background: #EFECE4; color: #666A60; border-color: #D2CEC2; }
+
+.shift-cycle-slots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px;
+  background: var(--paper-inset);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.shift-slot-cell {
+  min-width: 56px;
+  padding: 6px 5px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  text-align: center;
+}
+
+.shift-slot-cell.today-ring { outline: 2px solid var(--olive-trust); outline-offset: 2px; }
+
+.shift-strip-7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.shift-cal-day {
+  border: 1px solid var(--rule-hairline);
+  border-radius: 8px;
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 11.5px;
+  background: #fff;
+  min-width: 0;
+}
+
+.shift-cal-day.swapped { border-style: dashed; border-color: var(--amber-craft); background: var(--amber-soft); }
+
+.pillbox-compartments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.pill-slot {
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff;
+  min-width: 0;
+}
+
+.pill-slot.enabled { background: var(--olive-soft); border-color: var(--olive-trust); }
+
+.washer-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.washer-drum {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 6px solid #D5D2C8;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #D9E4EC);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: none;
+}
+
+.washer-drum.spinning { border-color: var(--olive-trust); background: radial-gradient(circle at 35% 30%, #F0F8FF, #BFD9EA); }
+
+.floorplan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.room-tile {
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 9px;
+  background: rgba(255, 255, 255, 0.65);
+  min-width: 0;
+}
+
+.room-tile.on { background: #fff; border-color: var(--olive-trust); }
+
+.pantry-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pantry-jar {
+  border: 2px solid #8E887C;
+  border-radius: 12px 12px 18px 18px;
+  background: #FAF8F3;
+  position: relative;
+  min-height: 132px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.pantry-kibble {
+  background: linear-gradient(180deg, #C88A4B 0%, #9E632B 100%);
+  color: #fff;
+  padding: 4px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.pantry-threshold-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--danger-ink);
+  font-size: 9.5px;
+  color: var(--danger-ink);
+  padding-left: 4px;
+}
+
+.lanes-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.lane-col {
+  background: var(--paper-inset);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lane-col h4 { font-size: 11.5px; padding-bottom: 4px; border-bottom: 1px solid var(--rule-strong); }
+
+.rule-chip-move {
+  background: #fff;
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  padding: 5px 7px;
+  font-size: 11.5px;
+  text-align: left;
+  width: 100%;
+}
+
+/* Simulator & X-Ray */
+.sim-clock-bar {
+  background: #232722;
+  color: #F2F4F0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.sim-triggers {
+  padding: 9px 14px;
+  background: var(--paper-inset);
+  border-bottom: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sim-triggers-label { font-size: 11px; font-weight: 700; color: var(--ink-secondary); }
+
+.sim-chat-stream {
+  background: var(--paper-chat);
+  padding: 14px;
+  min-height: 230px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-stamp {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-align: center;
+}
+
+.chat-sys-note {
+  align-self: center;
+  max-width: 95%;
+  text-align: center;
+  font-size: 11.8px;
+  color: var(--slate-honest);
+  background: var(--slate-soft);
+  border: 1px solid var(--slate-border);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.chat-row { display: flex; gap: 8px; align-items: flex-start; }
+.chat-row.user { justify-content: flex-end; }
+
+.role-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--olive-trust);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.role-avatar.mom { background: var(--plum-warm); }
+.role-avatar.sec { background: var(--slate-honest); }
+.role-avatar.maid { background: #6A6347; }
+
+.chat-bubble {
+  background: #fff;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 3px 12px 12px 12px;
+  padding: 10px 12px;
+  max-width: 88%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble.postcard { background: var(--paper-warm); border-color: var(--amber-border); font-family: var(--font-serif); }
+.chat-row.user .chat-bubble { background: #DCE8D5; border-color: #BDD1B3; border-radius: 12px 3px 12px 12px; }
+.bubble-kicker { font-size: 10.5px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.bubble-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule-hairline); }
+.bubble-resolved { margin-top: 6px; font-size: 11.5px; color: var(--olive-trust); font-weight: 600; }
+
+.xray-strip {
+  border-top: 1px solid var(--rule-strong);
+  background: #FAF9F6;
+  padding: 11px 14px;
+}
+
+.xray-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 7px;
+}
+
+.xray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 7px;
+}
+
+.xray-cell {
+  background: #fff;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.xray-cell small { display: block; color: var(--ink-muted); font-size: 10px; }
+.xray-cell strong { font-family: var(--font-mono); font-size: 12px; }
+
+.engine-honesty-bar {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  background: var(--paper-inset);
+  color: var(--ink-secondary);
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+
+/* Research & Matrix */
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+.res-item {
+  background: var(--desk-paper);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.res-q { font-size: 11.5px; font-weight: 700; color: var(--olive-trust); margin-bottom: 4px; }
+.res-a { font-size: 12.8px; line-height: 1.55; }
+
+.mat-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mat-stat-card {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 13px;
+  padding: 14px;
+}
+
+.mat-stat-num { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--olive-trust); }
+
+.mat-table-wrap {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.mat-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+.mat-table th, .mat-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule-hairline); text-align: left; vertical-align: top; }
+.mat-table th { font-size: 11px; color: var(--ink-muted); background: var(--desk-paper); }
+
+.sys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.sys-card {
+  background: var(--card-sheet);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 12px;
+  padding: 13px;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+@media (max-width: 1140px) {
+  .stage-theater { grid-template-columns: minmax(0, 1fr); }
+  .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lifecycle-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .lab-workbench { grid-template-columns: minmax(0, 1fr); }
+  .nav-rail { display: none; }
+  .mobile-picker-bar { display: flex; }
+  .mat-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-brand-sub { display: none; }
+}
+
+@media (max-width: 680px) {
+  .stage-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cc-sliders, .pillbox-compartments, .floorplan-grid, .lanes-board, .res-grid, .pantry-row, .lifecycle-banner, .mat-summary-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shift-strip-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .panel-body, .daily-widget-surface {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-topbar-inner">
+      <div class="lab-brand">
+        <div class="lab-seal" aria-hidden="true">此</div>
+        <div>
+          <span class="lab-brand-title">此生 · 生活配置实验室</span>
+          <span class="lab-brand-sub">四阶段生命周期 · 初次配置(1次)与日常组件(1000次)分离</span>
+        </div>
+      </div>
+
+      <nav class="lab-mode-tabs" role="tablist" aria-label="实验室主视图">
+        <button type="button" class="lab-mode-btn" role="tab" data-mode-tab="lab" aria-selected="true">
+          交互实验室 <span class="lab-mode-count">19</span>
+        </button>
+        <button type="button" class="lab-mode-btn" role="tab" data-mode-tab="matrix" aria-selected="false">
+          场景筛选与四阶段对照
+        </button>
+        <button type="button" class="lab-mode-btn" role="tab" data-mode-tab="system" aria-selected="false">
+          系统自检与分层沉默 <span class="lab-mode-count">9</span>
+        </button>
+      </nav>
+
+      <div class="lab-top-meta">
+        <span class="lab-pill-badge olive">离线单文件原型</span>
+        <span class="lab-pill-badge">V1 零 AI 推理</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="lab-root" class="lab-main"></main>
+
+  <noscript>请启用浏览器 JavaScript 以体验《此生 · 生活配置实验室》互动原型。</noscript>
+
+  <script>
+// === data-research.js ===
+/* 19 个定性代表性场景 · 四阶段生命周期与六问研究（不含未经逐条验收的覆盖率计数） */
+window.LAB_GROUPS = [
+  { id: 'loop', label: 'Ⅰ · 极简基准与完成后循环' },
+  { id: 'calendar', label: 'Ⅱ · 日历契约与空闲发现' },
+  { id: 'process', label: 'Ⅲ · 动静接力、双轨与库存' },
+  { id: 'collection', label: 'Ⅳ · 事件锚点、巡视与简报' },
+  { id: 'companion', label: 'Ⅴ · 书签、多维测量与关怀' },
+  { id: 'protocol', label: 'Ⅵ · 凭条、角色接力与覆盖' }
+];
+
+window.LAB_SCENARIOS = [
+  {
+    id: 'bedsheet',
+    num: '01',
+    ls: 'LS-157',
+    lc: 'LC02',
+    group: 'loop',
+    title: '更换床单',
+    paradigm: '10秒极简基准对照 + 实际完成重算',
+    role: '女仆',
+    roleCls: 'maid',
+    decision: '新增对照基准',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC02 (after_completion@1)',
+    engineDetail: '作为全库最简单高频的「完成后循环」效率对照组：验证没有被复杂设计拖慢，2次点击10秒内即可设完；按实际更换日重算下次，支持补录、撤回与家人完成。',
+    discover: '女仆聊天 →「＋ → 提醒我 → 更换床单」（或家务抽屉快捷建议）',
+    setupRole: '选间隔天数 + 指定第一次提醒日（10秒内完成）',
+    dailyRole: '到期气泡一键确认「今天换好了 / 昨天换的 / 家人换的」',
+    subtitle: '防止过度设计的黄金对照组：一个简单的生活提醒必须在 10 秒内设完。从每次实际换好的那天往后算 14 天，周日拖到周三换，下次就是两周后的周三。',
+    omitted: ['复杂对象建档（省略）', '强制必填上次历史日期（提供指定首次提醒日）'],
+    q6: [
+      ['1. 现实中怎么管？', '大概两周换一次床单；如果周末忙拖到周三才换，下次自然从周三往后推两周，绝不是四天后的周日又响闹钟。'],
+      ['2. 真正需要知道什么？', '完成后间隔天数（如14天）、第一次提醒起点（或最近一次完成日）。'],
+      ['3. 哪些可省略或延迟？', '无需创建独立床品资产档案；记不清上次哪天换的时，直接定“这周六第一次提醒我”即可破除启动死锁。'],
+      ['4. 怎样配置最自然？', '点一下「14天」胶囊 + 确认「首次提醒日」，两次点击 10 秒内启用。'],
+      ['5. 日常怎样顺手使用？', '收到提醒后一键点「刚换好」（或「昨天换的」补录真实日期、「家人换了」不计入个人家务时迹），手滑点错可一键撤回。'],
+      ['6. 长期变化与不回应？', '属弹性生活维护：未回应时不自动假装已换，也不每天连催；连续多轮未回时温和附问是否调宽为21或30天，不擅自停用。']
+    ]
+  },
+  {
+    id: 'clean',
+    num: '02',
+    ls: 'LS-230',
+    lc: 'LC02 + 扩展',
+    group: 'loop',
+    title: '家庭清洁',
+    paradigm: '空间批量编排 + 破除首次启动死锁',
+    role: '女仆',
+    roleCls: 'maid',
+    decision: '重构升级',
+    engineReady: false,
+    engineBadge: '半就绪 · LC02 支持单点重算，多空间编排为探索',
+    engineDetail: '重点修正“未知上次日期只能等首次顺手打卡才激活”的逻辑死锁：默认提供「指定第一次提醒日期」主动破冰，「顺手做完再起算」仅保留为可选模式。',
+    discover: '女仆聊天 / 开始一个人住方案 →「安排全屋清洁节奏」',
+    setupRole: '点选纳入管理的房间、设各自间隔、为无记录房间定首次提醒日',
+    dailyRole: '周末合并巡览卡：一键勾选单间或多间大扫除（共享同一段计时）',
+    subtitle: '用户正是因为容易忘记打扫才设提醒！对记不清上次打扫日的房间，默认指定「第一次提醒日期」主动唤醒，同时保留「补填上次日期」或可选「顺手做完再激活」。',
+    omitted: ['不管理的闲置房间（不点亮即忽略）', '编造虚假的“上次打扫历史日期”'],
+    q6: [
+      ['1. 现实中怎么管？', '厨房卫生间每周清，阳台纱窗一月清；刚开始管的时候往往记不清上次擦阳台是哪天，但希望这周末有人提醒自己动手开个头。'],
+      ['2. 真正需要知道什么？', '纳入区域集合、各区完成后间隔天数、各区启动方式（首次提醒日 / 已知上次日期 / 可选顺手激活）。'],
+      ['3. 哪些可省略或延迟？', '无需为8个房间建8次规则；记不清上次日期时用「首次提醒日」启动，绝不伪造一条过去完成的历史记录。'],
+      ['4. 怎样配置最自然？', '在空间画布点亮房间设间隔，无记录区域默认设「本周六首次提醒」（可切换为补填旧日或顺手激活）。'],
+      ['5. 日常怎样顺手使用？', '多区域同日到期时合并为一张卡片；大扫除一次做完两处可共享同一段 30 分钟时迹，不重复翻倍记时长。'],
+      ['6. 长期变化与不回应？', '超期未做如实显示待洁，绝不自动滚入下一轮；长期不回温和建议调疏周期，不静默删规则。']
+    ]
+  },
+  {
+    id: 'cc',
+    num: '03',
+    ls: 'LS-313',
+    lc: 'LC03',
+    group: 'calendar',
+    title: '信用卡还款',
+    paradigm: '参考账期建立 vs 当期账单核实组件',
+    role: '管家',
+    roleCls: '',
+    decision: '保留深化',
+    engineReady: false,
+    engineBadge: '半就绪 · LC03 支持独立月期与分笔冲抵，单期实际还款日修正需补齐',
+    engineDetail: '修正短月自动推算问题：初次配置仅存常规参考日，绝不擅自把2月短月收敛结果当作银行真实最终期限；日常账单组件支持核实并修正当期实际截止日。',
+    discover: '管家 / 财务聊天 →「＋ → 信用卡还款」',
+    setupRole: '设卡片名与常规参考出账日、参考还款日（免填金额）',
+    dailyRole: '当期账单卡：核实/修正银行实际还款截止日、录本期金额与分笔还款',
+    subtitle: '初次配置只定常规参考日，不填金额；每期出账后在日常组件中核实本期金额与银行真实最后还款日（遇2月短月或节假日可按账单实情修正，不擅自臆测）。',
+    omitted: ['授信额度与卡号（省略）', '配置时的当期金额（延迟至出账后核实）', '擅自替银行推算短月/节假日最终期限（禁止）'],
+    q6: [
+      ['1. 现实中怎么管？', '平时只记大概几号出账还款；但遇2月短月或节假日，各银行实际最后还款日规定不一，必须以当期真实账单为准，有时还会分两笔还清。'],
+      ['2. 真正需要知道什么？', '卡片名称、参考出账/还款日、当期经用户核实的真实截止日、当期已知总额（允许未知）与已还金额。'],
+      ['3. 哪些可省略或延迟？', '初次建立完全免填金额！当期金额与短月实际截止日均在出账后核对银行 App 时顺手确认。'],
+      ['4. 怎样配置最自然？', '建立阶段仅拨动参考出账日与参考还款日即可保存，遇 29–31 日明确提示当期需核实实际期限。'],
+      ['5. 日常怎样顺手使用？', '在当期账单运行卡上一键「填入账单总额」「修正本期实际还款日」「记一笔部分还款」或「确认还清」。'],
+      ['6. 长期变化与不回应？', '上期未还清下月照开新期，新旧独立并存；属 A 级重要财务义务——连续未回应绝不静默消失或自动停用！']
+    ]
+  },
+  {
+    id: 'shift',
+    num: '04',
+    ls: 'LS-079',
+    lc: 'LC15',
+    group: 'calendar',
+    title: '轮班工作',
+    paradigm: '母循环印章配置 vs 日常单日调班条',
+    role: '秘书',
+    roleCls: 'sec',
+    decision: '保留深化',
+    engineReady: false,
+    engineBadge: '半就绪 · LC15 支持跨日班次与双锚点，循环印章铺排为探索',
+    engineDetail: 'LC15 原生支持跨午夜(+1天)、调班替换与计划/实际收工双锚点分离（未录实际收工绝不偷用计划时间）；母循环印章配置器为前端探索。',
+    discover: '秘书聊天 →「＋ → 轮班工作安排」',
+    setupRole: '用早/中/夜/休印章拼出一轮母循环，选提醒锚点（计划或实际收工）',
+    dailyRole: '7日排班运行条：点某天贴「临时换班贴纸」，或下班点「实际收工」',
+    subtitle: '首次用色块印章排出「早-早-夜-夜-休-休」母循环；日常和同事临时换一天班，直接在近7日运行条上点一下贴换班贴纸，绝不破坏母循环。',
+    omitted: ['传统星期几复选框（省略）', '休息日无意义提醒（自动静默）'],
+    q6: [
+      ['1. 现实中怎么管？', '按N天一轮倒班，夜班跨午夜到次日清晨；平时常有单日替班或交接班拖堂。'],
+      ['2. 真正需要知道什么？', '班次时刻（含跨日）、母循环序列与今日位置、单日调班覆盖、提醒跟计划点还是手动收工点。'],
+      ['3. 哪些可省略或延迟？', '无需手填整月日历；临时换班在日常运行条上随手点改当天。'],
+      ['4. 怎样配置最自然？', '选印章盖满一轮循环槽 + 定提醒偏移即可完成初次建立。'],
+      ['5. 日常怎样顺手使用？', '日常组件展示近7天班表：一键贴/撕单日调班，拖班时按「我现在实际下班了」精准触发后续提醒。'],
+      ['6. 长期变化与不回应？', '换科室改排班时新建下一版循环，旧班次记录保留；夜班补觉时段未回应自动安静翻篇。']
+    ]
+  },
+  {
+    id: 'meds',
+    num: '05',
+    ls: 'LS-030',
+    lc: '需扩展',
+    group: 'calendar',
+    title: '按既定计划服药',
+    paradigm: '既定医嘱登记 vs 日常分格药盒确认',
+    role: '妈妈',
+    roleCls: 'mom',
+    decision: '保留深化',
+    engineReady: false,
+    engineBadge: '原型探索 · 需扩展日内多槽位独立确认契约',
+    engineDetail: '重要修正：允许用户如实记录已确定的药名与既定剂量备忘（原样展示辅助核对），严格禁止系统自行推断、折算、调整剂量或给出漏服补服建议。',
+    discover: '妈妈聊天 →「＋ → 按既定计划服药」',
+    setupRole: '填已确定的药名与既定用量备忘（选填）、开启每日时刻槽与起止天数',
+    dailyRole: '今日分格药盒组件：核对既定备忘，单格独立点击「本顿已服」',
+    subtitle: '记录用户已获得的医疗指示 ≠ 软件自主提供医疗决策。允许记下既定药名与每次用量备忘防拿错药；严禁软件自行推算剂量或对漏服给出补服建议。',
+    omitted: ['病症隐私诊断（省略）', '系统自动换算或漏服补救建议（安全红线严禁）'],
+    q6: [
+      ['1. 现实中怎么管？', '照着药盒上的医嘱标签（如“阿莫西林 每次2粒 早晚饭后 连吃7天”）定时服用，最需要核对“吃几粒”和“这顿吃过没”。'],
+      ['2. 真正需要知道什么？', '用户录入的药名与既定剂量原文（选填）、每日提醒时刻槽位、计划起止日期、各日期各槽位的确认事实。'],
+      ['3. 哪些可省略或延迟？', '药名与剂量不强制必填，填了则原样展示；不采集疾病信息。'],
+      ['4. 怎样配置最自然？', '填写既定计划名与用量备忘，勾选晨/午/晚/睡前时刻与疗程天数。'],
+      ['5. 日常怎样顺手使用？', '日常药盒组件清晰显示今日各格状态与你记下的既定用量，点一下仅确认当前时段，互不串格。'],
+      ['6. 长期变化与不回应？', '漏点某顿保持诚实空白（「未记录」），绝不擅自建议加倍补服或顺延下一顿时间；疗程到期自动结束。']
+    ]
+  },
+  {
+    id: 'freeslot',
+    num: '06',
+    ls: 'LS-084',
+    lc: '需扩展',
+    group: 'calendar',
+    title: '寻找空闲时段',
+    paradigm: '窗口约束配置 vs 空闲机会发现卡',
+    role: '秘书',
+    roleCls: 'sec',
+    decision: '新增代表母型',
+    engineReady: false,
+    engineBadge: '原型探索 · 需扩展基于已知排班/预约的冲突排除与时间窗匹配',
+    engineDetail: '不同于固定闹钟，该母型在用户授权的本地排班与已登记预约基础上，筛选满足最小时长的无冲突空档并发起柔性提议，不读取外部日历隐私除非未来显式接入。',
+    discover: '秘书聊天 / 想做抽屉 →「帮我找整块空闲时间」',
+    setupRole: '设想做的事、偏好时段窗口（如工作日晚）、最短连续时长与避让来源',
+    dailyRole: '空闲机会发现卡：看到本周无冲突空档，一键「留给这件事」或「只想休息」',
+    subtitle: '有些事没法订死“每周三晚8点”，因为周三可能临时排夜班或有约。告诉秘书你想要「至少连续90分钟的无冲突夜晚」，发现机会时轻拍你，绝不强塞待办。',
+    omitted: ['死板的固定星期几闹钟（改为动态窗口匹配）', '未授权外部日历抓取（仅核对本机已知安排）'],
+    q6: [
+      ['1. 现实中怎么管？', '想画画或写长文，需要整块不被打断的两小时；得先看这周哪天没排晚班、没约牙医，找到空档才动工。'],
+      ['2. 真正需要知道什么？', '候选时间窗口（如工作日晚19:00–22:30）、所需最小连续分钟数、需避开的本机已知班次/预约、提议频率上限。'],
+      ['3. 哪些可省略或延迟？', '无需预先把每周哪天画画定死；某晚临时累了一键跳过不产生逾期。'],
+      ['4. 怎样配置最自然？', '勾选偏好的日常时段块 + 滑选最短连续时长（60/90/120分钟）+ 勾选需避开的本机安排。'],
+      ['5. 日常怎样顺手使用？', '日常机会卡直观列出避开冲突后的整块空档（如周四晚 19:30–22:00），可一键开启专注计时或留白休息。'],
+      ['6. 长期变化与不回应？', '排班变动或新增预约后自动重算可用窗口；全周排满无合适空档时保持安静，绝不在忙碌周添乱。']
+    ]
+  },
+  {
+    id: 'laundry',
+    num: '07',
+    ls: 'LS-166',
+    lc: 'LC05',
+    group: 'process',
+    title: '洗衣服',
+    paradigm: '档位偏好配置(1次) vs 滚筒倒计时旋钮(高频)',
+    role: '女仆',
+    roleCls: 'maid',
+    decision: '重构配置/运行分离',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC05 (主动时迹与机器被动等待并行)',
+    engineDetail: '采纳审阅意见完成职责分离：初次配置仅勾选常用洗衣时长档位与抽屉归属；「洗衣机一键启动旋钮」正式归位至高频日常运行组件！',
+    discover: '女仆聊天工具栏 →「洗衣倒计时」快捷入口',
+    setupRole: '仅设置自家洗衣机常用的 2–3 个档位时长与是否记主动家务时迹',
+    dailyRole: '洗衣机快启旋钮组件：塞进衣服随手点一下档位即开始倒计时，停机确认谁晾好',
+    subtitle: '把「1次配置」与「1000次使用」彻底分开：初次配置只定自家洗衣机常用几档分钟数；平时每次洗衣服，直接在聊天快捷旋钮上点一下立即倒计时。',
+    omitted: ['多步骤流程编辑器（省略）', '机器等待时长混入个人劳动时迹（严格隔离）'],
+    q6: [
+      ['1. 现实中怎么管？', '自家洗衣机常用档位是固定的（比如快洗20分、标准45分），真正高频的动作是每次把衣服塞进去按一下开始，等洗完去晾。'],
+      ['2. 真正需要知道什么？', '常用档位预设列表（配置态）；本次启动时刻、等待分钟数、最终谁取出晾好（运行态）。'],
+      ['3. 哪些可省略或延迟？', '日常启动零文字输入！谁晾的延迟到停机确认那一刻一键选「我 / 家人」。'],
+      ['4. 怎样配置最自然？', '初次建立只需勾选保留哪几个时长档位按钮，10秒完成。'],
+      ['5. 日常怎样顺手使用？', '高频运行组件就是一排档位快启键：一点即转，期间可并行开启写作专注计时，停机后确认晾晒完结。'],
+      ['6. 长期变化与不回应？', '停机超时未回应绝不自动标为“已晾好”（衣服可能还闷在桶里！），仅留待确认状态且不跨日刷屏。']
+    ]
+  },
+  {
+    id: 'car',
+    num: '08',
+    ls: 'LS-299',
+    lc: 'LC07',
+    group: 'process',
+    title: '汽车保养',
+    paradigm: '依手册定双轨阈值 vs 日常里程顺手补录',
+    role: '管家',
+    roleCls: '',
+    decision: '保留深化',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC07 (时间×里程双轨单工单)',
+    engineDetail: '修正示例误导：明确声明界面数字仅为填写示例，不同车型/机油/电车保养周期差异巨大，须按车辆保养手册实际要求配置；支持未知里程延迟补录。',
+    discover: '管家聊天 / 买了一辆车方案 →「车辆保养检查」',
+    setupRole: '依据本车保养手册填写时间与里程间隔，录入上次保养基线',
+    dailyRole: '上车顺手补记最新表显总里程卡 + 保养完工更新基线卡',
+    subtitle: '明确区分填写示例与真实车况要求：按您爱车手册设定双轨间隔（如 12个月 / 10000km）；人在屋里记不清当前总里程可先留空，上车瞄一眼再补。',
+    omitted: ['车架号与车牌（省略）', '把示例参数当默认标准强推给用户（禁止）'],
+    q6: [
+      ['1. 现实中怎么管？', '看保养手册或上次维保单定下间隔，平时偶尔看一眼总里程表，哪条线先到就去保养一次。'],
+      ['2. 真正需要知道什么？', '上次保养日期与当时总里程、用户按车辆要求设定的时间与里程间隔、最新一次观测总里程（可暂缺）。'],
+      ['3. 哪些可省略或延迟？', '当前表显里程在首次建立时可勾“暂不清楚”，延迟到上车时在日常组件里顺手补记。'],
+      ['4. 怎样配置最自然？', '提供清晰的双轨间隔输入（附手册核对提示）与上次保养基线。'],
+      ['5. 日常怎样顺手使用？', '日常组件一格填最新表显公里数并直观展示双轨剩余量；任一达标只开唯一一张保养单，完工一键重设新基线。'],
+      ['6. 长期变化与不回应？', '里程长期未补标为「待核实（≠0km）」，时间轨独立兜底；总里程随车龄单调递增永不清零。']
+    ]
+  },
+  {
+    id: 'catfood',
+    num: '09',
+    ls: 'LS-249',
+    lc: 'LC06',
+    group: 'process',
+    title: '猫粮库存',
+    paradigm: '管理精度与阈值配置 vs 盘点/收货组件',
+    role: '管家',
+    roleCls: '',
+    decision: '保留深化',
+    engineReady: false,
+    engineBadge: '半就绪 · LC06 支持盘点与在途分离，多精度模式为探索',
+    engineDetail: '完成配置与日常分离：初次配置决定管理精度（估天数/数整袋/称克重）与阈值；日常组件专注「盘点余量、标记在途、拆箱入库」高频三动作。',
+    discover: '管家聊天 / 养了一只猫方案 →「猫粮库存提醒」',
+    setupRole: '选择自己能坚持的管理精度（估天数 / 整袋数 / 千克）与补货阈值',
+    dailyRole: '储粮罐运行组件：随手校准当前余量、记「网购在途」、点「收货入库」',
+    subtitle: '初次配置决定“我想管多细”；日常每次开袋、网购下单、拆快递时在储粮罐运行组件上点一下——严守「下单在途 ≠ 已进粮桶」。',
+    omitted: ['强制每日扣减消耗打卡（省略）', '跨精度虚假自动换算（禁止）'],
+    q6: [
+      ['1. 现实中怎么管？', '平时打开粮桶瞄一眼剩多少，拆最后一袋时赶紧网购，等快递到了拆箱倒进桶里才安心。'],
+      ['2. 真正需要知道什么？', '所选精度单位与补货警戒线（配置态）；最近盘点余量与时间、在途未收货数量（运行态）。'],
+      ['3. 哪些可省略或延迟？', '无需每天填猫咪吃了几克；初始余量不清楚可留待回家看粮桶时在日常组件点一下。'],
+      ['4. 怎样配置最自然？', '三选一挑管理精度 + 设警戒阈值，两步建立。'],
+      ['5. 日常怎样顺手使用？', '储粮罐组件并列「更新现有余量」「记一笔下单在途」「在途到货入库」，状态一目了然。'],
+      ['6. 长期变化与不回应？', '久未盘点自动转「读数陈旧待核实」，绝不扣成负库存；活物口粮低水位提醒不因未回应而静默消失。']
+    ]
+  },
+  {
+    id: 'travel',
+    num: '10',
+    ls: 'LS-108',
+    lc: 'LC09',
+    group: 'collection',
+    title: '旅行准备',
+    paradigm: '行前阶段建立 vs 清单处理与改期平移',
+    role: '秘书',
+    roleCls: 'sec',
+    decision: '保留深化',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC09 (相对事件锚点 + 改期保留已完成)',
+    engineDetail: '初次配置锚定出发时间并挑选需要的行前准备阶段；日常运行组件用于逐项勾选行李准备与一键改签日期平移。',
+    discover: '秘书聊天 →「＋ → 出行前准备」',
+    setupRole: '填行程名、预计出发时刻，勾选或增删需要的行前准备事项',
+    dailyRole: '行前倒数清单卡：分次勾选已完成项，机票改签时一键平移未完节点',
+    subtitle: '建立时挑好你要提醒的行前事项；日常收箱子时随手打勾，万一机票改期推迟，只有没做的事跟着新日期走，已办好的签证稳稳留在历史里。',
+    omitted: ['逐项手填绝对日期（由出发日自动倒推）', '航班座位酒店隐私（省略）'],
+    q6: [
+      ['1. 现实中怎么管？', '提前一周查证件、提前两天收充电器、临出门关水电；改期时没做的事顺延，做完的事不用重来。'],
+      ['2. 真正需要知道什么？', '出发时刻锚点、各准备项的提前偏移量、每项的独立完成时间戳。'],
+      ['3. 哪些可省略或延迟？', '无需手算每一步是几月几号；清单可分多次勾选自动存进度。'],
+      ['4. 怎样配置最自然？', '定下出发日，勾选用得上的倒数胶囊（T-7天 / T-3天 / T-1天）即可。'],
+      ['5. 日常怎样顺手使用？', '在日常清单卡上逐项打勾，或直接改出发日期实时重排剩余提醒。'],
+      ['6. 长期变化与不回应？', '取消行程时关闭未到期提醒，保留已发生的订票采购事实。']
+    ]
+  },
+  {
+    id: 'fridge',
+    num: '11',
+    ls: 'LS-272',
+    lc: 'LC12',
+    group: 'collection',
+    title: '冰箱与常备品临期巡视',
+    paradigm: '合并巡视规则配置 vs 诚实分批登记篮',
+    role: '管家',
+    roleCls: '',
+    decision: '独立新增',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC12 (分批独立身份 + 未知单列 + 单卡合并)',
+    engineDetail: '重要修正：彻底移除“+3天鲜食/+7天冷藏”假保质期快贴！严格区分「包装标注保质期」「个人自定检查日（非保质期结论）」与「未记日期待核」。',
+    discover: '管家聊天 →「＋ → 食品/药箱期限巡视」',
+    setupRole: '设定巡视集合名称、合并巡视间隔天数与临期提前预警天数',
+    dailyRole: '日常入篮与清点板：按包装标注日/自定检查日/未知入篮，单卡合并核销',
+    subtitle: '拒绝把粗略估计伪装成食品安全保质期！买回东西入篮时如实区分「包装标注日」「我自己的查看提醒日（非保质期结论）」与「未记日期」，巡视日合并发一张卡。',
+    omitted: ['伪造保质期的经验天数标签（严禁提供）', '单件物品独立闹钟轰炸（统一合并单卡）'],
+    q6: [
+      ['1. 现实中怎么管？', '盒装牛奶有印刷保质期（周二买的和周六买的不能混成一盒）；散装菜没有标签只想设个日子提醒自己看一眼。'],
+      ['2. 真正需要知道什么？', '合并巡视周期（配置态）；独立批次ID、日期类型（包装标注/自定检查/未知）与日期值（运行态）。'],
+      ['3. 哪些可省略或延迟？', '来不及看包装小字可直接点「未记日期·待核实」，绝不编造假日期，更不代替人判断食物是否变质。'],
+      ['4. 怎样配置最自然？', '初次仅设“每几天合并看一眼、提前几天标出临期”。'],
+      ['5. 日常怎样顺手使用？', '日常组件诚实登记新批次，并在合并清点卡上一键点「用完了」「补填包装日」或「清理归档」。'],
+      ['6. 长期变化与不回应？', '无临期或未知批次时巡视日彻底沉默不发空卡；已用完批次自动退出活跃池。']
+    ]
+  },
+  {
+    id: 'findigest',
+    num: '12',
+    ls: 'LS-334',
+    lc: 'LC11',
+    group: 'collection',
+    title: '未来 30 天财务简报',
+    paradigm: '数据源与范围定制 vs 多币种只读对账简报',
+    role: '管家',
+    roleCls: '',
+    decision: '新增代表母型',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC11 (query_life_engine finances 只读投影)',
+    engineDetail: 'LC11 已在业务层实现按时间窗、分币种汇总应付净额与预计应收，并将金额未知笔数单独列出；产品端定期简报配置入口为此原型探索重点。',
+    discover: '管家 / 财务聊天顶部或「＋ → 定期财务义务简报」',
+    setupRole: '勾选纳入统计的已授权来源、统计窗口（7/30天）、报告形式与发送频率',
+    dailyRole: '多币种只读财务简报卡：分币种看净应付/应收与未知笔数，直达原账单处理',
+    subtitle: '纯报告型预设代表：它自己不产生第二份账单待办，而是按你选定的数据源与统计窗口，定期汇总出一张分币种、明示未知笔数的清爽对账单。',
+    omitted: ['手工重复抄写一遍各张卡账单（直接读取原账期净额）', '不同币种强行按浮动汇率混加（严格分币种独立列示）'],
+    q6: [
+      ['1. 现实中怎么管？', '发工资前想看一眼“未来30天房贷、信用卡、软件订阅一共要出多少钱，还有哪张卡没出账单心里要有数”。'],
+      ['2. 真正需要知道什么？', '获准汇总的数据源范围、统计未来多少天（如30天）、投递周期（如每周一早或每月1日）。'],
+      ['3. 哪些可省略或延迟？', '无需录入任何新金额——直接投影既有信用卡（已扣减部分还款后的净额）与应收应付记录。'],
+      ['4. 怎样配置最自然？', '勾选要纳入的财务来源开关 + 选时间窗口（未来7天/14天/30天）+ 选报告版式。'],
+      ['5. 日常怎样顺手使用？', '收到只读简报卡：CNY 与 USD 分列，未出账的未知笔数醒目单列（绝不当0元漏算！），点明细跳回原卡处理。'],
+      ['6. 长期变化与不回应？', '新增或取消某笔订阅动态反映在下次简报中；简报本身无需“完成打卡”，看完即止零负担。']
+    ]
+  },
+  {
+    id: 'reading',
+    num: '13',
+    ls: 'LS-136',
+    lc: 'LC16 + 扩展',
+    group: 'companion',
+    title: '阅读进度',
+    paradigm: '灵活载体建书(总页非必填) vs 床头书签组件',
+    role: '秘书',
+    roleCls: 'sec',
+    decision: '保留深化',
+    engineReady: false,
+    engineBadge: '半就绪 · LC16 支持页码与时迹分离，无总页/百分比/章节/自由断点需扩展',
+    engineDetail: '重要修正：取消“总页数必填”限制！支持①自由文字断点 ②章节号 ③电子书百分比 ④纸书页码（总页数可留空）；移动书签与记时长移入高频日常组件。',
+    discover: '秘书聊天 / 想做阅读抽屉 →「夹一张新书签」',
+    setupRole: '写书名、选载体进度方式（自由断点 / 章节 / 百分比 / 页码，总页数选填）',
+    dailyRole: '床头书签运行组件：随手挪书签位置、写停笔断点、记一段沉浸时长（支持回读）',
+    subtitle: '看电子书只有百分比、追连载只有章节、读诗集只想记一句停在哪篇——总页数绝非必填！日常用床头书签组件记位置与时长，回翻重读绝不倒扣投入。',
+    omitted: ['强制必填总页数（彻底改为选填/多模式！）', '每日阅读配额打卡（省略）'],
+    q6: [
+      ['1. 现实中怎么管？', '纸书看页码、Kindle看百分比、网文看第几章、散文集只记篇名；睡前读半小时挪一下书签，有时还会往回翻两章重看。'],
+      ['2. 真正需要知道什么？', '作品名、所选进度表达模式（页码/百分比/章节/纯断点文字）、当前位置与一句话断点、累计时迹、当前第几轮阅读。'],
+      ['3. 哪些可省略或延迟？', '总页数完全可留空！不设读完死线。'],
+      ['4. 怎样配置最自然？', '填书名 + 点选四种书签刻度之一即可建立。'],
+      ['5. 日常怎样顺手使用？', '高频书签组件一屏搞定「挪位置 + 改断点随想 + 记阅读分钟数」；读完手动点合书封存，重读单开第2遍。'],
+      ['6. 长期变化与不回应？', '搁置不读零催促；多轮重读各自保留起止时间与笔记，互不覆盖。']
+    ]
+  },
+  {
+    id: 'measure',
+    num: '14',
+    ls: 'LS-037 + LS-034',
+    lc: 'LC19 + 扩展',
+    group: 'companion',
+    title: '自定义测量记录（血压/体重）',
+    paradigm: '多字段结构配置 vs 成组速记与原位更正组件',
+    role: '妈妈',
+    roleCls: 'mom',
+    decision: '新增代表母型',
+    engineReady: false,
+    engineBadge: '半就绪 · LC19 支持单值原位更正与窗口均值，多字段同组原子观测需扩展',
+    engineDetail: 'LC19 已实现保留原单位、缺失日不填0、同日末次/逐条切换及错测原位修订重算均值；同一次测量包含多个关联字段（如收缩压+舒张压+心率）属本轮关键扩展。',
+    discover: '妈妈聊天 / 观察记录 →「新建成组测量卡」',
+    setupRole: '定义成组字段与单位（如收缩压/舒张压/心率）、同日多次统计口径与趋势窗口',
+    dailyRole: '成组数字速记组件：10秒录一组今日读数、看缺失不补0的趋势、原位更正错录历史',
+    subtitle: '量一次血压同时产生高压、低压、心率三个关联数字，绝不能拆成三次孤立记录！日常用速记小面板一键成组录入；手滑输错历史数据时「原位更正」而非加减冲抵。',
+    omitted: ['缺失未测日自动填 0（严禁！缺失日必须留空）', '医疗诊断分级结论（仅做忠实记录与滚动统计）'],
+    q6: [
+      ['1. 现实中怎么管？', '早起绑袖带测一次血压，屏幕同时出高压、低压、脉搏三个数；有时连测两次以第二次为准，偶尔手抖把122输成222需要改过来。'],
+      ['2. 真正需要知道什么？', '字段组定义与单位、同日多笔取值规则（取末次或全部均值）、各次成组观测事实及其修订版本链。'],
+      ['3. 哪些可省略或延迟？', '某几天出门没测直接留空，绝不逼填或补0拉低平均值。'],
+      ['4. 怎样配置最自然？', '选常用成组模板（如血压三项 / 体重体脂）或增删字段单位，选定同日统计口径即可。'],
+      ['5. 日常怎样顺手使用？', '高频速记板三个数字框并排顺手填完一次提交；下方历史行点「更正错录」直接修原记录并重算7日均值。'],
+      ['6. 长期变化与不回应？', '长期未测静默留白；所有更正保留原始录入与修订审计，趋势图真实可信。']
+    ]
+  },
+  {
+    id: 'recall',
+    num: '15',
+    ls: 'LS-152',
+    lc: 'LC14',
+    group: 'companion',
+    title: '历史灵感召回',
+    paradigm: '白名单波段配置 vs 零待办偶遇明信片',
+    role: '秘书',
+    roleCls: 'sec',
+    decision: '保留深化',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC14 (白名单采样 + 冷却回执 + 显式采纳)',
+    engineDetail: '初次配置设定允许读取的聊天白名单（私密日记锁死）、陈酿天数与冷却期；日常收到无待办属性的明信片，显式点击才建梦想。',
+    discover: '秘书聊天 / 未来 →「偶遇旧灵感」',
+    setupRole: '勾选允许采样的聊天空间白名单、最小陈酿天数、偶遇频率与冷却期',
+    dailyRole: '旧时光偶遇明信片：回看原文上下文、一键采纳进「想做」，或轻轻合上',
+    subtitle: '配置一次安全白名单与陈酿年份；日常每隔一阵子在聊天里偶遇一张泛黄明信片——没有复选框、没有未办红点，空池时安静不凑数。',
+    omitted: ['完成状态与截止日（纯偶遇非事务）', '私密日记与信箱读取（物理锁死排除）'],
+    q6: [
+      ['1. 现实中怎么管？', '以前随手记的点子沉在聊天底，偶尔翻到很惊喜，但不想私密日记被乱翻，也不想被当成任务催办。'],
+      ['2. 真正需要知道什么？', '白名单房间ID列表、最小陈酿天数、单条冷却天数、投递间隔。'],
+      ['3. 哪些可省略或延迟？', '无需预先给旧文字打标签才能用。'],
+      ['4. 怎样配置最自然？', '点亮白名单房间筹码 + 选陈酿时间（半年/一年前）与偶遇节奏。'],
+      ['5. 日常怎样顺手使用？', '明信片式呈现：有感触就点「采纳为新梦想」，没空看一眼划走即入90天冷却。'],
+      ['6. 长期变化与不回应？', 'C 级纯柔性偶遇：不回应零积压；合格池为空时彻底静默。']
+    ]
+  },
+  {
+    id: 'mom',
+    num: '16',
+    ls: 'LS-046',
+    lc: 'LC13',
+    group: 'companion',
+    title: '联系妈妈',
+    paradigm: '牵挂跨度配置 vs 免审问顺手补记卡',
+    role: '妈妈',
+    roleCls: 'mom',
+    decision: '独立新增',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC13 (缺席感知 + 未接通区分 + 冷却保护)',
+    engineDetail: '反绩效人际关怀代表：手帐无记录 ≠ 现实没联系，未接通 ≠ 已联系上；严禁展示完成率，支持日常顺手补记。',
+    discover: '妈妈聊天 / 未来「和重要的人」 →「保持联系轻拍」',
+    setupRole: '选牵挂的人、无记录轻拍跨度（如14天）、周末柔光时段与冷却间隔',
+    dailyRole: '日常联系快记与轻询回应卡：记通话/见面、顺手补记前几天聊过、记未接通',
+    subtitle: '亲情不计完成率。配置好舒适的牵挂跨度；平时通了电话或前两天微信聊过了，在日常卡片上顺手点一下就好，没接通也会如实区分。',
+    omitted: ['通讯录与通话记录权限（零索取）', '打卡连胜与完成率指标（严禁）'],
+    q6: [
+      ['1. 现实中怎么管？', '忙起来怕两三周忘了给家里打电话；有时微信聊过了没记进手帐，有时拨过去没接通得改天再打。'],
+      ['2. 真正需要知道什么？', '人物称呼、提醒跨度、冷却期、最近一次有效联系日（排除未接通）。'],
+      ['3. 哪些可省略或延迟？', '绝不索取系统通话权限；随记随算。'],
+      ['4. 怎样配置最自然？', '选称呼 + 点选想念跨度（10/14/30天）与周末傍晚时段。'],
+      ['5. 日常怎样顺手使用？', '日常一键记「刚聊过」或回应轻拍「前几天聊过了（补记）」「刚打未接通」。'],
+      ['6. 长期变化与不回应？', '不回应自动进入冷却期绝不连催；回家同住时一键暂停一月。']
+    ]
+  },
+  {
+    id: 'lend',
+    num: '17',
+    ls: 'LS-279',
+    lc: 'LC04 扩展',
+    group: 'protocol',
+    title: '借出物品',
+    paradigm: '默认跟进偏好(配置) vs 借物凭条(日常建单)',
+    role: '管家',
+    roleCls: '',
+    decision: '重构配置/运行分离',
+    engineReady: false,
+    engineBadge: '原型探索 · 需扩展借物凭条建单、无期备忘与分批归还核销',
+    engineDetail: '采纳审阅意见理清性质：初次配置仅设借物簿默认跟进偏好；「借物凭条」归位为日常发生借出时的具体生活事实与跟进事务创建界面！',
+    discover: '管家聊天工具栏 →「记一笔借出/等待」',
+    setupRole: '仅设定借物簿默认跟进偏好（未约日期时默认隔多久私下问我，或默认仅备忘）',
+    dailyRole: '借物凭条创建与核销组件：随时填一张新借单，对在借物品记「问过了 / 分批收回」',
+    subtitle: '借物凭条不是长期规则配置，而是每次把东西借给朋友时随手开的一张单据！初次配置只定你的默认分寸偏好，日常开单5秒完成，未约期绝不标逾期。',
+    omitted: ['把单次借物人名写死在长期规则里（已拆分为日常凭条建单！）', '未约期时的假截止日（省略）'],
+    q6: [
+      ['1. 现实中怎么管？', '今年借给林澄镜头、下月借给阿泽露营灯——每次是一笔独立借出事实，习惯的分寸（比如熟人默认每两周提醒自己顺口问问）则是个人偏好。'],
+      ['2. 真正需要知道什么？', '默认跟进偏好（配置态）；每张借物凭条的物品、数量、借用人、本单分寸及已归还数量（运行态）。'],
+      ['3. 哪些可省略或延迟？', '没说归还日就免填日期，绝不标红“逾期”。'],
+      ['4. 怎样配置最自然？', '初次只选默认偏好（顺口问间隔 vs 仅留底）；平时借东西直接填一句话凭条。'],
+      ['5. 日常怎样顺手使用？', '在日常借物簿快速新增一笔凭条，对现有凭条一键点「先还了1件（留尾数）」或「全部收回结案」。'],
+      ['6. 长期变化与不回应？', '「仅留底」永远安静备查；分批未还清前保持开放，全部收回自动归档。']
+    ]
+  },
+  {
+    id: 'pc',
+    num: '18',
+    ls: 'LS-370',
+    lc: 'LC17',
+    group: 'protocol',
+    title: '更换主力电脑',
+    paradigm: '继承清单选择 vs 一次性角色交接执行',
+    role: '管家',
+    roleCls: '',
+    decision: '保留深化（04维护态代表）',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC17 (replace_life_role 角色接替与历史隔离)',
+    engineDetail: '明确归位：换电脑不是天天点的日常小组件，而是长期使用后进入「04 维护阶段」的一次性角色交接操作——新机接管角色规则，旧机封存历史与未结售后。',
+    discover: '管家聊天 / 设备档案详情 →「更换设备 / 移交角色」',
+    setupRole: '核对绑定在「主力电脑」角色上的既有规则，勾选哪些随角色过户给新机',
+    dailyRole: '一次性交接确认台（04维护态操作）：录入新机信息并原子完成角色切换，之后按新机日常运行',
+    subtitle: '这是典型的「04 维护演进」场景：几年才换一次主力电脑，左边看清旧机原地封存的维修史与未结售后，右边勾选要带去新机的备份习惯，一次交接干净利落。',
+    omitted: ['手工逐条删旧规则再建新规则（由角色指针切换一次完成）'],
+    q6: [
+      ['1. 现实中怎么管？', '五年换一台新电脑，想把每周冷备份的好习惯带过去，但旧电脑正在走的屏幕寄修工单和过往保修记录得留在旧机名下。'],
+      ['2. 真正需要知道什么？', '原设备ID、新设备名称与新保修日、「主力电脑」角色指针、勾选继承的规则列表及新起点。'],
+      ['3. 哪些可省略或延迟？', '新机保修期不清楚可留空；旧机全部历史时迹自动留存原处无需手动处理。'],
+      ['4. 怎样配置最自然？', '列出原机上的规则清单供打勾选择要带走哪几条。'],
+      ['5. 交接时怎样顺手操作？', '左右对照新旧设备影响范围，点一次「执行换机交接」即完成切换，后续备份自动指向新机。'],
+      ['6. 长期变化与不回应？', '旧机未结售后继续跟进至结案记入旧机；多年后查历史依然账目分明。']
+    ]
+  },
+  {
+    id: 'away',
+    num: '19',
+    ls: 'LS-416 + LS-391',
+    lc: 'LC18',
+    group: 'protocol',
+    title: '离家 / 旅行生活模式',
+    paradigm: '三车道临时覆盖配置 vs 旅途变更保留验证',
+    role: '管家',
+    roleCls: '',
+    decision: '独立新增',
+    engineReady: true,
+    engineBadge: '引擎已就绪 · LC18 (临时覆盖层 + 退场不回滚主动修改、不追发积压)',
+    engineDetail: '重要修正：废除“保存出发前快照并在返程覆盖恢复”的错误设计！离家模式仅是临时覆盖层（Overlay）：返程只解除该临时覆盖，旅途中用户主动修改的规则100%保留！',
+    discover: '管家聊天 / 旅行准备联动 →「开启离家生活模式」',
+    setupRole: '将日常规则分入「🔇临时静默覆盖」「🤝需确认照护交接」「🔔刚性穿透」三车道',
+    dailyRole: '模式运行控制条：设置本次离家起止日、确认猫咪托付人、随时伸缩返程日或提前回家',
+    subtitle: '离家不是给软件拍快照回滚！它只是一层临时免扰覆盖：家务暂静默（回家不补发）、猫咪确认托付、账单照常穿透；旅途中你主动改过的任何规则，回家解除模式后完好保留。',
+    omitted: ['逐个聊天手动关开关再凭记忆重开（由临时覆盖层统一托管）'],
+    q6: [
+      ['1. 现实中怎么管？', '出门十天希望家里擦地倒垃圾别烦我，猫已托付朋友，信用卡别耽误；且旅途中如果我顺手把某张卡提醒改到了提前5天，回家绝不能给我退回去！'],
+      ['2. 真正需要知道什么？', '临时模式起止区间、各规则在本次模式下的覆盖动作（静默/交接/放行）、照护交接确认状态。'],
+      ['3. 哪些可省略或延迟？', '完全不触碰、不覆盖底层规则自身的参数定义！'],
+      ['4. 怎样配置最自然？', '在三车道面板点选规则归属，活物照护项显式确认托付人。'],
+      ['5. 日常与旅途中怎样操作？', '一键启用本次离家日期；旅途中可照常修改任何规则，可提前回家或延期。'],
+      ['6. 长期变化与返程恢复？', '返程时仅移除临时覆盖层：旅途中主动改动的规则永久保留，期间被压制的日常家务翻篇不补发刷屏！']
+    ]
+  }
+];
+
+window.LAB_EXCLUDED = [
+  {
+    ls: 'LS-071 等一次性时间场景',
+    lc: 'LC01',
+    title: '取快递 / 赴约 / 接人（一次性定时）',
+    reason: '属 Standard 免费基础能力：聊天「＋ → 提醒我」填一句话和时刻即可，无需包装成复杂预设配置。'
+  }
+];
+
+window.LAB_SYSTEM_MAINTENANCE = [
+  { ls: 'LS-425', p: 'P06', title: '长期无回应「按事务性质分级」处理（核心修正）', desc: '严禁一刀切静默！A级重要义务（信用卡/房贷/证件/活物）绝不因未回应而降频或消失；B级弹性维护（擦窗/换床单）保留运行并轻问是否调宽周期；C级柔性偶遇（灵感/问候）自然冷却翻篇。', action: '重要义务永不静默丢失 · 弹性家务温和询问' },
+  { ls: 'LS-424', p: 'P01', title: '半年度委托盘点', desc: '每半年将启用中的主动服务列一张轻清单，供用户自主停用过时规则，系统绝不擅自替用户关停。', action: '生成只读盘点卡，由用户自主决定去留' },
+  { ls: 'LS-426', p: 'P02', title: '暂停到期轻询检查', desc: '手动设了「暂停一月」的规则到期时，先轻问是否恢复或继续延长暂停。', action: '到期轻询恢复，拒绝突袭开火' },
+  { ls: 'LS-427', p: 'P05', title: '基准数据陈旧转待核', desc: '里程或库存长期未核实时置为「待核实（未知≠0）」，绝不用过期基数硬算假警报或扣成负数。', action: '诚实标为待核实，停止失真推算' },
+  { ls: 'LS-428', p: 'P01', title: '依赖隐藏或归档安全挂起', desc: '关联抽屉归档或聊天隐藏时原地挂起待重指派，绝不擅自改投其他聊天泄露隐私。', action: '原地安全挂起 · 严禁串聊天投递' },
+  { ls: 'LS-429', p: 'P08', title: '系统通知能力诚实披露', desc: '明确区分「站内聊天已送达」与「系统级锁屏通知额度状态」，不作虚假后台必达承诺。', action: '站内可靠入账 · 系统额度如实提示' },
+  { ls: 'LS-430', p: 'P08', title: '局域网多端单权威去重', desc: '手机主本与扫码电脑连接时，仅在手机权威端调度一次，双端零重复消息。', action: '权威端唯一执行' },
+  { ls: 'LS-431', p: 'P08', title: '旧备份恢复防洪峰与义务保留', desc: '恢复旧备份时，过期普通日常提醒静默归档不刷屏，但未结清的重要账单与借物完整保留呈现。', action: '日常免刷屏 · 重要未结义务不丢' },
+  { ls: 'LS-432', p: 'P09', title: '同周期多条件幂等拦截', desc: '如保养时间与里程先后达标、或跨入口重复确认完成时，按业务周期键合并为唯一事实。', action: '同一生活事实零重复存储' }
+];
+
+
+// === instruments-a.js ===
+/* 场景 01–10：Stage 02 初次配置(1次) 与 Stage 03 日常运行组件(高频) 分离实现 */
+(function () {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  window.LAB_HELPERS = {
+    esc,
+    addDays(isoDate, days) {
+      const ms = Date.parse(isoDate + 'T00:00:00Z') + days * 86400000;
+      return new Date(ms).toISOString().slice(0, 10);
+    }
+  };
+  const H = window.LAB_HELPERS;
+
+  window.INIT_STATES_A = {
+    /* 01 更换床单（10秒极简对照组） */
+    bedsheet: () => ({
+      intervalDays: 14,
+      startMode: 'first_remind', // first_remind | known_last | wait_first_do
+      firstRemindDate: '2026-12-12',
+      lastDoneDate: null,
+      nextRemindDate: '2026-12-12',
+      prevSnapshot: null,
+      myTraceMin: 0,
+      nowDate: '2026-12-07'
+    }),
+
+    /* 02 家庭清洁（破除首次启动死锁） */
+    clean: () => ({
+      nowDate: '2026-12-07',
+      unknownStartMode: 'first_remind', // first_remind | known_last | passive_wait
+      defaultFirstDate: '2026-12-12',
+      sharedTraceMinutes: 0,
+      rooms: [
+        { id: 'kitchen', icon: '🍳', name: '厨房灶台', days: 7, on: true, lastDone: '2026-11-30', firstRemind: null },
+        { id: 'bath', icon: '🚿', name: '卫生间', days: 7, on: true, lastDone: '2026-12-02', firstRemind: null },
+        { id: 'balcony', icon: '🌿', name: '阳台纱窗地漏', days: 30, on: true, lastDone: null, firstRemind: '2026-12-12' },
+        { id: 'filter', icon: '❄️', name: '空调滤网', days: 60, on: false, lastDone: null, firstRemind: '2026-12-12' }
+      ]
+    }),
+
+    /* 03 信用卡还款（不擅自推算短月付款死线，允许单期核实修正） */
+    cc: () => ({
+      cardName: '招行生活卡',
+      refBillDay: 10,
+      refDueDay: 30,
+      remindAdvance: 3,
+      nowDate: '2027-02-10',
+      activeCycleId: '2027-02',
+      cycles: [
+        { id: '2027-01', label: '2027年1月账期', actualDue: '2027-01-30', dueVerified: true, amount: 3600, paid: 2000, status: 'open' },
+        { id: '2027-02', label: '2027年2月账期（短月）', actualDue: '2027-02-28', dueVerified: false, amount: null, paid: 0, status: 'open' }
+      ],
+      unansweredRounds: 0
+    }),
+
+    /* 04 轮班工作 */
+    shift: () => ({
+      activeBrush: 'D',
+      templates: {
+        D: { code: 'D', name: '早班', from: '08:00', to: '16:00', cross: false, cls: 'shift-badge-d' },
+        E: { code: 'E', name: '中班', from: '14:00', to: '22:00', cross: false, cls: 'shift-badge-e' },
+        N: { code: 'N', name: '夜班', from: '22:00', to: '06:00', cross: true, cls: 'shift-badge-n' },
+        O: { code: 'O', name: '休息', from: '', to: '', cross: false, cls: 'shift-badge-off' }
+      },
+      cycle: ['D', 'D', 'N', 'N', 'O', 'O'],
+      todayIndex: 0,
+      anchorMode: 'planned_end',
+      swaps: { '2026-12-10': 'O' },
+      nowDate: '2026-12-07',
+      actualOffLogged: false
+    }),
+
+    /* 05 按既定计划服药（允许记录已确定药名与既定剂量备忘，禁止系统推断调整） */
+    meds: () => ({
+      medName: '阿莫西林胶囊',
+      prescribedDose: '医嘱既定：每次 2 粒（0.5g），餐后温水',
+      durationMode: '7d',
+      startDate: '2026-12-07',
+      slots: [
+        { id: 'morn', label: '晨间餐后', time: '08:30', on: true },
+        { id: 'noon', label: '午间餐后', time: '12:30', on: false },
+        { id: 'eve', label: '晚间餐后', time: '19:30', on: true },
+        { id: 'bed', label: '睡前时段', time: '22:00', on: false }
+      ],
+      nowDate: '2026-12-07',
+      records: { '2026-12-07|morn': 'confirmed' }
+    }),
+
+    /* 06 寻找空闲时段（时间窗口 + 冲突避让 + 机会发现） */
+    freeslot: () => ({
+      activityName: '水彩写生 / 练琴',
+      windowPref: 'weeknight', // weeknight | weekend_pm | both
+      minMinutes: 90,
+      avoidShift: true,
+      avoidAppt: true,
+      nowDate: '2026-12-07',
+      candidates: [
+        { day: '12-08 周二晚', span: '19:00–22:00', freeMin: 40, conflict: '19:30 牙科复诊预约', ok: false },
+        { day: '12-09 周三晚', span: '19:00–22:00', freeMin: 0, conflict: '22:00 夜班出门准备', ok: false },
+        { day: '12-10 周四晚', span: '19:30–22:00', freeMin: 150, conflict: null, ok: true }
+      ],
+      acceptedSlot: null
+    }),
+
+    /* 07 洗衣服（配置仅选常用档位 vs 日常一键启动旋钮） */
+    laundry: () => ({
+      presets: [
+        { id: 'quick', name: '快洗轻柔', min: 20, enabled: true },
+        { id: 'std', name: '标准混洗', min: 45, enabled: true },
+        { id: 'bed', name: '床品高温', min: 90, enabled: false },
+        { id: 'dry', name: '洗烘一体', min: 150, enabled: true }
+      ],
+      recordPrepTrace: true,
+      activePresetId: 'std',
+      phase: 'idle', // idle | spinning | waiting_confirm | done
+      focusTaskRunning: false,
+      performer: null,
+      personalTraceMin: 0,
+      nowDate: '2026-12-07'
+    }),
+
+    /* 08 汽车保养（明确标注示例参数非通用标准，依手册配置） */
+    car: () => ({
+      carName: '我的代步车',
+      specPreset: 'synthetic', // mineral_ex | synthetic | ev_check
+      lastDate: '2026-04-15',
+      lastKm: 22000,
+      intervalMonths: 12,
+      intervalKm: 10000,
+      combineMode: 'any',
+      knowCurrentKm: false,
+      currentKm: 29600,
+      nowDate: '2026-12-07',
+      openTicket: false,
+      serviceCount: 1
+    }),
+
+    /* 09 猫粮库存（配置精度与阈值 vs 日常盘点/收货组件） */
+    catfood: () => ({
+      petName: '糯米',
+      fidelity: 'bag', // rough | bag | weight
+      threshold: 1,
+      level: 1.5,
+      unknownNow: false,
+      inTransit: 0,
+      freshnessDaysLeft: 28,
+      nowDate: '2026-12-07'
+    }),
+
+    /* 10 旅行准备 */
+    travel: () => ({
+      tripName: '京都冬日看雪',
+      departDate: '2026-12-20',
+      departTime: '09:30',
+      nowDate: '2026-12-12',
+      canceled: false,
+      items: [
+        { id: 't1', title: '核对护照与签证页', leadDays: 7, on: true, doneAt: '2026-12-11' },
+        { id: 't2', title: '确认交通卡与住宿单', leadDays: 3, on: true, doneAt: null },
+        { id: 't3', title: '装充电器与转换插头', leadDays: 1, on: true, doneAt: null },
+        { id: 't4', title: '拔电源、关水气门窗', leadDays: 0, on: true, doneAt: null }
+      ]
+    })
+  };
+
+  window.CONTRACTS_A = {
+    bedsheet(s) {
+      const startTxt = s.startMode === 'first_remind'
+        ? `在 <b>${s.firstRemindDate}</b> 发出第一次提醒（不伪造历史完成）`
+        : s.startMode === 'known_last'
+        ? `依据已知上次更换日 ${s.lastDoneDate || '2026-11-28'} 推算首次提醒`
+        : '暂不排首次日期，等哪天顺手换完点一次后起算';
+      return `${startTxt}；之后每次确认实际换好，自动往后推 <b>${s.intervalDays} 天</b>。全程 2 次点击即可设完。`;
+    },
+    clean(s) {
+      const onRooms = s.rooms.filter((r) => r.on);
+      const noHist = onRooms.filter((r) => !r.lastDone);
+      const bootTxt = s.unknownStartMode === 'first_remind'
+        ? `指定在 <b>${s.defaultFirstDate}</b> 发出第一次提醒（破除遗忘死锁！）`
+        : '可选顺手做完第一次后再起算';
+      return `已纳入 <b>${onRooms.length} 个空间</b>按实际完成重算；其中 ${noHist.length} 个无历史记录空间采用「${bootTxt}」，绝不编造假上次日期。`;
+    },
+    cc(s) {
+      return `<strong>「${esc(s.cardName)}」</strong>参考出账日 <b>${s.refBillDay} 日</b>、参考还款日 <b>${s.refDueDay} 日</b>。<b>系统绝不擅自把短月推算结果当作银行实际付款期限</b>——每期出账后可在右侧账单卡核实/修正本期真实截止日与应还金额。属 A 级重要义务，未回应绝不静默消失。`;
+    },
+    shift(s) {
+      const seq = s.cycle.map((k) => s.templates[k].name).join('-');
+      return `母循环定为 <strong>「${seq}」</strong>（${s.cycle.length}天一轮），提醒锚定 <b>${s.anchorMode === 'actual_off' ? '手动实际收工后（未按不瞎猜）' : '计划下班后'}</b>；日常临时换班在右侧排班条贴单日贴纸，不改动母循环。`;
+    },
+    meds(s) {
+      const slots = s.slots.filter((x) => x.on).map((x) => `${x.label}(${x.time})`).join('、');
+      return `执行你既定的<strong>「${esc(s.medName || '服药计划')}」</strong>（备忘原文：${esc(s.prescribedDose || '未填')}），每日于 <b>${slots || '未选时段'}</b> 独立提醒。仅原样展示你的医嘱备忘，严禁系统自行推算剂量或建议补服。`;
+    },
+    freeslot(s) {
+      return `在 <b>${s.windowPref === 'weeknight' ? '工作日晚间' : s.windowPref === 'weekend_pm' ? '周末下午' : '工作日晚+周末下午'}</b> 寻找连续 ≥ <b>${s.minMinutes} 分钟</b>且避开已知排班与预约的整块空档，为你提议「${esc(s.activityName)}」机会，绝不强制排成死板待办。`;
+    },
+    laundry(s) {
+      const en = s.presets.filter((p) => p.enabled).map((p) => `${p.name}(${p.min}′)`).join(' / ');
+      return `已在聊天快捷栏配置 <b>${en}</b> 档位按钮。日常每次洗衣只需在右侧点一下档位即启动被动等待倒计时，停机后由人确认晾晒完结。`;
+    },
+    car(s) {
+      return `按您根据车辆手册设定的 <b>${s.intervalMonths} 个月</b> 或 <b>+${Number(s.intervalKm).toLocaleString()} km</b>（${s.combineMode === 'any' ? '先到为准' : '两项都到'}）监测，同周期只开唯一一张保养单；${s.knowCurrentKm ? `当前已录 ${s.currentKm} km` : '当前里程暂留空，待日常上车顺手补记'}。`;
+    },
+    catfood(s) {
+      const u = { rough: '天预估余量', bag: '袋整装', weight: 'kg净重' }[s.fidelity];
+      return `配置为按<strong>「${u}」</strong>管理，低于或等于 <b>${s.threshold}</b> 时预警补货；日常盘点、下单在途与拆箱入库均在右侧高频储粮罐组件顺手操作。`;
+    },
+    travel(s) {
+      const en = s.items.filter((i) => i.on).length;
+      return `锚定 <b>${s.departDate} ${s.departTime}</b> 出发，启用 ${en} 个倒数准备节点；日常勾选进度与机票改期平移均在右侧清单组件完成。`;
+    }
+  };
+
+  /* ==================== STAGE 02: 初次配置（1 次） ==================== */
+  window.RENDER_SETUP_A = {
+    bedsheet(s) {
+      return `
+        <div style="padding:12px;background:var(--desk-paper);border-radius:11px;border:1px solid var(--rule-hairline)">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:7px">① 每次实际换好后，隔多久再提醒？</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+            ${[7, 14, 21, 30].map((d) => `<button type="button" class="btn sm ${s.intervalDays === d ? 'primary' : ''}" data-act="bs-days" data-val="${d}">${d} 天${d === 14 ? '（常用）' : ''}</button>`).join('')}
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:7px">② 第一次怎么开始？（破除“忘了换所以永不开始”的死锁）</div>
+          <div style="display:grid;gap:6px">
+            ${[
+              ['first_remind', `📅 指定第一次提醒日（推荐）：${s.firstRemindDate} 周六喊我换`],
+              ['known_last', '📝 我记得上次哪天换的（按上次日期推算）'],
+              ['wait_first_do', '🍃 暂不排首次日期（等哪天顺手换完点一次再起算）']
+            ].map(([k, lbl]) => `
+              <button type="button" class="btn sm ${s.startMode === k ? 'soft' : ''}" style="justify-content:flex-start;text-align:left" data-act="bs-startmode" data-val="${k}">${lbl}</button>
+            `).join('')}
+          </div>
+          ${s.startMode === 'first_remind' ? `
+            <div style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12.5px">
+              <span>首次提醒日：</span>
+              <input type="date" class="clean-input mono" value="${s.firstRemindDate}" data-bind="firstRemindDate">
+            </div>
+          ` : s.startMode === 'known_last' ? `
+            <div style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12.5px">
+              <span>上次更换日：</span>
+              <input type="date" class="clean-input mono" value="${s.lastDoneDate || '2026-11-28'}" data-bind="lastDoneDate">
+            </div>
+          ` : ''}
+        </div>
+      `;
+    },
+
+    clean(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px">① 点选要纳入管理的区域与完成后间隔：</div>
+        <div class="floorplan-grid">
+          ${s.rooms.map((r, idx) => `
+            <div class="room-tile ${r.on ? 'on' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <button type="button" style="border:0;background:none;padding:0;font-weight:700;font-size:12.8px;text-align:left" data-act="clean-toggle" data-val="${idx}">${r.icon} ${esc(r.name)}</button>
+                <span class="mono" style="font-size:10.5px;color:${r.on ? 'var(--olive-trust)' : 'var(--ink-muted)'}">${r.on ? '纳入' : '不管'}</span>
+              </div>
+              ${r.on ? `
+                <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+                  ${[7, 14, 30, 60].map((d) => `<button type="button" class="btn sm ${r.days === d ? 'soft' : ''}" style="padding:2px 6px;min-height:24px;font-size:11px" data-act="clean-days" data-val="${idx}:${d}">${d}天</button>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="margin-top:11px;padding:10px 12px;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:10px">
+          <div style="font-size:12px;font-weight:700;color:var(--amber-craft);margin-bottom:6px">② 对「阳台」这类记不清上次打扫日的区域，怎样启动第一次？</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm ${s.unknownStartMode === 'first_remind' ? 'primary' : ''}" data-act="clean-boot" data-val="first_remind">📅 指定首次提醒日 (${s.defaultFirstDate}) · 防遗忘死锁</button>
+            <button type="button" class="btn sm ${s.unknownStartMode === 'passive_wait' ? 'amber' : ''}" data-act="clean-boot" data-val="passive_wait">🍃 暂不排期，顺手做完再激活（可选）</button>
+          </div>
+        </div>
+      `;
+    },
+
+    cc(s) {
+      return `
+        <div class="cc-ledger">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <input class="clean-input" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);font-weight:700;width:160px" data-bind="cardName" value="${esc(s.cardName)}" aria-label="卡片名称">
+            <span style="font-size:11.5px;opacity:.85">初次建立免填金额</span>
+          </div>
+          <div class="cc-sliders">
+            <label class="cc-slider-box">
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>参考出账日</span><b class="mono">${s.refBillDay} 日</b></div>
+              <input type="range" min="1" max="31" value="${s.refBillDay}" data-range="refBillDay">
+            </label>
+            <label class="cc-slider-box">
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>参考还款日</span><b class="mono">${s.refDueDay} 日</b></div>
+              <input type="range" min="1" max="31" value="${s.refDueDay}" data-range="refDueDay">
+            </label>
+          </div>
+        </div>
+        <div style="padding:9px 11px;background:var(--slate-soft);border:1px solid var(--slate-border);border-radius:9px;font-size:12px;color:var(--slate-honest)">
+          <strong>⚠ 账期诚实原则：</strong>若参考日设在 29–31 日或遇节假日，各家银行真实还款截止日规则不同（可能顺延至月初或提前至月末）。<b>软件绝不擅自推算冒充实际付款死线</b>，请在右侧当期账单组件中核实修正实际截止日。
+        </div>
+      `;
+    },
+
+    shift(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">① 选择印章点击循环格，拼出你的基本倒班规律（只配1次）：</div>
+        <div class="shift-palette">
+          ${Object.values(s.templates).map((t) => `
+            <button type="button" class="shift-stamp ${t.cls} ${s.activeBrush === t.code ? 'active' : ''}" data-act="shift-brush" data-val="${t.code}">
+              ● ${esc(t.name)} ${t.from ? `<small class="mono">${t.from}-${t.to}${t.cross ? '+1' : ''}</small>` : ''}
+            </button>
+          `).join('')}
+        </div>
+        <div class="shift-cycle-slots">
+          ${s.cycle.map((code, i) => `
+            <button type="button" class="shift-slot-cell ${s.templates[code].cls} ${i === s.todayIndex ? 'today-ring' : ''}" data-act="shift-paint" data-val="${i}">
+              <div class="mono" style="font-size:10px">D${i + 1}</div>
+              <div style="font-weight:700;font-size:13px">${esc(s.templates[code].name)}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm ${s.anchorMode === 'planned_end' ? 'soft' : ''}" data-act="shift-anchor" data-val="planned_end">按计划下班 +30m</button>
+          <button type="button" class="btn sm ${s.anchorMode === 'actual_off' ? 'soft' : ''}" data-act="shift-anchor" data-val="actual_off">按手动「实际收工」+30m</button>
+        </div>
+      `;
+    },
+
+    meds(s) {
+      return `
+        <div style="display:grid;gap:8px;margin-bottom:10px">
+          <label style="font-size:12px;color:var(--ink-secondary)">
+            已确定的药品名称（选填，按既有医嘱如实记录）：
+            <input class="clean-input" style="width:100%;font-weight:700;margin-top:3px" data-bind="medName" value="${esc(s.medName)}" placeholder="如：阿莫西林 / 维生素D">
+          </label>
+          <label style="font-size:12px;color:var(--ink-secondary)">
+            既定剂量与医嘱备忘（选填原样展示，系统绝不自行计算或调整）：
+            <input class="clean-input" style="width:100%;margin-top:3px" data-bind="prescribedDose" value="${esc(s.prescribedDose)}" placeholder="如：每次 2 粒，饭后温水">
+          </label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+          <span style="font-size:12px;color:var(--ink-secondary)">开启每日提醒槽位：</span>
+          <div style="display:flex;gap:5px">
+            ${[['7d', '7天计划'], ['14d', '14天'], ['ongoing', '长期']].map(([k, l]) => `<button type="button" class="btn sm ${s.durationMode === k ? 'soft' : ''}" data-act="meds-dur" data-val="${k}">${l}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="pillbox-compartments">
+          ${s.slots.map((sl, i) => `
+            <div class="pill-slot ${sl.on ? 'enabled' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+                <button type="button" style="border:0;background:none;padding:0;font-weight:700;font-size:12.5px" data-act="meds-toggle-slot" data-val="${i}">${sl.on ? '●' : '○'} ${esc(sl.label)}</button>
+                ${sl.on ? `<input type="time" class="clean-input mono" style="padding:2px 5px;min-height:28px;font-size:12px" value="${sl.time}" data-slot-time="${i}">` : `<small style="color:var(--ink-muted)">关闭</small>`}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    freeslot(s) {
+      return `
+        <div style="display:grid;gap:10px">
+          <label style="font-size:12px;color:var(--ink-secondary)">
+            想为哪件事寻找整块空闲时间？
+            <input class="clean-input" style="width:100%;font-weight:700;margin-top:3px" data-bind="activityName" value="${esc(s.activityName)}">
+          </label>
+          <div>
+            <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:5px">偏好寻找的时段窗口：</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${[['weeknight', '工作日晚 19:00–22:00'], ['weekend_pm', '周末下午 14:00–18:00'], ['both', '两者皆可']].map(([k, l]) => `<button type="button" class="btn sm ${s.windowPref === k ? 'soft' : ''}" data-act="fs-win" data-val="${k}">${l}</button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:5px">至少需要连续多久才值得动工？</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${[60, 90, 120].map((m) => `<button type="button" class="btn sm ${s.minMinutes === m ? 'primary' : ''}" data-act="fs-min" data-val="${m}">≥ ${m} 分钟</button>`).join('')}
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-secondary);display:flex;gap:12px;flex-wrap:wrap">
+            <label><input type="checkbox" ${s.avoidShift ? 'checked' : ''} data-act="fs-avoid-shift"> 自动避开已知轮班</label>
+            <label><input type="checkbox" ${s.avoidAppt ? 'checked' : ''} data-act="fs-avoid-appt"> 自动避开已记预约</label>
+          </div>
+        </div>
+      `;
+    },
+
+    laundry(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px">
+          <strong>这是只设 1 次的配置页：</strong>勾选自家洗衣机常用的档位时长，它们会出现在右侧的日常快捷旋钮盘上（这里不放启动键）：
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px">
+          ${s.presets.map((p, idx) => `
+            <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid ${p.enabled ? 'var(--olive-trust)' : 'var(--rule-hairline)'};background:${p.enabled ? 'var(--olive-soft)' : '#fff'};border-radius:9px;cursor:pointer;font-size:12.5px">
+              <span><strong>${esc(p.name)}</strong> (<span class="mono">${p.min}′</span>)</span>
+              <input type="checkbox" ${p.enabled ? 'checked' : ''} data-act="laundry-cfg-preset" data-val="${idx}" style="accent-color:var(--olive-trust)">
+            </label>
+          `).join('')}
+        </div>
+        <label style="display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;color:var(--ink-secondary);cursor:pointer">
+          <input type="checkbox" ${s.recordPrepTrace ? 'checked' : ''} data-act="laundry-toggle-trace" style="accent-color:var(--olive-trust)">
+          本人确认晾晒时，顺手记 5 分钟主动家务时迹（机器等待时长绝不混入）
+        </label>
+      `;
+    },
+
+    car(s) {
+      return `
+        <div style="padding:8px 11px;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;font-size:12px;color:var(--amber-craft);margin-bottom:10px">
+          <strong>📋 请依车辆保养手册配置：</strong>下方数字仅为常见填写示例（非通用标准），不同机油、混动或纯电车型的维护要求差异很大，请按您的维保手册填写：
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-size:11.5px;color:var(--ink-muted);align-self:center">快速填入示例：</span>
+          <button type="button" class="btn sm ${s.specPreset === 'synthetic' ? 'soft' : ''}" data-act="car-spec" data-val="synthetic">示例A：12个月 / 10,000km</button>
+          <button type="button" class="btn sm ${s.specPreset === 'mineral_ex' ? 'soft' : ''}" data-act="car-spec" data-val="mineral_ex">示例B：6个月 / 5,000km</button>
+          <button type="button" class="btn sm ${s.specPreset === 'ev_check' ? 'soft' : ''}" data-act="car-spec" data-val="ev_check">示例C：12个月 / 20,000km</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12px">
+          <label>保养间隔（月）：<input type="number" class="clean-input mono" style="width:100%;margin-top:3px" data-num="intervalMonths" value="${s.intervalMonths}"></label>
+          <label>保养间隔（km）：<input type="number" class="clean-input mono" style="width:100%;margin-top:3px" step="1000" data-num="intervalKm" value="${s.intervalKm}"></label>
+          <label>上次保养日期：<input type="date" class="clean-input mono" style="width:100%;margin-top:3px" data-bind="lastDate" value="${s.lastDate}"></label>
+          <label>上次保养总里程：<input type="number" class="clean-input mono" style="width:100%;margin-top:3px" step="500" data-num="lastKm" value="${s.lastKm}"></label>
+        </div>
+      `;
+    },
+
+    catfood(s) {
+      const thChoices = { rough: [3, 5, 7], bag: [0.5, 1, 2], weight: [0.5, 1.0, 1.5] }[s.fidelity];
+      const unit = { rough: '天', bag: '袋', weight: 'kg' }[s.fidelity];
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">① 选择你愿意长期维护的管理精度（初次选定）：</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          ${[['rough', '👀 粗估够吃几天'], ['bag', '🛍 数未拆封整袋'], ['weight', '⚖️ 千克净重']].map(([k, l]) => `<button type="button" class="btn sm ${s.fidelity === k ? 'primary' : ''}" data-act="cat-fidelity" data-val="${k}">${l}</button>`).join('')}
+        </div>
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">② 低于或等于多少时提醒补货？</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${thChoices.map((th) => `<button type="button" class="btn sm ${s.threshold === th ? 'amber' : ''}" data-act="cat-th" data-val="${th}">≤ ${th} ${unit}</button>`).join('')}
+        </div>
+      `;
+    },
+
+    travel(s) {
+      return `
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;font-size:12px">
+          <label>行程名称：<input class="clean-input" style="width:100%;font-weight:700;margin-top:3px" data-bind="tripName" value="${esc(s.tripName)}"></label>
+          <label>预计出发日：<input type="date" class="clean-input mono" style="width:100%;margin-top:3px" data-bind="departDate" value="${s.departDate}"></label>
+        </div>
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">勾选本次行程需要开启的倒数准备阶段：</div>
+        <div style="display:grid;gap:5px">
+          ${s.items.map((it, idx) => `
+            <label style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--desk-paper);border-radius:8px;font-size:12.5px;cursor:pointer">
+              <span>${esc(it.title)}</span>
+              <span style="display:flex;align-items:center;gap:6px"><small class="mono" style="color:var(--ink-muted)">T-${it.leadDays}天</small><input type="checkbox" ${it.on ? 'checked' : ''} data-act="travel-cfg-on" data-val="${idx}"></span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+  };
+
+  /* ==================== STAGE 03: 日常高频运行组件（1000 次） ==================== */
+  window.RENDER_DAILY_A = {
+    bedsheet(s) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <span style="font-size:12px;color:var(--ink-secondary)">下次提醒：<b class="mono">${s.nextRemindDate || '待首次顺手打卡后生成'}</b></span>
+            ${s.lastDoneDate ? `<span style="font-size:12px;color:var(--olive-trust);margin-left:8px">（上次实际完成：${s.lastDoneDate}）</span>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm primary" data-sim="sim-bs-today">✓ 今天刚换好</button>
+            <button type="button" class="btn sm soft" data-sim="sim-bs-yesterday">补录昨天换的</button>
+            <button type="button" class="btn sm" data-sim="sim-bs-family">家人换好了</button>
+            ${s.prevSnapshot ? `<button type="button" class="btn sm ghost" data-sim="sim-bs-undo">↶ 撤回刚才确认</button>` : ''}
+          </div>
+        </div>
+      `;
+    },
+
+    clean(s) {
+      const active = s.rooms.filter((r) => r.on);
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:7px">日常打扫完随手一点，立即从真实完成日起算下一轮：</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${active.map((r) => {
+            const next = r.lastDone ? H.addDays(r.lastDone, r.days) : (s.unknownStartMode === 'first_remind' ? s.defaultFirstDate : '待激活');
+            return `<button type="button" class="btn sm ${r.lastDone ? 'soft' : 'amber'}" data-sim="sim-clean-room" data-room="${r.id}">${r.icon} ${esc(r.name)}（下次 ${next.slice ? next.slice(5) : next}）· 点此打卡</button>`;
+          }).join('')}
+          <button type="button" class="btn sm primary" data-sim="sim-clean-me">✨ 厨房+卫生间一起扫完（共用25m时迹）</button>
+        </div>
+      `;
+    },
+
+    cc(s) {
+      const cyc = s.cycles.find((c) => c.id === s.activeCycleId) || s.cycles[s.cycles.length - 1];
+      return `
+        <div style="background:#fff;border:1px solid var(--olive-border);border-radius:10px;padding:10px 12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <strong>💳 当期运行卡：${esc(cyc.label)}</strong>
+            <span class="lab-pill-badge ${cyc.dueVerified ? 'olive' : 'amber'}">${cyc.dueVerified ? '✓ 本期还款日已核实' : '⚠ 2月短月：请依银行账单核实实际还款日'}</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px">
+            <label>本期银行实际还款日：
+              <input type="date" class="clean-input mono" style="min-height:30px;padding:2px 6px" value="${cyc.actualDue}" data-cc-due="${cyc.id}">
+            </label>
+            <button type="button" class="btn sm soft" data-sim="sim-cc-fixdue-mar1">核实顺延至 03-01</button>
+            <button type="button" class="btn sm" data-sim="sim-cc-setamt">录本期账单 ¥4,280</button>
+            <button type="button" class="btn sm" data-sim="sim-cc-part">分笔还 ¥1,500</button>
+            <button type="button" class="btn sm primary" data-sim="sim-cc-full">确认本期还清</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink-secondary)">
+            当前账期状态：应还 <b>${cyc.amount === null ? '金额待核实（未知≠¥0）' : '¥' + cyc.amount}</b> · 已还 <b>¥${cyc.paid}</b> · 往期未结清：<b>${s.cycles.filter((c) => c.id !== cyc.id && c.status !== 'settled').length} 期独立保留</b>
+          </div>
+        </div>
+      `;
+    },
+
+    shift(s) {
+      const days7 = Array.from({ length: 7 }, (_, idx) => {
+        const d = H.addDays(s.nowDate, idx);
+        const swapped = s.swaps[d];
+        const code = swapped || s.cycle[(s.todayIndex + idx) % s.cycle.length];
+        return { date: d, isSwap: Boolean(swapped), tpl: s.templates[code] };
+      });
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+          <span style="font-size:12px;color:var(--ink-secondary)">点击某天贴/撕「临时换班贴纸」（用左侧当前印章），或点下班打卡：</span>
+          <button type="button" class="btn sm primary" data-sim="sim-shift-clockout">⏱ 我现在实际下班了</button>
+        </div>
+        <div class="shift-strip-7">
+          ${days7.map((d) => `
+            <button type="button" class="shift-cal-day ${d.isSwap ? 'swapped' : ''}" data-act="shift-swap-day" data-val="${d.date}">
+              <div class="mono" style="font-size:10px;color:var(--ink-muted)">${d.date.slice(5)}${d.isSwap ? '·调' : ''}</div>
+              <div style="font-weight:700;margin-top:2px">${esc(d.tpl.name)}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    meds(s) {
+      const active = s.slots.filter((x) => x.on);
+      return `
+        <div style="margin-bottom:7px;font-size:12px;color:var(--ink-secondary)">
+          💊 <strong>${esc(s.medName || '今日药盒')}</strong> · <span style="color:var(--plum-warm)">${esc(s.prescribedDose || '按既定计划')}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${active.map((sl) => {
+            const done = s.records[`${s.nowDate}|${sl.id}`] === 'confirmed';
+            return `
+              <button type="button" class="btn sm ${done ? 'primary' : ''}" data-act="meds-check-daily" data-val="${sl.id}">
+                ${done ? '✓ ' : '○ '}${esc(sl.label)} (${sl.time}) ${done ? '已确认' : '点此确认已服'}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    },
+
+    freeslot(s) {
+      return `
+        <div style="display:grid;gap:6px">
+          ${s.candidates.map((c, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:8px;background:${c.ok ? '#fff' : 'var(--paper-inset)'};border:1px solid ${c.ok ? 'var(--olive-trust)' : 'var(--rule-hairline)'};font-size:12.5px">
+              <div>
+                <strong>${esc(c.day)} ${c.span}</strong>
+                <small style="margin-left:6px;color:${c.ok ? 'var(--olive-trust)' : 'var(--ink-muted)'}">
+                  ${c.ok ? `★ 可用整块 ${c.freeMin} 分钟（满足 ≥${s.minMinutes}m）` : `已排除：${esc(c.conflict)}`}
+                </small>
+              </div>
+              ${c.ok ? `<button type="button" class="btn sm primary" data-sim="sim-fs-take" data-val="${idx}">留给「${esc(s.activityName)}」</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    laundry(s) {
+      const enabledPresets = s.presets.filter((p) => p.enabled);
+      const cur = s.presets.find((p) => p.id === s.activePresetId) || enabledPresets[0] || s.presets[0];
+      return `
+        <div class="washer-dial-row">
+          <div class="washer-drum ${s.phase === 'spinning' ? 'spinning' : ''}">
+            <div>
+              <div class="mono" style="font-size:18px;font-weight:700">${cur.min}′</div>
+              <div style="font-size:10.5px;color:var(--ink-secondary)">${s.phase === 'idle' ? '一键开洗' : s.phase === 'spinning' ? '等待中' : s.phase === 'waiting_confirm' ? '待晾晒' : '已晾好'}</div>
+            </div>
+          </div>
+          <div style="flex:1;min-width:180px;display:grid;gap:8px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${enabledPresets.map((p) => `
+                <button type="button" class="btn sm ${s.phase === 'spinning' && s.activePresetId === p.id ? 'primary' : 'soft'}" data-act="laundry-quick-spin" data-val="${p.id}">
+                  ▶ ${esc(p.name)} ${p.min}′
+                </button>
+              `).join('')}
+            </div>
+            ${s.phase !== 'idle' ? `
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn sm primary" data-sim="sim-laundry-me">我刚晾好了</button>
+                <button type="button" class="btn sm" data-sim="sim-laundry-helper">家人晾好了（不计我时迹）</button>
+              </div>
+            ` : `<small style="color:var(--ink-muted);font-size:11.5px">这就是你平时用1000次的快捷组件：塞进衣服点一下档位即开始倒计时。</small>`}
+          </div>
+        </div>
+      `;
+    },
+
+    car(s) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px">
+            <span>🛣 上车瞄一眼补记总里程：</span>
+            <input type="number" class="clean-input mono" style="width:110px;min-height:31px;padding:2px 7px" step="200" value="${s.currentKm}" data-num="currentKm">
+            <button type="button" class="btn sm soft" data-act="car-save-reading">核实录入读数</button>
+            <button type="button" class="btn sm ghost" data-act="car-toggle-unknown">${s.knowCurrentKm ? '置为暂不清楚' : '当前为未知待核'}</button>
+          </div>
+          <button type="button" class="btn sm primary" data-sim="sim-car-done">🔧 保养完工 · 更新下轮基线</button>
+        </div>
+      `;
+    },
+
+    catfood(s) {
+      const unit = { rough: '天', bag: '袋', weight: 'kg' }[s.fidelity];
+      const max = { rough: 25, bag: 5, weight: 5 }[s.fidelity];
+      const pct = s.unknownNow ? 0 : Math.min(100, Math.max(10, Math.round((s.level / max) * 100)));
+      const thPct = Math.min(85, Math.max(12, Math.round((s.threshold / max) * 100)));
+      return `
+        <div class="pantry-row">
+          <div class="pantry-jar">
+            <div class="pantry-threshold-line" style="bottom:${thPct}%">阈值 ${s.threshold}${unit}</div>
+            ${s.unknownNow ? `<div style="margin:auto;font-size:11px;color:var(--slate-honest);text-align:center">待瞄一眼</div>` : `<div class="pantry-kibble" style="height:${pct}%">${s.level}${unit}</div>`}
+          </div>
+          <div style="display:grid;gap:7px;align-content:center">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="btn sm" data-sim="sim-cat-low">盘点：剩 ${s.threshold}${unit}（见底）</button>
+              <button type="button" class="btn sm slate" data-sim="sim-cat-order">🛒 刚网购 +2（在途：${s.inTransit}）</button>
+              <button type="button" class="btn sm primary" data-sim="sim-cat-receive">📦 快递拆箱入库</button>
+            </div>
+            <small style="font-size:11.5px;color:var(--ink-secondary)">在途订单：<b>${s.inTransit} ${unit}</b>（收货拆箱前绝不混入左侧储粮桶余量！）</small>
+          </div>
+        </div>
+      `;
+    },
+
+    travel(s) {
+      const activeItems = s.items.filter((i) => i.on);
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <span style="font-size:12px;color:var(--ink-secondary)">当前出发日：<b class="mono">${s.departDate}</b></span>
+          <div style="display:flex;gap:5px">
+            <button type="button" class="btn sm amber" data-sim="sim-travel-delay">✈ 改签推迟 +5 天</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:5px">
+          ${activeItems.map((it, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#fff;border:1px solid var(--rule-hairline);border-radius:8px;font-size:12px">
+              <span style="${it.doneAt ? 'text-decoration:line-through;color:var(--ink-muted)' : 'font-weight:600'}">
+                ${esc(it.title)} · <small class="mono">${it.doneAt ? `已完成于 ${it.doneAt}` : `提醒日 ${H.addDays(s.departDate, -it.leadDays)}`}</small>
+              </span>
+              <button type="button" class="btn sm ${it.doneAt ? 'ghost' : 'soft'}" data-act="travel-toggle-done" data-val="${it.id}">${it.doneAt ? '撤销' : '打勾'}</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+  };
+})();
+
+
+// === instruments-b.js ===
+/* 场景 11–19：Stage 02 初次配置(1次) 与 Stage 03/04 日常运行组件 分离实现 */
+(function () {
+  const H = window.LAB_HELPERS;
+  const esc = H.esc;
+
+  window.INIT_STATES_B = {
+    /* 11 冰箱与常备品临期巡视（废除+3/+7假保质期快贴，严格区分日期来源） */
+    fridge: () => ({
+      scopeName: '厨房冰箱与常备区',
+      inspectEveryDays: 3,
+      warnLeadDays: 3,
+      newBatchName: '新买鲜牛奶',
+      newDateKind: 'printed', // printed | self_check | unknown
+      newDateVal: '2026-12-10',
+      nowDate: '2026-12-07',
+      nextSeq: 5,
+      batches: [
+        { id: 'B-01', name: '明治鲜牛奶（周二买）', kind: 'printed', date: '2026-12-09', status: 'active' },
+        { id: 'B-02', name: '明治鲜牛奶（周六新买）', kind: 'printed', date: '2026-12-15', status: 'active' },
+        { id: 'B-03', name: '周日分装熟牛肉', kind: 'self_check', date: '2026-12-09', status: 'active' },
+        { id: 'B-04', name: '散装木耳干货罐', kind: 'unknown', date: null, status: 'active' }
+      ]
+    }),
+
+    /* 12 未来 30 天财务简报 */
+    findigest: () => ({
+      windowDays: 30,
+      cadence: 'weekly_mon', // weekly_mon | monthly_1
+      formatStyle: 'net_plus_unknown', // net_plus_unknown | detailed_list
+      nowDate: '2026-12-08',
+      sources: [
+        { id: 's_mortgage', name: '房贷固定还款', cur: 'CNY', dir: 'out', amt: 18600, settled: 0, on: true },
+        { id: 's_cc1', name: '招行信用卡（已还部分）', cur: 'CNY', dir: 'out', amt: 12800, settled: 3000, on: true },
+        { id: 's_cc2', name: '工行卡（12月未出账）', cur: 'CNY', dir: 'out', amt: null, settled: 0, on: true },
+        { id: 's_cloud', name: '海外云工具续费', cur: 'USD', dir: 'out', amt: 20, settled: 0, on: true },
+        { id: 's_income', name: '设计项目预计尾款', cur: 'CNY', dir: 'in', amt: 15000, settled: 0, on: true }
+      ]
+    }),
+
+    /* 13 阅读进度（总页数非必填，支持自由断点/章节/百分比/页码） */
+    reading: () => ({
+      bookTitle: '看不见的城市',
+      progressMode: 'pages_opt', // free_note | percent | chapter | pages_opt
+      totalPages: '', // 演示默认留空！证明总页数非必填
+      currentPos: 58,
+      maxPos: 58,
+      checkpoint: '停在「城市与记忆·之三」，喜欢关于楼梯那段描写。',
+      totalMinutes: 95,
+      round: 1,
+      finished: false,
+      pastRounds: [],
+      nowDate: '2026-12-07'
+    }),
+
+    /* 14 自定义测量记录：血压（多字段同组录入 + 缺失不补0 + 原位更正） */
+    measure: () => ({
+      recordTitle: '晨起血压与心率',
+      sameDayRule: 'latest', // latest | all
+      windowDays: 7,
+      draftSys: 118,
+      draftDia: 76,
+      draftHr: 68,
+      nowDate: '2026-12-07',
+      entries: [
+        { id: 'M-1', date: '12-03', sys: 120, dia: 78, hr: 70, rev: 1 },
+        { id: 'M-2', date: '12-04', sys: null, dia: null, hr: null, missing: true },
+        { id: 'M-3', date: '12-05', sys: 218, dia: 80, hr: 72, rev: 1, typoHint: true },
+        { id: 'M-4', date: '12-06', sys: 119, dia: 77, hr: 69, rev: 1 }
+      ]
+    }),
+
+    /* 15 历史灵感召回 */
+    recall: () => ({
+      rooms: [
+        { id: 'idea', name: '创作随想', allowed: true, locked: false },
+        { id: 'clip', name: '读书摘录', allowed: true, locked: false },
+        { id: 'daily', name: '日常杂记', allowed: false, locked: false },
+        { id: 'diary', name: '私密日记与信箱', allowed: false, locked: true }
+      ],
+      minAgeDays: 180,
+      cadenceDays: 7,
+      cooldownDays: 90,
+      nowDate: '2026-12-07',
+      currentCardIdx: 0,
+      pool: [
+        { id: 'n1', room: 'idea', date: '2025-11-14', text: '做一个只有雨声和翻书声的离线小房间，不放排行榜。', cooledUntil: null, adopted: false },
+        { id: 'n2', room: 'clip', date: '2026-03-02', text: '「人对器物的信任，来自它不在你沉默时大惊小怪。」', cooledUntil: null, adopted: false }
+      ]
+    }),
+
+    /* 16 联系妈妈 */
+    mom: () => ({
+      person: '妈妈',
+      spanDays: 14,
+      cooldownDays: 7,
+      windowLabel: '周末傍晚 19:00–21:00',
+      lastValidContact: '2026-11-22',
+      lastContactKind: '视频通话 25 分钟',
+      pausedUntil: null,
+      cooldownUntil: null,
+      nowDate: '2026-12-07'
+    }),
+
+    /* 17 借出物品（配置仅定默认偏好 vs 日常填写借物凭条建单） */
+    lend: () => ({
+      defaultTone: 'gentle', // gentle | memo | due
+      defaultGentleDays: 14,
+      draftItem: '露营天幕',
+      draftQty: 1,
+      draftPerson: '阿泽',
+      draftTone: 'gentle',
+      nowDate: '2026-12-07',
+      slips: [
+        { id: 'L-01', item: '富士 35mm 镜头与滤镜', qty: 2, returned: 0, person: '林澄', date: '2026-12-04', tone: 'gentle', open: true }
+      ]
+    }),
+
+    /* 18 更换主力电脑（04维护态一次性交接） */
+    pc: () => ({
+      oldName: '2021款 书房工作机',
+      newName: '2026款 新主力 MacBook',
+      newWarranty: '2028-12-07',
+      transferred: false,
+      nowDate: '2026-12-07',
+      rules: [
+        { id: 'r1', title: '重要项目冷备份', schedule: '完成后 14 天', inherit: true },
+        { id: 'r2', title: '整理下载目录缓存', schedule: '每 30 天检查', inherit: true },
+        { id: 'r3', title: '旧机独显散热清灰', schedule: '每 180 天', inherit: false }
+      ]
+    }),
+
+    /* 19 离家 / 旅行生活模式（临时覆盖层，返程不撤销旅途中用户主动修改！） */
+    away: () => ({
+      fromDate: '2026-12-08',
+      untilDate: '2026-12-18',
+      active: false,
+      handoffPerson: '好友阿泽',
+      handoffConfirmed: false,
+      midTripUserEditedRule: false,
+      ccAdvanceDays: 3, // 旅途中用户可能主动改为 5 天
+      nowDate: '2026-12-07',
+      rules: [
+        { id: 'm1', name: '厨房与客厅清洁', lane: 'mute' },
+        { id: 'm2', name: '周三晚倒垃圾', lane: 'mute' },
+        { id: 'm3', name: '猫咪早晚喂食铲砂', lane: 'handoff' },
+        { id: 'm4', name: '招行信用卡还款提醒', lane: 'allow' }
+      ]
+    })
+  };
+
+  window.CONTRACTS_B = {
+    fridge(s) {
+      return `对<strong>「${esc(s.scopeName)}」</strong>每 <b>${s.inspectEveryDays} 天</b>发送唯一一张合并清点卡（包装标注日提前 ${s.warnLeadDays} 天提示）。严格区分「包装标注保质期」「个人自定检查日（非食品安全结论）」与「未记日期待核」。`;
+    },
+    findigest(s) {
+      const cnt = s.sources.filter((x) => x.on).length;
+      return `汇总已勾选的 <b>${cnt} 项已授权财务来源</b>在未来 <b>${s.windowDays} 天</b>内的应收应付净额：按币种独立分列，未出账的未知金额笔数单独统计（≠0），只生成只读简报，不产生重复付款待办。`;
+    },
+    reading(s) {
+      const modeMap = { free_note: '纯自由文字断点', percent: '电子书百分比(%)', chapter: '章节号', pages_opt: s.totalPages ? `页码(共${s.totalPages}页)` : '页码(总页数留空)' };
+      return `《${esc(s.bookTitle)}》采用<strong>「${modeMap[s.progressMode]}」</strong>建立书签，总页数无需强填；日常在右侧挪书签与记时长，回翻重读只增时长不扣进度。`;
+    },
+    measure(s) {
+      return `每次成组记录<strong>「收缩压(mmHg) + 舒张压(mmHg) + 心率(bpm)」</strong>，同日多次按<b>${s.sameDayRule === 'latest' ? '当日末次' : '全部逐条'}</b>纳入最近 ${s.windowDays} 天均值；缺失日留空绝不填 0，录错数据支持原位更正修订。`;
+    },
+    recall(s) {
+      const allowed = s.rooms.filter((r) => r.allowed && !r.locked).map((r) => r.name).join('、');
+      return `仅在白名单空间（<b>${allowed || '未选'}</b>）抽取满 <b>${s.minAgeDays} 天</b>的旧记录，每 ${s.cadenceDays} 天送一张零待办偶遇明信片；私密日记物理锁死，空池彻底沉默。`;
+    },
+    mom(s) {
+      return `手帐连续 <b>${s.spanDays} 天</b>无「${esc(s.person)}」的有效通话/见面记录时，于 <b>${s.windowLabel}</b> 轻拍一次（冷却 ${s.cooldownDays} 天）。无记录只代表「未知」，严禁计算人际完成率。`;
+    },
+    lend(s) {
+      const pref = s.defaultTone === 'gentle' ? `未约归还日时默认每 ${s.defaultGentleDays} 天私下轻问我` : s.defaultTone === 'memo' ? '默认仅留底备忘、不发提醒' : '默认按约定归还日提醒';
+      return `借物簿默认偏好设为：<b>${pref}</b>。平时真正发生借出时，使用右侧高频「借物凭条」随时建单与分批核销。`;
+    },
+    pc(s) {
+      const n = s.rules.filter((r) => r.inherit).length;
+      return `【04 维护态一次性交接】勾选 <b>${n} 条规则</b>随「主力电脑」角色过户给新机并重设周期起点；旧机历史时迹、保修与未结屏幕售后永久保留在旧机名下。`;
+    },
+    away(s) {
+      return `离家期间叠加<strong>临时作用域覆盖层</strong>（非快照回滚！）：家务暂静默、猫咪照护需确认交接、账单照常穿透。<b>返程退出时仅移除该临时覆盖，旅行期间你主动修改过的任何规则参数永久保留！</b>`;
+    }
+  };
+
+  /* ==================== STAGE 02: 初次配置（1 次） ==================== */
+  window.RENDER_SETUP_B = {
+    fridge(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:10px">
+          初次配置仅设定<strong>「合并巡视频率与临期提前量」</strong>（不预设粗略保质期估算）：
+        </div>
+        <div style="display:grid;gap:10px">
+          <div>
+            <span style="font-size:12px;color:var(--ink-secondary)">每隔几天发送一张合并清点卡？</span>
+            <div style="display:flex;gap:6px;margin-top:5px">
+              ${[1, 3, 7].map((d) => `<button type="button" class="btn sm ${s.inspectEveryDays === d ? 'primary' : ''}" data-act="fridge-every" data-val="${d}">每 ${d} 天合并看一次</button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <span style="font-size:12px;color:var(--ink-secondary)">对有「包装标注保质期」的批次，提前几天标出临期？</span>
+            <div style="display:flex;gap:6px;margin-top:5px">
+              ${[2, 3, 5].map((d) => `<button type="button" class="btn sm ${s.warnLeadDays === d ? 'soft' : ''}" data-act="fridge-lead" data-val="${d}">提前 ${d} 天</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    },
+
+    findigest(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">① 勾选允许简报读取汇总的数据源（只读引用，不复制账单）：</div>
+        <div style="display:grid;gap:5px;margin-bottom:10px">
+          ${s.sources.map((src, idx) => `
+            <label style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:var(--desk-paper);border-radius:8px;font-size:12px;cursor:pointer">
+              <span>${esc(src.name)} <small class="mono" style="color:var(--ink-muted)">(${src.cur})</small></span>
+              <input type="checkbox" ${src.on ? 'checked' : ''} data-act="fin-src" data-val="${idx}">
+            </label>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:12px;color:var(--ink-secondary)">② 统计窗口：</span>
+          ${[7, 14, 30].map((w) => `<button type="button" class="btn sm ${s.windowDays === w ? 'primary' : ''}" data-act="fin-win" data-val="${w}">未来 ${w} 天</button>`).join('')}
+        </div>
+      `;
+    },
+
+    reading(s) {
+      return `
+        <div style="display:grid;gap:10px">
+          <label style="font-size:12px;color:var(--ink-secondary)">
+            作品名称：
+            <input class="clean-input" style="width:100%;font-weight:700;margin-top:3px" data-bind="bookTitle" value="${esc(s.bookTitle)}">
+          </label>
+          <div>
+            <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:5px">选择适合这本书载体的书签方式（<strong>总页数非必填！</strong>）：</div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+              ${[
+                ['pages_opt', '📖 纸书页码（总页数可留空）'],
+                ['percent', '📱 电子书百分比 (0–100%)'],
+                ['chapter', '📑 按章节号记录'],
+                ['free_note', '✍️ 纯自由文字断点']
+              ].map(([k, l]) => `<button type="button" class="btn sm ${s.progressMode === k ? 'primary' : ''}" data-act="read-mode" data-val="${k}">${l}</button>`).join('')}
+            </div>
+          </div>
+          ${s.progressMode === 'pages_opt' ? `
+            <label style="font-size:12px;color:var(--ink-secondary)">
+              纸书总页数（选填，散文集/不想看末页可直接留空）：
+              <input type="number" class="clean-input mono" style="width:140px;margin-left:6px" placeholder="留空即不限总页" value="${s.totalPages}" data-bind="totalPages">
+            </label>
+          ` : ''}
+        </div>
+      `;
+    },
+
+    measure(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px">① 成组测量字段结构（同一次测量原子保存，保留原始单位）：</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          <span class="lab-pill-badge olive mono">收缩压 · mmHg</span>
+          <span class="lab-pill-badge olive mono">舒张压 · mmHg</span>
+          <span class="lab-pill-badge olive mono">心率 · bpm</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:5px">② 同一天如果连测了两次，滚动趋势按哪种口径算？</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm ${s.sameDayRule === 'latest' ? 'primary' : ''}" data-act="meas-rule" data-val="latest">按同日末次稳定值</button>
+          <button type="button" class="btn sm ${s.sameDayRule === 'all' ? 'primary' : ''}" data-act="meas-rule" data-val="all">同日逐条全部计入</button>
+        </div>
+      `;
+    },
+
+    recall(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">① 勾选允许偶遇采样的白名单空间（私密空间物理锁死）：</div>
+        <div class="room-chip-list">
+          ${s.rooms.map((r, idx) => `
+            <button type="button" class="btn sm ${r.locked ? '' : r.allowed ? 'amber' : ''}" data-act="recall-room" data-val="${idx}" ${r.locked ? 'disabled' : ''}>
+              ${r.locked ? '🔒 ' : r.allowed ? '✓ ' : '○ '}${esc(r.name)}
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:12px;color:var(--ink-secondary)">② 最小陈酿期：</span>
+          ${[90, 180, 365].map((d) => `<button type="button" class="btn sm ${s.minAgeDays === d ? 'soft' : ''}" data-act="recall-age" data-val="${d}">≥ ${d} 天前</button>`).join('')}
+        </div>
+      `;
+    },
+
+    mom(s) {
+      return `
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:12.5px">牵挂的人：</span>
+            <input class="clean-input" style="width:120px;font-weight:700" data-bind="person" value="${esc(s.person)}">
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:5px">手帐连续多久无有效联系记录时，轻声提醒我？</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${[[7, '7天'], [14, '14天（约半月）'], [30, '30天']].map(([d, l]) => `<button type="button" class="btn sm ${s.spanDays === d ? 'primary' : ''}" data-act="mom-span" data-val="${d}">${l}</button>`).join('')}
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--plum-warm)">♥ 承诺：无记录仅代表「未知」，绝不展示完成率或逾期天数。</div>
+        </div>
+      `;
+    },
+
+    lend(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px">
+          <strong>这是只设 1 次的借物簿默认偏好</strong>（具体借出某件物品时，请在右侧日常「借物凭条」中随时登记）：
+        </div>
+        <div style="display:grid;gap:6px">
+          ${[
+            ['gentle', `💬 未约归还日时，默认每隔 ${s.defaultGentleDays} 天私下轻问我一声（绝不标逾期）`],
+            ['memo', '📌 未约归还日时，默认仅记入物品簿备查，绝不发消息催问'],
+            ['due', '📅 默认优先提示我填写约定归还日期']
+          ].map(([k, l]) => `
+            <button type="button" class="btn sm ${s.defaultTone === k ? 'primary' : ''}" style="justify-content:flex-start;text-align:left" data-act="lend-def-tone" data-val="${k}">${l}</button>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    pc(s) {
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:8px">
+          勾选原主力电脑「${esc(s.oldName)}」上需要随角色继承给新电脑的维护规则（旧机维修史与未结售后不迁移）：
+        </div>
+        <div style="display:grid;gap:6px">
+          ${s.rules.map((r, idx) => `
+            <label style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--desk-paper);border-radius:8px;font-size:12.5px;cursor:pointer">
+              <span><strong>${esc(r.title)}</strong> <small style="color:var(--ink-muted)">(${r.schedule})</small></span>
+              <input type="checkbox" ${r.inherit ? 'checked' : ''} data-act="pc-rule" data-val="${idx}">
+            </label>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    away(s) {
+      const lanes = [
+        ['mute', '🔇 临时静默覆盖'],
+        ['handoff', '🤝 需确认托付'],
+        ['allow', '🔔 刚性穿透']
+      ];
+      return `
+        <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px">点击规则筹码分配离家期间的<strong>临时覆盖动作</strong>（不改写底层规则本身）：</div>
+        <div class="lanes-board">
+          ${lanes.map(([k, title]) => `
+            <div class="lane-col">
+              <h4>${title}</h4>
+              ${s.rules.filter((r) => r.lane === k).map((r) => `
+                <button type="button" class="rule-chip-move" data-act="away-cycle-lane" data-val="${r.id}">
+                  <strong>${esc(r.name)}</strong>
+                  <small style="display:block;color:var(--ink-muted);font-size:10px">点此换道 ⇄</small>
+                </button>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+  };
+
+  /* ==================== STAGE 03/04: 日常高频运行组件 ==================== */
+  window.RENDER_DAILY_B = {
+    fridge(s) {
+      const active = s.batches.filter((b) => b.status === 'active');
+      return `
+        <div style="background:#fff;border:1px solid var(--rule-hairline);border-radius:9px;padding:9px 10px;margin-bottom:8px">
+          <div style="font-size:11.5px;font-weight:700;margin-bottom:6px">➕ 新物品诚实入篮（严禁粗略估计冒充食品安全保质期）：</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <input class="clean-input" style="width:118px;min-height:30px;padding:2px 7px;font-size:12px" data-bind="newBatchName" value="${esc(s.newBatchName)}">
+            <select class="clean-select" style="min-height:30px;padding:2px 6px;font-size:12px" data-bind="newDateKind">
+              <option value="printed" ${s.newDateKind === 'printed' ? 'selected' : ''}>包装印刷保质期</option>
+              <option value="self_check" ${s.newDateKind === 'self_check' ? 'selected' : ''}>自定查看提醒日(非保质期)</option>
+              <option value="unknown" ${s.newDateKind === 'unknown' ? 'selected' : ''}>未看日期·列入待核实</option>
+            </select>
+            ${s.newDateKind !== 'unknown' ? `<input type="date" class="clean-input mono" style="min-height:30px;padding:2px 6px;font-size:12px" data-bind="newDateVal" value="${s.newDateVal}">` : ''}
+            <button type="button" class="btn sm primary" data-act="fridge-honest-add">登记入篮</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:5px;max-height:132px;overflow-y:auto">
+          ${active.map((b) => {
+            const tag = b.kind === 'printed' ? `包装保质期 ${b.date.slice(5)}` : b.kind === 'self_check' ? `自定检查 ${b.date.slice(5)}(非保质期)` : '未记日期·待核实';
+            const cls = b.kind === 'printed' ? 'olive' : b.kind === 'self_check' ? 'amber' : 'slate';
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;background:#fff;border:1px solid var(--rule-hairline);border-radius:7px;font-size:12px">
+                <span><small class="mono" style="color:var(--ink-muted)">#${b.id}</small> <strong>${esc(b.name)}</strong></span>
+                <span style="display:flex;align-items:center;gap:5px">
+                  <span class="lab-pill-badge ${cls}">${tag}</span>
+                  <button type="button" class="btn sm ghost" data-act="fridge-eat" data-val="${b.id}">用完</button>
+                </span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    },
+
+    findigest(s) {
+      const enabled = s.sources.filter((x) => x.on);
+      let cnyOut = 0, cnyIn = 0, usdOut = 0, unknownCnt = 0;
+      enabled.forEach((x) => {
+        if (x.amt === null) { unknownCnt += 1; return; }
+        const net = Math.max(0, x.amt - x.settled);
+        if (x.cur === 'CNY' && x.dir === 'out') cnyOut += net;
+        else if (x.cur === 'CNY' && x.dir === 'in') cnyIn += net;
+        else if (x.cur === 'USD' && x.dir === 'out') usdOut += net;
+      });
+      return `
+        <div style="background:#fff;border:1px solid var(--olive-border);border-radius:10px;padding:10px 12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>📊 未来 ${s.windowDays} 天只读财务对账简报</strong>
+            <span class="mono" style="font-size:11px;color:var(--ink-muted)">分币种净额 · 不代扣不重复建单</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px">
+            <div class="xray-cell"><small>CNY 待付净额</small><strong class="mono">¥${cnyOut.toLocaleString()}</strong></div>
+            <div class="xray-cell"><small>CNY 预计回款</small><strong class="mono" style="color:var(--olive-trust)">+¥${cnyIn.toLocaleString()}</strong></div>
+            <div class="xray-cell"><small>USD 待付净额</small><strong class="mono">$${usdOut}</strong></div>
+            <div class="xray-cell" style="background:var(--amber-soft)"><small>金额未知笔数(≠0)</small><strong class="mono" style="color:var(--amber-craft)">${unknownCnt} 笔待出账</strong></div>
+          </div>
+        </div>
+      `;
+    },
+
+    reading(s) {
+      const unitLabel = { pages_opt: '页', percent: '%', chapter: '章', free_note: '' }[s.progressMode];
+      return `
+        <div style="display:grid;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px">
+            ${s.progressMode !== 'free_note' ? `
+              <label style="display:flex;align-items:center;gap:5px">
+                🔖 当前读到：
+                <input type="number" class="clean-input mono" style="width:76px;min-height:30px;padding:2px 6px" value="${s.currentPos}" data-num="currentPos">
+                <span>${unitLabel}${s.progressMode === 'pages_opt' ? (s.totalPages ? ` / 共 ${s.totalPages} 页` : '（未设总页数）') : ''}</span>
+              </label>
+            ` : `<span>🔖 纯自由断点模式（无需填任何页码数字）</span>`}
+            <span class="mono" style="color:var(--olive-trust);font-weight:700">本轮累计沉浸：${s.totalMinutes} 分钟</span>
+          </div>
+          <input class="clean-input" style="width:100%;font-size:12.5px" data-bind="checkpoint" value="${esc(s.checkpoint)}" placeholder="随手记一句停在哪里...">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm primary" data-sim="sim-read-forward">＋ 读了 25 分钟并推进书签</button>
+            <button type="button" class="btn sm soft" data-sim="sim-read-back">↺ 往回翻看前文 20 分钟（回读不扣进度）</button>
+            <button type="button" class="btn sm" data-sim="sim-read-confirm-finish">📕 合上书页·确认读完第${s.round}遍</button>
+          </div>
+        </div>
+      `;
+    },
+
+    measure(s) {
+      const valid = s.entries.filter((e) => !e.missing && e.sys !== null);
+      const avgSys = valid.length ? Math.round(valid.reduce((a, b) => a + b.sys, 0) / valid.length) : '—';
+      const avgDia = valid.length ? Math.round(valid.reduce((a, b) => a + b.dia, 0) / valid.length) : '—';
+      return `
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:12px">
+          <strong>⚡ 今日速记：</strong>
+          <label>高压 <input type="number" class="clean-input mono" style="width:66px;min-height:29px;padding:2px 5px" data-num="draftSys" value="${s.draftSys}"></label>
+          <label>低压 <input type="number" class="clean-input mono" style="width:62px;min-height:29px;padding:2px 5px" data-num="draftDia" value="${s.draftDia}"></label>
+          <label>心率 <input type="number" class="clean-input mono" style="width:62px;min-height:29px;padding:2px 5px" data-num="draftHr" value="${s.draftHr}"></label>
+          <button type="button" class="btn sm primary" data-sim="sim-meas-add">一次提交三项</button>
+          <span class="mono" style="margin-left:auto;color:var(--olive-trust)">近7日均值：<b>${avgSys}/${avgDia}</b> mmHg</span>
+        </div>
+        <div style="display:grid;gap:4px">
+          ${s.entries.map((e) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#fff;border:1px solid ${e.typoHint ? 'var(--amber-border)' : 'var(--rule-hairline)'};border-radius:7px;font-size:12px">
+              <span class="mono">${e.date} · ${e.missing ? '<em style="color:var(--ink-muted)">未测留空（绝不填 0）</em>' : `<b>${e.sys}/${e.dia}</b> mmHg · 心率 ${e.hr} <small style="color:var(--ink-muted)">(v${e.rev})</small>`}</span>
+              ${e.typoHint ? `<button type="button" class="btn sm amber" data-sim="sim-meas-fix">原位更正手误 218→118</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    recall(s) {
+      const card = s.pool[s.currentCardIdx] || s.pool[0];
+      return `
+        <div style="background:var(--paper-warm);border:1px solid var(--amber-border);border-radius:10px;padding:10px 12px;font-family:var(--font-serif)">
+          <div style="font-size:11px;color:var(--amber-craft);margin-bottom:4px">📮 偶遇旧便签（${card.date} · 无待办角标）</div>
+          <div style="font-size:14px">“${esc(card.text)}”</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-family:var(--font-sans)">
+            <button type="button" class="btn sm soft" data-sim="sim-recall-adopt">✨ 采纳进「想做」梦想</button>
+            <button type="button" class="btn sm ghost" data-sim="sim-recall-keep">轻轻合上（入90天冷却）</button>
+          </div>
+        </div>
+      `;
+    },
+
+    mom(s) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--ink-secondary)">最近有效记录：<b class="mono">${s.lastValidContact}</b>（${esc(s.lastContactKind)}）</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm primary" data-sim="sim-mom-call">📞 刚通了电话</button>
+            <button type="button" class="btn sm soft" data-sim="sim-mom-backfill">前几天微信聊过了（补记）</button>
+            <button type="button" class="btn sm" data-sim="sim-mom-missed">刚拨未接通（如实记）</button>
+          </div>
+        </div>
+      `;
+    },
+
+    lend(s) {
+      return `
+        <div style="background:#FFFDF8;border:1px solid #D9D2C3;border-left:4px solid var(--slate-honest);border-radius:9px;padding:9px 11px;margin-bottom:8px;font-size:12.5px">
+          <div style="font-weight:700;margin-bottom:5px">📝 新填一张「借物凭条」（具体事实建单界面）：</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span>把</span>
+            <input class="inline-input" style="width:105px" data-bind="draftItem" value="${esc(s.draftItem)}">
+            <span>×</span>
+            <input type="number" class="inline-input mono" style="width:46px;text-align:center" min="1" data-num="draftQty" value="${s.draftQty}">
+            <span>借给</span>
+            <input class="inline-input" style="width:72px" data-bind="draftPerson" value="${esc(s.draftPerson)}">
+            <button type="button" class="btn sm primary" data-sim="sim-lend-create">＋ 记入借物簿</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:5px">
+          ${s.slips.map((sl) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px;background:#fff;border:1px solid var(--rule-hairline);border-radius:8px;font-size:12px">
+              <span><strong>${esc(sl.person)}</strong> · ${esc(sl.item)}（待还 <b class="mono">${sl.qty - sl.returned}/${sl.qty}</b>）</span>
+              ${sl.open ? `
+                <span style="display:flex;gap:4px">
+                  <button type="button" class="btn sm soft" data-sim="sim-lend-partial" data-slip="${sl.id}">收回1件</button>
+                  <button type="button" class="btn sm" data-sim="sim-lend-all" data-slip="${sl.id}">全清结案</button>
+                </span>
+              ` : `<span class="lab-pill-badge olive">已结案</span>`}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    },
+
+    pc(s) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
+            <span>新主机名：</span>
+            <input class="clean-input" style="width:170px;font-weight:700;min-height:31px" data-bind="newName" value="${esc(s.newName)}">
+          </div>
+          <button type="button" class="btn sm primary" data-sim="sim-pc-apply" ${s.transferred ? 'disabled' : ''}>
+            ${s.transferred ? '✓ 已完成一次性角色交接' : '⚡ 执行一次性换机角色交接'}
+          </button>
+        </div>
+      `;
+    },
+
+    away(s) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span>离家：<b class="mono">${s.fromDate} ~ ${s.untilDate}</b></span>
+            <button type="button" class="btn sm ${s.handoffConfirmed ? 'soft' : 'amber'}" data-act="away-confirm-handoff">
+              ${s.handoffConfirmed ? `✓ 猫咪已托付${esc(s.handoffPerson)}` : `⚠ 确认猫咪已托付${esc(s.handoffPerson)}`}
+            </button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button type="button" class="btn sm slate" data-sim="sim-away-midedit">① 旅途中主动改信用卡提前5天</button>
+            <button type="button" class="btn sm primary" data-sim="sim-away-return">② 返程解除覆盖（验证不回滚修改！）</button>
+          </div>
+        </div>
+      `;
+    }
+  };
+})();
+
+
+// === simulator.js ===
+/* 19 场景 · Stage 03/04 聊天互动流、长期演进触发器与底层单一事实透视 */
+(function () {
+  const H = window.LAB_HELPERS;
+  const esc = H.esc;
+
+  window.INIT_CHATS = {
+    bedsheet: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 10秒完成建立（首次提醒定于 ${s.firstRemindDate}）` },
+      { kind: 'bot', kicker: '女仆 · 极简完成后循环已就绪', text: `好嘞，${s.firstRemindDate} 第一次提醒你换床单；之后每次按你真正换好的那天往后推 ${s.intervalDays} 天。` }
+    ],
+    clean: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 全屋 ${s.rooms.filter((r) => r.on).length} 个区域已编排` },
+      { kind: 'bot', kicker: '女仆 · 无历史区域已设首次提醒（无死锁）', text: `记不清上次日期的「阳台」已定于 ${s.defaultFirstDate} 发出第一次提醒，不会陷入“等你先想起来打扫才激活”的死锁，也没有编造假历史日期。` }
+    ],
+    cc: () => [
+      { kind: 'stamp', text: '2027-02-10 · 2月短月出账参考日到达' },
+      { kind: 'bot', kicker: '管家 · 请核实本期账单与银行实际还款日', text: '招行卡参考还款日为每月 30 日，本月是 2 月短月——各银行实际截止日可能为 02-28 或顺延至 03-01。我不会擅自替银行推算死线，请核对账单后在上方运行卡确认实际日期与金额。' }
+    ],
+    shift: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 母循环已建立` },
+      { kind: 'bot', kicker: '秘书 · 排班与单日调班分离', text: `母循环「${s.cycle.map((c) => s.templates[c].name).join('-')}」已生效。12-10 已贴单日调休贴纸，仅跳过当天，后面的班次不变。` }
+    ],
+    meds: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} 08:30 · 晨间槽已确认` },
+      { kind: 'bot', kicker: '妈妈 · 原样展示既定医嘱备忘', text: `「${s.medName}」（${s.prescribedDose}）晨间 08:30 格已确认。晚间 19:30 将独立提醒。` }
+    ],
+    freeslot: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 本周窗口扫描完成` },
+      { kind: 'bot', kicker: '秘书 · 发现一整块无冲突空闲', text: `避开周二牙科预约和周三夜班后，周四晚 19:30–22:00 有连续 150 分钟空档（满足 ≥${s.minMinutes} 分钟），要留给「${s.activityName}」吗？` }
+    ],
+    laundry: () => [
+      { kind: 'stamp', text: '日常就绪 · 点击上方常用档位旋钮即可开洗' },
+      { kind: 'sys', text: '配置页只设常用档位；上方旋钮才是每天真正按下的高频运行组件。' }
+    ],
+    car: () => [
+      { kind: 'stamp', text: '2026-12-07 · 双轨监测中（当前里程暂留空）' },
+      { kind: 'bot', kicker: '管家 · 依车辆手册双轨守护', text: '当前总里程暂未填（记为待核实，绝不当作 0 km）。下次坐进驾驶座瞄一眼仪表盘，在上方填个数就行。' }
+    ],
+    catfood: () => [
+      { kind: 'stamp', text: '2026-12-07 · 按「整袋数」监测中' },
+      { kind: 'bot', kicker: '管家 · 在途与入库严格区分', text: '目前桶内 1.5 袋，剩 ≤1 袋时提醒补货。网上下单记在「在途」，快递拆箱才算入库。' }
+    ],
+    travel: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 距出发还有 8 天` },
+      { kind: 'bot', kicker: '秘书 · 行前倒数清单', text: '「核对护照与签证页」已在 12-11 完成锁定。若点击改签推迟，仅未完成的 3 项自动顺延。' }
+    ],
+    fridge: () => [
+      { kind: 'stamp', text: '2026-12-07 18:00 · 合并清点单（单卡不刷屏）' },
+      { kind: 'bot', kicker: '管家 · 诚实区分包装保质期与自定检查日', text: '今日合并查看：\n• 【接近包装标注保质期】#B-01 明治鲜牛奶 (12-09)\n• 【到达个人自定查看日】#B-03 分装熟牛肉 (12-09 · 仅提醒查看，非食品安全结论)\n• 【未记日期·待核实】#B-04 散装木耳罐' }
+    ],
+    findigest: () => [
+      { kind: 'stamp', text: '2026-12-08 周一早 · 未来30天财务简报投递' },
+      { kind: 'bot', kicker: '管家 · 只读聚合报告（LC11）', text: '未来 30 天汇总已生成在上方卡片：招行卡已自动按扣除部分还款后的净额（¥9,800）计入，工行未出账单单独记为「1 笔金额待核实（≠0元）」，美元订阅独立分列。' }
+    ],
+    reading: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} · 伴读书签（总页数留空亦可用）` },
+      { kind: 'bot', kicker: `秘书 · 《${s.bookTitle}》第 ${s.round} 遍`, text: `上次停在：“${s.checkpoint}” · 累计沉浸 ${s.totalMinutes} 分钟。随时切换百分比、章节或自由断点。` }
+    ],
+    measure: () => [
+      { kind: 'stamp', text: '2026-12-07 · 成组血压记录' },
+      { kind: 'bot', kicker: '妈妈 · 缺失不补0，手误可原位更正', text: '12-04 未测已诚实留空（不填0拉低均值）。发现 12-05 高压误输成了 218？点上方橙色按钮即可原位更正并重算7日均值。' }
+    ],
+    recall: () => [
+      { kind: 'stamp', text: '2026-12-07 · 偶遇时刻（C级纯柔性，无未办负担）' },
+      { kind: 'sys', text: '上方展示了今日偶遇的旧便签；私密日记已物理锁死排除。' }
+    ],
+    mom: (s) => [
+      { kind: 'stamp', text: `${s.nowDate} 周日 19:30 · 距上次记录 15 天` },
+      { kind: 'bot', kicker: '妈妈 · 轻声牵挂（非任务打卡）', text: `手帐里好像半个月没记和${s.person}的联系啦，最近微信或电话聊过吗？` }
+    ],
+    lend: () => [
+      { kind: 'stamp', text: '借物簿运行中 · 上方可随时新建借物凭条' },
+      { kind: 'bot', kicker: '管家 · 凭条与跟进偏好分离', text: '林澄借走的镜头与滤镜（2件）未约死日期，不会标任何“逾期”红字；分批收回1件时自动保留尾数继续跟进。' }
+    ],
+    pc: (s) => [
+      { kind: 'stamp', text: '04 维护阶段 · 设备角色交接准备就绪' },
+      { kind: 'bot', kicker: '管家 · 换机影响范围预览', text: `点击上方「执行一次性换机角色交接」后，勾选的规则将指向「${s.newName}」，旧机的 1,420h 时迹与未结屏幕售后留在旧机不动。` }
+    ],
+    away: () => [
+      { kind: 'stamp', text: '离家临时覆盖层就绪（非快照回滚模型！）' },
+      { kind: 'bot', kicker: '管家 · 验证旅途中改规则不被回滚', text: '请依次点击上方「① 旅途中主动改信用卡提前5天」与「② 返程解除覆盖」，验证返程只撤除临时静默遮罩，绝不撤销你在旅途中主动改好的规则！' }
+    ]
+  };
+
+  window.SIM_TRIGGERS = {
+    bedsheet: [
+      ['sim-bs-remind', '⏭ 推进到首次提醒日 (12-12)'],
+      ['sim-bs-silence', '🔕 模拟连续3轮未回应（B级弹性询问调疏）']
+    ],
+    clean: [
+      ['sim-clean-firstfire', '⏭ 推进到 12-12（验证无记录阳台首次提醒触发！）']
+    ],
+    cc: [
+      ['sim-cc-nextmonth', '⏭ 上期未结清，跨入3月新账期'],
+      ['sim-cc-silence', '🚨 模拟连续3轮不回应（验证A级重要义务绝不静默消失！）']
+    ],
+    shift: [
+      ['sim-shift-night', '🌙 推进到跨日夜班次日 06:30'],
+      ['sim-shift-actual-wait', '⏱ 验证未按「实际收工」绝不偷用计划时间']
+    ],
+    meds: [
+      ['sim-meds-eve', '🌆 推进到 19:30 晚间槽提醒'],
+      ['sim-meds-miss', '⏭ 模拟漏点今晚跨入次日（验证严禁补服建议）']
+    ],
+    freeslot: [
+      ['sim-fs-busyweek', '📅 模拟全周排满无 90m 空档（安静不添乱）']
+    ],
+    laundry: [
+      ['sim-laundry-focus', '💻 等待中并行开启「写作专注计时」'],
+      ['sim-laundry-finish', '🔔 推进到洗衣机停机询问'],
+      ['sim-laundry-timeout', '⏳ 停机4小时不理（绝不自动标为已晾好）']
+    ],
+    car: [
+      ['sim-car-kmhit', '🛣 补记表显 32,200 km（里程先达标开单）'],
+      ['sim-car-bothhit', '⏱ 再推进到满12个月（验证同周期不发第2单）']
+    ],
+    catfood: [
+      ['sim-cat-stale', '🕰 模拟 35 天未盘点（转待核实，绝不扣成负数）']
+    ],
+    travel: [
+      ['sim-travel-cancel', '✕ 模拟行程取消（关未完提醒，留已办签证历史）']
+    ],
+    fridge: [
+      ['sim-fridge-digest', '📋 触发下一轮合并清点单'],
+      ['sim-fridge-empty', '🍃 清空临期与未知项后巡视（0条废话静默）']
+    ],
+    findigest: [
+      ['sim-fin-settleicbc', '💳 模拟工行出账 ¥2,100（动态更新简报未知数）']
+    ],
+    reading: [
+      ['sim-read-reread', '🔄 开启一年后的「第 2 遍重读」']
+    ],
+    measure: [
+      ['sim-meas-twice', '✌ 模拟同日连测第二次（验证按末次/逐条切换）']
+    ],
+    recall: [
+      ['sim-recall-empty', '🍃 模拟合格池全部进入冷却期（彻底沉默）']
+    ],
+    mom: [
+      ['sim-mom-silence', '🔕 模拟未点回应（C级7天冷却，零愧疚感）']
+    ],
+    lend: [
+      ['sim-lend-gentleask', '💬 推进 14 天触发私下轻问（无逾期红字）']
+    ],
+    pc: [
+      ['sim-pc-oldrepair', '🔧 模拟旧电脑寄修屏幕收回结案（记回旧机）']
+    ],
+    away: [
+      ['sim-away-mid', '🏝 模拟旅途中第5天（家务被遮罩拦截，账单穿透）']
+    ]
+  };
+
+  window.BUILD_XRAY = function (id, s) {
+    switch (id) {
+      case 'bedsheet':
+        return [
+          ['配置操作步数', '2 次点击（<10 秒极简基准）'],
+          ['上次完成事实', s.lastDoneDate || '无（用首次提醒日破冰，不编造）'],
+          ['下次提醒日期', s.nextRemindDate || '待首次顺手完成'],
+          ['沉默响应分级', 'B级弹性维护（不静默删，仅轻询调疏）']
+        ];
+      case 'clean':
+        return [
+          ['纳入管理空间', `${s.rooms.filter((r) => r.on).length} 间`],
+          ['无历史房间启动', s.unknownStartMode === 'first_remind' ? `首次提醒 ${s.defaultFirstDate}` : '顺手打卡激活'],
+          ['共享家务时迹', `${s.sharedTraceMinutes} 分钟（多区一次扫完零翻倍）`],
+          ['死锁检查', '已破除（默认主动排首次提醒）']
+        ];
+      case 'cc': {
+        const cur = s.cycles.find((c) => c.id === s.activeCycleId) || s.cycles[0];
+        return [
+          ['本期实际还款日', `${cur.actualDue} (${cur.dueVerified ? '已核实' : '待依账单核实'})`],
+          ['本期应还 / 已还', `${cur.amount === null ? 'UNKNOWN(≠¥0)' : '¥' + cur.amount} / ¥${cur.paid}`],
+          ['并存未结账期数', `${s.cycles.filter((c) => c.status !== 'settled').length} 期独立不覆盖`],
+          ['沉默响应分级', 'A级刚性义务（未回应绝不静默消失！）']
+        ];
+      }
+      case 'shift':
+        return [
+          ['母循环序列', s.cycle.join('-')],
+          ['单日换班贴纸', `${Object.keys(s.swaps).length} 天（母循环完好）`],
+          ['收工锚点事实', s.anchorMode === 'actual_off' ? (s.actualOffLogged ? '已录实际下班' : '未录（不拿计划点冒充）') : '按计划点'],
+          ['跨午夜归属', '夜班 +1d 落次日清晨']
+        ];
+      case 'meds':
+        return [
+          ['既定医嘱记录', `${s.medName || '未填'} · ${s.prescribedDose ? '原样备忘' : '无'}`],
+          ['系统剂量推断', 'FORBIDDEN（严禁算剂量/劝补服）'],
+          ['今日晨间 / 晚间', `${s.records[s.nowDate + '|morn'] || '空白'} / ${s.records[s.nowDate + '|eve'] || '空白'}`],
+          ['多槽位隔离', 'date + slotId 独立存证']
+        ];
+      case 'freeslot':
+        return [
+          ['目标最小整块时长', `≥ ${s.minMinutes} 分钟`],
+          ['本机冲突排除', `${s.avoidShift ? '轮班 ' : ''}${s.avoidAppt ? '已记预约' : ''}`],
+          ['本周命中机会', `${s.candidates.filter((c) => c.ok).length} 个无冲突窗口`],
+          ['任务强制性', '纯机会提议，跳过零逾期']
+        ];
+      case 'laundry':
+        return [
+          ['配置态 vs 运行态', `${s.presets.filter((p) => p.enabled).length}个常用档 / 快捷旋钮`],
+          ['当前滚筒状态', s.phase],
+          ['个人主动时迹', `${s.personalTraceMin} 分钟（等待期不混入）`],
+          ['专注计时器并行', s.focusTaskRunning ? '写作计时同步运行中' : '互不抢占']
+        ];
+      case 'car':
+        return [
+          ['手册配置间隔', `${s.intervalMonths}个月 或 +${s.intervalKm}km`],
+          ['当前表显读数', s.knowCurrentKm ? `${s.currentKm} km` : 'UNKNOWN（待上车补记≠0）'],
+          ['本周期开放工单', s.openTicket ? '1 张（双轨幂等单工单）' : '0 张'],
+          ['累计保养轮次', `第 ${s.serviceCount} 轮（总里程不清零）`]
+        ];
+      case 'catfood':
+        return [
+          ['所选管理精度', s.fidelity],
+          ['储粮桶确认余量', s.unknownNow ? 'UNKNOWN(陈旧待核)' : String(s.level)],
+          ['快递在途未收货', `${s.inTransit}（严禁提前计入桶内！）`],
+          ['防负数保护', '过期转待核，永不扣出负数']
+        ];
+      case 'travel':
+        return [
+          ['当前出发锚点', s.canceled ? '已取消' : s.departDate],
+          ['已完成锁定项', `${s.items.filter((i) => i.doneAt).length} 项（改期不挪动）`],
+          ['待跟随平移项', `${s.items.filter((i) => i.on && !i.doneAt).length} 项`],
+          ['单一事实引用', '清单挂于原行程主体']
+        ];
+      case 'fridge': {
+        const act = s.batches.filter((b) => b.status === 'active');
+        return [
+          ['包装标注保质期批', `${act.filter((b) => b.kind === 'printed').length} 批（同名独立ID）`],
+          ['个人自定检查日批', `${act.filter((b) => b.kind === 'self_check').length} 批（非保质期结论）`],
+          ['未记日期待核批', `${act.filter((b) => b.kind === 'unknown').length} 批（不当过期）`],
+          ['单轮通知上限', '最多 1 张合并清点卡']
+        ];
+      }
+      case 'findigest':
+        return [
+          ['汇总数据源数', `${s.sources.filter((x) => x.on).length} 项只读投影`],
+          ['币种隔离策略', 'CNY / USD 严格分列不混加'],
+          ['未知金额义务', `${s.sources.filter((x) => x.on && x.amt === null).length} 笔单列（≠0元）`],
+          ['副作用检查', '0 新增付款事实、0 重复待办']
+        ];
+      case 'reading':
+        return [
+          ['书签计量模式', `${s.progressMode}（总页数:${s.totalPages || '留空未设'}）`],
+          ['当前位置 / 最高位', `${s.currentPos} / Max ${s.maxPos}`],
+          ['累计沉浸时迹', `${s.totalMinutes} 分钟（回读不倒扣）`],
+          ['阅读轮次封存', `第 ${s.round} 遍（已封存 ${s.pastRounds.length} 遍）`]
+        ];
+      case 'measure':
+        return [
+          ['同组原子字段', '收缩压 + 舒张压 + 心率'],
+          ['缺失未测日处理', '12-04 留空 NULL（严禁补 0）'],
+          ['错录更正机制', `原位修订版本号 v${s.entries[2].rev}（非差量冲抵）`],
+          ['同日多笔口径', s.sameDayRule === 'latest' ? '取同日末次' : '同日逐条均值']
+        ];
+      case 'recall':
+        return [
+          ['授权采样白名单', `${s.rooms.filter((r) => r.allowed && !r.locked).length} 个（日记锁死）`],
+          ['生成待办数', '0（C级偶遇明信片）'],
+          ['显式采纳梦想数', `${s.pool.filter((p) => p.adopted).length} 个`],
+          ['空池行为', '宁缺毋滥，彻底沉默']
+        ];
+      case 'mom':
+        return [
+          ['最近有效联系日', s.lastValidContact],
+          ['无记录语义', 'UNKNOWN（未知 ≠ 未联系）'],
+          ['完成率统计', 'FORBIDDEN（反绩效红线）'],
+          ['沉默保护', 'C级冷却限频，不连催']
+        ];
+      case 'lend':
+        return [
+          ['默认分寸偏好', s.defaultTone],
+          ['开放借物凭条数', `${s.slips.filter((x) => x.open).length} 张`],
+          ['逾期红字标签', '无（未约期绝不标逾期）'],
+          ['分批归还支持', '收回部分自动留尾数']
+        ];
+      case 'pc':
+        return [
+          ['生命周期阶段', '04 维护态 · 一次性交接'],
+          ['当前主力电脑指向', s.transferred ? s.newName : s.oldName],
+          ['旧机历史与售后', '1,420h 时迹 + 屏幕寄修留原机'],
+          ['新机继承规则数', `${s.rules.filter((r) => r.inherit).length} 条`]
+        ];
+      case 'away':
+        return [
+          ['覆盖层状态', s.active ? '临时覆盖生效中' : '已解除临时覆盖'],
+          ['旅途中主动改规则', s.midTripUserEditedRule ? `信用卡已改为提前 ${s.ccAdvanceDays} 天（永久保留！）` : '尚未修改'],
+          ['返程恢复机制', '仅撤除临时遮罩，绝不回滚快照！'],
+          ['压制家务补发数', '0 条（错过的倒垃圾翻篇不刷屏）']
+        ];
+      default:
+        return [];
+    }
+  };
+
+  window.HANDLE_SIM_ACTION = function (scenId, act, state, chatLog, dataset = {}) {
+    const bot = (kicker, text) => chatLog.push({ kind: 'bot', kicker, text });
+    const user = (text) => chatLog.push({ kind: 'user', text });
+    const sys = (text) => chatLog.push({ kind: 'sys', text });
+    const stamp = (text) => chatLog.push({ kind: 'stamp', text });
+
+    switch (act) {
+      /* 01 BEDSHEET */
+      case 'sim-bs-remind':
+        state.nowDate = state.firstRemindDate;
+        stamp(`${state.nowDate} · 首次提醒到达`);
+        bot('女仆 · 换床单提醒', '到你设定的周六啦，今天有空换一下床单吗？换好点上方「今天刚换好」即可起算下一轮 14 天。');
+        break;
+      case 'sim-bs-today':
+        state.prevSnapshot = { last: state.lastDoneDate, next: state.nextRemindDate, min: state.myTraceMin };
+        state.lastDoneDate = state.nowDate;
+        state.nextRemindDate = H.addDays(state.nowDate, state.intervalDays);
+        state.myTraceMin += 10;
+        user('刚把床单换好啦！');
+        bot('女仆 · 已按今天重算下次', `干净舒服！已记录 ${state.nowDate} 完成，下一次将在 ${state.nextRemindDate}（+${state.intervalDays}天）提醒。`);
+        break;
+      case 'sim-bs-yesterday': {
+        state.prevSnapshot = { last: state.lastDoneDate, next: state.nextRemindDate, min: state.myTraceMin };
+        const yest = H.addDays(state.nowDate, -1);
+        state.lastDoneDate = yest;
+        state.nextRemindDate = H.addDays(yest, state.intervalDays);
+        user(`其实是昨天（${yest}）换的，刚补记一下`);
+        bot('女仆 · 已按真实发生日重算', `已按昨天实际更换日 ${yest} 起算，下次提醒定在 ${state.nextRemindDate}！`);
+        break;
+      }
+      case 'sim-bs-family':
+        state.prevSnapshot = { last: state.lastDoneDate, next: state.nextRemindDate, min: state.myTraceMin };
+        state.lastDoneDate = state.nowDate;
+        state.nextRemindDate = H.addDays(state.nowDate, state.intervalDays);
+        user('家里人今天换过了');
+        bot('女仆 · 周期已更新（个人时迹 +0m）', `下次换床单已推至 ${state.nextRemindDate}，且未计入你的个人家务时长。`);
+        break;
+      case 'sim-bs-undo':
+        if (state.prevSnapshot) {
+          state.lastDoneDate = state.prevSnapshot.last;
+          state.nextRemindDate = state.prevSnapshot.next;
+          state.myTraceMin = state.prevSnapshot.min;
+          state.prevSnapshot = null;
+          sys('已撤回刚才的完成确认，恢复原提醒排期，不残留脏数据。');
+        }
+        break;
+      case 'sim-bs-silence':
+        stamp('连续 3 轮未回应 · B级弹性维护策略');
+        bot('女仆 · 温和询问（绝不擅自删除规则）', '换床单提醒好几次没顾上点啦，规则仍正常保留——最近比较忙吗？要不要把间隔从 14 天调宽到 21 天？');
+        break;
+
+      /* 02 CLEAN */
+      case 'sim-clean-firstfire':
+        state.nowDate = state.defaultFirstDate;
+        stamp(`${state.nowDate} · 无历史记录的「阳台」首次提醒准时触发`);
+        bot('女仆 · 破除遗忘死锁验证', `「阳台纱窗地漏」虽然之前没记过上次打扫日期，但按你指定的首次提醒日（${state.nowDate}）今天准时叫你啦！打扫完点上方打卡即进入每 30 天循环。`);
+        break;
+      case 'sim-clean-room': {
+        const rm = state.rooms.find((r) => r.id === dataset.room);
+        if (rm) {
+          rm.lastDone = state.nowDate;
+          user(`刚把「${rm.name}」打扫干净了`);
+          bot('女仆 · 单区周期已更新', `「${rm.name}」下次将在 ${H.addDays(state.nowDate, rm.days)} 提醒。`);
+        }
+        break;
+      }
+      case 'sim-clean-me':
+        state.rooms[0].lastDone = state.nowDate;
+        state.rooms[1].lastDone = state.nowDate;
+        state.sharedTraceMinutes += 25;
+        user('花 25 分钟把厨房和卫生间一起刷干净了');
+        bot('女仆 · 多空间共享同一条时迹', '厨房和卫生间均已从今天重算下轮，且共用同一条 25 分钟家务时迹（绝不重复记成 50 分钟！）。');
+        break;
+
+      /* 03 CC */
+      case 'sim-cc-fixdue-mar1': {
+        const c = state.cycles.find((x) => x.id === state.activeCycleId);
+        c.actualDue = '2027-03-01';
+        c.dueVerified = true;
+        user('刚看了招行账单，今年2月这期银行实际顺延到了 03-01 还款');
+        bot('管家 · 已按真实银行账单修正本期截止日', '已将 2027-02 账期的实际最后还款日核实修正为 2027-03-01（不擅自臆测，亦不影响其他月份）。');
+        break;
+      }
+      case 'sim-cc-setamt': {
+        const c = state.cycles.find((x) => x.id === state.activeCycleId);
+        c.amount = 4280;
+        user('本期账单总额是 ¥4,280');
+        bot('管家 · 本期金额已录入', `已记录应还 ¥4,280（当前待还 ¥${4280 - c.paid}，截止日 ${c.actualDue}）。`);
+        break;
+      }
+      case 'sim-cc-part': {
+        const c = state.cycles.find((x) => x.id === state.activeCycleId);
+        if (c.amount === null) c.amount = 4280;
+        c.paid = Math.min(c.amount, c.paid + 1500);
+        user('先分笔还了 ¥1,500');
+        bot('管家 · 分笔冲抵已记录', `本期已还 ¥${c.paid}，尚余 ¥${c.amount - c.paid} 待还（1月旧账期未结尾款仍独立保留，互不冲混）。`);
+        break;
+      }
+      case 'sim-cc-full': {
+        const c = state.cycles.find((x) => x.id === state.activeCycleId);
+        if (c.amount === null) c.amount = 4280;
+        c.paid = c.amount;
+        c.status = 'settled';
+        user('本期全部还清了！');
+        bot('管家 · 本期结清', `✓ ${c.label}已结清！`);
+        break;
+      }
+      case 'sim-cc-nextmonth':
+        state.nowDate = '2027-03-10';
+        if (!state.cycles.some((x) => x.id === '2027-03')) {
+          state.cycles.push({ id: '2027-03', label: '2027年3月账期', actualDue: '2027-03-30', dueVerified: true, amount: null, paid: 0, status: 'open' });
+        }
+        state.activeCycleId = '2027-03';
+        stamp('2027-03-10 · 跨入3月新账期');
+        bot('管家 · 往期未结与新账期独立并存', '3月新账期已开启；此前未还清的旧账期原样保留在待处理账本中，绝不被新账单覆盖！');
+        break;
+      case 'sim-cc-silence':
+        state.unansweredRounds += 3;
+        stamp('连续 3 轮未点击回应 · A级重要财务义务策略验证');
+        bot('管家 · 重要义务绝不静默消失！', '【分层沉默保护】信用卡还款属 A 级刚性财务义务：即便前几次提醒你忙着没点回应，我也绝不会擅自把还款规则静默挂起或停用！未结账期会一直醒目保留在待核实栏，下月新账期也将照常提醒。');
+        break;
+
+      /* 04 SHIFT */
+      case 'sim-shift-clockout':
+        state.actualOffLogged = true;
+        user('交接完班，现在刚实际下班！');
+        bot('秘书 · 已记录真实下班锚点', '收到，30 分钟后提醒你顺路取干洗衣服。');
+        break;
+      case 'sim-shift-night':
+        stamp('次日清晨 06:30 · 跨午夜夜班结束');
+        bot('秘书 · 夜班收工关怀', '昨晚 22:00 的夜班跨日结束啦，早点回家拉窗帘休息，白天琐事已避让。');
+        break;
+      case 'sim-shift-actual-wait':
+        state.anchorMode = 'actual_off';
+        state.actualOffLogged = false;
+        sys('LC15 诚实边界：当前设为「按实际收工提醒」，排班表时间虽过但你未点收工，系统绝不拿计划下班时间假冒收工事实！');
+        break;
+
+      /* 05 MEDS */
+      case 'sim-meds-eve':
+        stamp(`${state.nowDate} 19:30 · 晚间槽提醒`);
+        bot('妈妈 · 晚间服药时段', `到了 19:30 晚间槽：${state.medName}（你记录的既定备忘：${state.prescribedDose}）。服完点上方药格即可。`);
+        break;
+      case 'sim-meds-miss': {
+        const prev = state.nowDate;
+        state.nowDate = H.addDays(prev, 1);
+        stamp(`${state.nowDate} 08:30 · 跨入次日`);
+        sys(`医疗边界验证：昨晚 ${prev} 晚间槽未确认，记录诚实保留为空白（未记录），系统严格禁止推送任何“漏服请补吃/加倍”或擅自改剂量的医疗决策建议！`);
+        break;
+      }
+
+      /* 06 FREESLOT */
+      case 'sim-fs-take':
+        user(`把周四晚这段 150 分钟空档留给「${state.activityName}」！`);
+        bot('秘书 · 空档已留好', '好呀，周四晚 19:30 轻声叫你开启专注计时。要是到时累了想休息也随时跳过，不算违约。');
+        break;
+      case 'sim-fs-busyweek':
+        stamp('下周排班与预约扫描 · 无 ≥90m 空档');
+        sys('克制原则：检测到下周晚间均有排班或预约冲突，凑不出 90 分钟整块时间——本周安静不发打扰提议！');
+        break;
+
+      /* 07 LAUNDRY */
+      case 'laundry-started': {
+        const p = state.presets.find((x) => x.id === state.activePresetId) || state.presets[0];
+        stamp(`已启动「${p.name} · ${p.min}分钟」`);
+        bot('女仆 · 滚筒被动等待中', `洗衣机开始转啦（预计 ${p.min} 分钟），不占用你的个人专注计时器。`);
+        break;
+      }
+      case 'sim-laundry-focus':
+        state.phase = 'spinning';
+        state.focusTaskRunning = true;
+        sys('并行验证：已同步开启「想做 → 阅读专注计时」，洗衣被动等待与个人主动时迹互不冲突！');
+        break;
+      case 'sim-laundry-finish':
+        state.phase = 'waiting_confirm';
+        stamp('预计时间到 · 停机询问（不自动完结）');
+        bot('女仆 · 衣服晾好了吗？', '洗衣机差不多停了，请在上方运行组件点「我刚晾好了」或「家人晾好了」。');
+        break;
+      case 'sim-laundry-me':
+        state.phase = 'done';
+        state.performer = '我本人';
+        if (state.recordPrepTrace) state.personalTraceMin += 5;
+        user('我刚拿出来晾好啦');
+        bot('女仆 · 已收尾', `本桶洗衣完结${state.recordPrepTrace ? '（已记 5m 主动家务时迹，机器等待未混入）' : ''}。`);
+        break;
+      case 'sim-laundry-helper':
+        state.phase = 'done';
+        state.performer = '家人代劳';
+        user('家人顺手帮我晾了');
+        bot('女仆 · 职责分离确认', '本桶已结案，且因家人代劳，个人家务时迹 +0 分钟。');
+        break;
+      case 'sim-laundry-timeout':
+        state.phase = 'waiting_confirm';
+        sys('超时 4 小时无人回应：系统绝不因为倒计时走完就假装衣服已晾好！保持待取出核实态且不再连环响铃。');
+        break;
+
+      /* 08 CAR */
+      case 'sim-car-kmhit':
+        state.knowCurrentKm = true;
+        state.currentKm = Number(state.lastKm) + Number(state.intervalKm) + 200;
+        state.openTicket = true;
+        stamp(`录入表显 ${state.currentKm.toLocaleString()} km · 里程轨达标`);
+        bot('管家 · 生成唯一保养单', `距上次保养已行驶 ${(state.currentKm - state.lastKm).toLocaleString()} km，达到您按手册设定的里程间隔，已开立本轮唯一保养单。`);
+        break;
+      case 'sim-car-bothhit':
+        if (state.openTicket) {
+          sys('同周期幂等验证（LC07）：时间轨随后也满期了，但本轮保养单已存在，绝不重复开第二张工单！');
+        } else {
+          state.openTicket = true;
+          bot('管家 · 时间轨满期达标', '距上次保养已满设定月数，已开立保养待办单。');
+        }
+        break;
+      case 'sim-car-done': {
+        const km = Math.max(Number(state.currentKm) || 0, Number(state.lastKm) + Number(state.intervalKm));
+        state.lastDate = state.nowDate;
+        state.lastKm = km;
+        state.currentKm = km;
+        state.knowCurrentKm = true;
+        state.openTicket = false;
+        state.serviceCount += 1;
+        user(`保养做完了，完工表显 ${km.toLocaleString()} km`);
+        bot('管家 · 新双轨基线已建立', `总里程保留为 ${km.toLocaleString()} km（不清零），下轮将在 +${state.intervalMonths}个月 或 ${(km + Number(state.intervalKm)).toLocaleString()} km 时提醒。`);
+        break;
+      }
+
+      /* 09 CATFOOD */
+      case 'sim-cat-low':
+        state.unknownNow = false;
+        state.level = state.threshold;
+        bot('管家 · 达到补货阈值', `口粮目前剩 ${state.level}，记得网购补货哦。`);
+        break;
+      case 'sim-cat-order':
+        state.inTransit += 2;
+        user('刚网上下单买了 2 单位');
+        bot('管家 · 已记入在途（粮桶余量不变！）', `在途 +2，快递路上我不再催买；但桶内现有余量仍为 ${state.level}，等拆箱收货再点入库。`);
+        break;
+      case 'sim-cat-receive': {
+        const add = state.inTransit > 0 ? state.inTransit : 2;
+        state.inTransit = 0;
+        state.unknownNow = false;
+        state.level = Math.round((Number(state.level) + add) * 10) / 10;
+        state.freshnessDaysLeft = 30;
+        user(`快递拆箱入库 +${add}`);
+        bot('管家 · 入库完成', `储粮桶水位已更新为 ${state.level}！`);
+        break;
+      }
+      case 'sim-cat-stale':
+        state.unknownNow = true;
+        state.freshnessDaysLeft = 0;
+        sys('35天未盘点：自动转为「待核实（UNKNOWN）」，绝不按估算消耗扣成负数！');
+        break;
+
+      /* 10 TRAVEL */
+      case 'sim-travel-delay':
+        state.departDate = H.addDays(state.departDate, 5);
+        stamp(`改签推迟 · 新出发日 ${state.departDate}`);
+        bot('秘书 · 弹性平移完成', `未完成的准备项提醒已同步顺延至新出发日前；12-11 已打勾的「核对护照签证」锁死在原完成日不动！`);
+        break;
+      case 'sim-travel-cancel':
+        state.canceled = true;
+        sys('行程已取消：未到期提醒全部关闭，已完成签证记录作为真实历史保留。');
+        break;
+
+      /* 11 FRIDGE */
+      case 'sim-fridge-digest':
+        stamp('合并巡检日到达');
+        bot('管家 · 单卡合并清点（声明边界）', '已按您录入的「包装标注日」与「个人自定查看日」合并列示上方批次。提醒：自定查看日仅作检查提示，不代表保质期或可安全食用结论，请以实物状态为准。');
+        break;
+      case 'sim-fridge-empty':
+        state.batches.forEach((b) => { if (!b.date || b.date <= '2026-12-10') b.status = 'done'; });
+        sys('空集静默验证：当前篮内仅剩远未到期的 #B-02，无临期或未知批次，今日巡视 0 消息打扰！');
+        break;
+
+      /* 12 FINDIGEST */
+      case 'sim-fin-settleicbc': {
+        const icbc = state.sources.find((x) => x.id === 's_cc2');
+        if (icbc) icbc.amt = 2100;
+        user('工行12月账单出来了，是 ¥2,100');
+        bot('管家 · 简报投影已实时同步', '工行账单录入后，上方只读简报中「未知金额笔数」已归零，CNY 待付净额自动更新为 ¥30,500，无需在简报里重复记第二遍账。');
+        break;
+      }
+
+      /* 13 READING */
+      case 'sim-read-forward':
+        if (state.progressMode !== 'free_note') state.currentPos = Number(state.currentPos) + 15;
+        state.maxPos = Math.max(state.maxPos, Number(state.currentPos) || 0);
+        state.totalMinutes += 25;
+        user('安静读了 25 分钟，往前推进了书签');
+        bot('秘书 · 书签已挪动', `累计沉浸已达 ${state.totalMinutes} 分钟（无需总页数亦可顺畅记录）。`);
+        break;
+      case 'sim-read-back':
+        if (state.progressMode !== 'free_note') state.currentPos = Math.max(1, Number(state.currentPos) - 12);
+        state.totalMinutes += 20;
+        user('往回翻看前文细品了 20 分钟');
+        bot('秘书 · 回读包容', `累计沉浸时长 +20 分钟（共 ${state.totalMinutes} 分钟），历史最高位置保留为 ${state.maxPos}，绝不倒扣！`);
+        break;
+      case 'sim-read-confirm-finish':
+        state.finished = true;
+        user(`合上书页，第 ${state.round} 遍读完啦！`);
+        bot('秘书 · 本轮阅读封存', `已记录读完《${state.bookTitle}》第 ${state.round} 遍！`);
+        break;
+      case 'sim-read-reread':
+        state.pastRounds.push({ round: state.round, minutes: state.totalMinutes });
+        state.round += 1;
+        state.currentPos = 1;
+        state.maxPos = 1;
+        state.totalMinutes = 0;
+        state.finished = false;
+        stamp(`开启第 ${state.round} 遍重读`);
+        bot('秘书 · 新轮次独立开启', `第 1 遍的时迹与断点已完整封存，现在开始全新的第 ${state.round} 遍书签。`);
+        break;
+
+      /* 14 MEASURE */
+      case 'sim-meas-add':
+        state.entries.push({ id: 'M-' + (state.entries.length + 1), date: '12-07', sys: state.draftSys, dia: state.draftDia, hr: state.draftHr, rev: 1 });
+        user(`记录今日晨起：${state.draftSys}/${state.draftDia} mmHg，心率 ${state.draftHr}`);
+        bot('妈妈 · 成组读数已保存', '三项关联读数已作为同一次观测原子写入，7日滚动均值已同步更新。');
+        break;
+      case 'sim-meas-fix': {
+        const bad = state.entries.find((e) => e.id === 'M-3');
+        if (bad) { bad.sys = 118; bad.rev = 2; bad.typoHint = false; }
+        user('把 12-05 手抖输错的高压 218 原位更正为 118');
+        bot('妈妈 · 原位修订生效（LC19）', '已将 12-05 记录修订为 118/80 mmHg (v2)，保留原始录入审计，不做“-100差量”错误冲抵，近7日均值已回归真实正常值！');
+        break;
+      }
+      case 'sim-meas-twice':
+        state.entries.push({ id: 'M-9', date: '12-06', sys: 114, dia: 74, hr: 66, rev: 1 });
+        sys(`已录入 12-06 同日第二次测量 (114/74)：当前按「${state.sameDayRule === 'latest' ? '同日末次' : '逐条全部'}」口径自动重算窗口统计。`);
+        break;
+
+      /* 15 RECALL */
+      case 'sim-recall-adopt':
+        state.pool[0].adopted = true;
+        user('把这张旧灵感采纳进「想做」梦想！');
+        bot('秘书 · 已创建梦想', '已显式生成新梦想，原便签进入 90 天冷却。');
+        break;
+      case 'sim-recall-keep':
+        sys('已合上便签：零待办、零角标，90天内不再重复翻出。');
+        break;
+      case 'sim-recall-empty':
+        sys('空池静默验证：合格旧笔记均在冷却期且私密日记禁止读取，本轮保持彻底安静。');
+        break;
+
+      /* 16 MOM */
+      case 'sim-mom-call':
+        state.lastValidContact = state.nowDate;
+        state.lastContactKind = '电话聊家常 20 分钟';
+        user('刚给妈妈打了电话！');
+        bot('妈妈 · 温暖留痕', `已记在 ${state.nowDate}。`);
+        break;
+      case 'sim-mom-backfill':
+        state.lastValidContact = '2026-12-04';
+        state.lastContactKind = '微信语音通话';
+        user('其实周五微信聊过了，补记一下');
+        bot('妈妈 · 免审问补记完成', '好呀，已补记在 12-04，下次从 12-04 起温和计算牵挂跨度。');
+        break;
+      case 'sim-mom-missed':
+        user('刚打过去没接通');
+        bot('妈妈 · 如实区分（未接通 ≠ 已联系）', `记下拨过未接通啦，最近有效联系仍保留为 ${state.lastValidContact}，我先冷却 ${state.cooldownDays} 天再看。`);
+        break;
+      case 'sim-mom-silence':
+        sys('C级柔性关怀：未点击回应自动进入 7 天冷却，绝不连催，零完成率统计。');
+        break;
+
+      /* 17 LEND */
+      case 'sim-lend-create':
+        state.slips.unshift({
+          id: 'L-0' + (state.slips.length + 1),
+          item: state.draftItem || '借出物品',
+          qty: Number(state.draftQty) || 1,
+          returned: 0,
+          person: state.draftPerson || '朋友',
+          date: state.nowDate,
+          tone: state.defaultTone,
+          open: true
+        });
+        user(`新建借物凭条：把「${state.draftItem}」×${state.draftQty} 借给了${state.draftPerson}`);
+        bot('管家 · 借物凭条已入账', `已套用你的默认偏好（${state.defaultTone === 'memo' ? '仅留底不催' : '温和私下询问，绝不标逾期'}）独立建单。`);
+        break;
+      case 'sim-lend-partial': {
+        const sl = state.slips.find((x) => x.id === (dataset.slip || 'L-01')) || state.slips[0];
+        if (sl && sl.returned < sl.qty) {
+          sl.returned += 1;
+          if (sl.returned >= sl.qty) sl.open = false;
+          user(`${sl.person}先还了 1 件`);
+          bot('管家 · 分批核销', sl.open ? `已记收回 1 件，尚余 ${sl.qty - sl.returned} 件未还，凭条保持开放。` : '全部件数已收回结案！');
+        }
+        break;
+      }
+      case 'sim-lend-all': {
+        const sl = state.slips.find((x) => x.id === (dataset.slip || 'L-01')) || state.slips[0];
+        if (sl) {
+          sl.returned = sl.qty;
+          sl.open = false;
+          user(`${sl.person}把「${sl.item}」全部还清啦`);
+          bot('管家 · 凭条结案', '已全部核销归档，停止后续跟进。');
+        }
+        break;
+      }
+      case 'sim-lend-gentleask':
+        bot('管家 · 私下温和询问（无逾期红标）', '林澄借走的器材最近还在用吗？问过了还在用就点顺延，不伤朋友和气。');
+        break;
+
+      /* 18 PC */
+      case 'sim-pc-apply':
+        state.transferred = true;
+        user(`确认将主力电脑角色切换至「${state.newName}」`);
+        bot('管家 · 一次性角色交接完成（LC17）', `「主力电脑」现已指向「${state.newName}」，继承的 ${state.rules.filter((r) => r.inherit).length} 条规则从今日起按新机计周期；旧机的历史时迹与未结售后原封不动留在旧机。`);
+        break;
+      case 'sim-pc-oldrepair':
+        bot('管家 · 旧机遗留售后独立结案（LC20）', `「${state.oldName}」寄修屏幕已收回结案，费用 ¥680 准确记在旧机实体下，未污染新电脑档案！`);
+        break;
+
+      /* 19 AWAY */
+      case 'sim-away-mid':
+        state.active = true;
+        stamp('2026-12-12 · 旅途中');
+        sys('临时覆盖层生效中：倒垃圾与清洁已被临时遮罩压制；信用卡账单照常刚性穿透。');
+        break;
+      case 'sim-away-midedit':
+        state.active = true;
+        state.midTripUserEditedRule = true;
+        state.ccAdvanceDays = 5;
+        user('（人在旅途中）我刚主动把招行卡的还款提醒从提前3天改成了提前5天！');
+        bot('管家 · 旅途主动修改已直接写入底层规则', '已将招行卡规则修改为「提前 5 天提醒」。请接着点「② 返程解除覆盖」，验证返程绝不会用旧快照把这项修改冲掉！');
+        break;
+      case 'sim-away-return':
+        state.active = false;
+        state.nowDate = state.untilDate;
+        stamp(`${state.untilDate} · 返程解除离家临时覆盖`);
+        bot('管家 · 仅解除临时覆盖（绝不回滚旅途修改！）', `欢迎回家！\n1. 离家临时覆盖已解除，期间错过的日常倒垃圾与清洁翻篇不补发刷屏\n2. ${state.midTripUserEditedRule ? '★ 旅途中你主动改为「提前 5 天」的招行卡设置 100% 完好保留，绝未被快照覆盖回滚！' : '底层规则如常运行'}\n3. 记得从${state.handoffPerson}处接回猫咪日常照护哦。`);
+        break;
+    }
+  };
+})();
+
+
+// === app.js ===
+/* 主应用壳层 · 四阶段生命周期呈现、无损输入绑定与 19 场景事件编排 */
+(function () {
+  const H = window.LAB_HELPERS;
+  const esc = H.esc;
+
+  const INIT_ALL = Object.assign({}, window.INIT_STATES_A, window.INIT_STATES_B);
+  const CONTRACTS_ALL = Object.assign({}, window.CONTRACTS_A, window.CONTRACTS_B);
+  const SETUP_ALL = Object.assign({}, window.RENDER_SETUP_A, window.RENDER_SETUP_B);
+  const DAILY_ALL = Object.assign({}, window.RENDER_DAILY_A, window.RENDER_DAILY_B);
+
+  const store = {
+    mode: 'lab', // lab | matrix | system
+    currentId: 'bedsheet',
+    matrixFilter: 'all',
+    activeSysDemo: 'LS-425',
+    states: {},
+    chats: {}
+  };
+
+  window.LAB_SCENARIOS.forEach((sc) => {
+    store.states[sc.id] = INIT_ALL[sc.id]();
+    store.chats[sc.id] = window.INIT_CHATS[sc.id](store.states[sc.id]);
+  });
+
+  function currentScenario() {
+    return window.LAB_SCENARIOS.find((x) => x.id === store.currentId) || window.LAB_SCENARIOS[0];
+  }
+
+  function renderContractHtml(sc, st) {
+    return `
+      <div class="contract-head">
+        <span>📜 初次建立结果预览（普通用户可读契约）</span>
+        <span class="mono" style="font-weight:500">V1 确定性规则</span>
+      </div>
+      <div class="contract-text">${CONTRACTS_ALL[sc.id](st)}</div>
+      <div class="contract-omitted">
+        <strong>边界与减法：</strong>
+        ${sc.omitted.map((o) => `<span>• ${esc(o)}</span>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderChatStreamHtml(sc, chatList) {
+    const avatarChar = { '管家': '管', '秘书': '秘', '妈妈': '妈', '女仆': '仆' }[sc.role] || '助';
+    return chatList.map((m) => {
+      if (m.kind === 'stamp') return `<div class="chat-stamp">${esc(m.text)}</div>`;
+      if (m.kind === 'sys') return `<div class="chat-sys-note">${esc(m.text)}</div>`;
+      if (m.kind === 'user') return `<div class="chat-row user"><div class="chat-bubble">${esc(m.text)}</div></div>`;
+      return `
+        <div class="chat-row">
+          <div class="role-avatar ${sc.roleCls}" aria-hidden="true">${avatarChar}</div>
+          <div class="chat-bubble">
+            ${m.kicker ? `<div class="bubble-kicker"><span>${esc(m.kicker)}</span><span class="mono">${esc(sc.ls)}</span></div>` : ''}
+            <div style="white-space:pre-line">${esc(m.text)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderXrayHtml(sc, st) {
+    const cells = window.BUILD_XRAY(sc.id, st);
+    return `
+      <div class="xray-title">
+        <span>🔬 底层单一事实源透视（同一事实零重复 · 未知 ≠ 0 · 无记录 ≠ 未发生）</span>
+        <span class="lab-pill-badge ${sc.engineReady ? 'olive' : 'amber'}">${esc(sc.engineBadge)}</span>
+      </div>
+      <div class="xray-grid">
+        ${cells.map(([k, v]) => `<div class="xray-cell"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}
+      </div>
+      <div class="engine-honesty-bar">
+        <span>${sc.engineReady ? '🟢' : '🟠'}</span>
+        <div><strong>工程与原型边界：</strong>${esc(sc.engineDetail)}</div>
+      </div>
+    `;
+  }
+
+  function renderLabMode() {
+    const sc = currentScenario();
+    const st = store.states[sc.id];
+    const idx = window.LAB_SCENARIOS.findIndex((x) => x.id === sc.id);
+    const prevSc = window.LAB_SCENARIOS[idx - 1];
+    const nextSc = window.LAB_SCENARIOS[idx + 1];
+    const triggers = window.SIM_TRIGGERS[sc.id] || [];
+
+    return `
+      <div class="lifecycle-banner" aria-label="四阶段交互生命周期">
+        <div class="lc-step">
+          <small>STAGE 01 · 发现</small>
+          <strong>我需要软件帮什么？</strong>
+          <span>角色建议与自然场景入口</span>
+        </div>
+        <div class="lc-step">
+          <small>STAGE 02 · 建立（1 次）</small>
+          <strong>初次交代职责</strong>
+          <span>极简骨架，简单提醒10秒设完</span>
+        </div>
+        <div class="lc-step priority">
+          <small>STAGE 03 · 日常使用（1000 次 · 最高优先级）</small>
+          <strong>高频顺手运行组件</strong>
+          <span>旋钮、书签、凭条、速记板独立设计</span>
+        </div>
+        <div class="lc-step">
+          <small>STAGE 04 · 维护与演进</small>
+          <strong>调整、交接与分层沉默</strong>
+          <span>重要义务不消失 · 覆盖退场不回滚</span>
+        </div>
+      </div>
+
+      <div class="mobile-picker-bar">
+        <label for="mobile-sc-select" style="font-size:12.5px;font-weight:700;white-space:nowrap">场景：</label>
+        <select id="mobile-sc-select">
+          ${window.LAB_SCENARIOS.map((item) => `<option value="${item.id}" ${item.id === sc.id ? 'selected' : ''}>${item.num} · ${esc(item.title)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="lab-workbench">
+        <aside class="nav-rail" aria-label="19种定性代表性场景">
+          ${window.LAB_GROUPS.map((g) => `
+            <div class="nav-group">
+              <div class="nav-group-label">${esc(g.label)}</div>
+              ${window.LAB_SCENARIOS.filter((x) => x.group === g.id).map((item) => `
+                <button type="button" class="nav-item" data-pick-sc="${item.id}" aria-current="${item.id === sc.id ? 'true' : 'false'}">
+                  <span class="nav-num">${item.num}</span>
+                  <span class="nav-title-wrap">
+                    <span class="nav-title">${esc(item.title)}</span>
+                    <span class="nav-paradigm">${esc(item.paradigm)}</span>
+                  </span>
+                  <span class="nav-dot ${item.engineReady ? 'ready' : 'explore'}" title="${esc(item.engineBadge)}"></span>
+                </button>
+              `).join('')}
+            </div>
+          `).join('')}
+        </aside>
+
+        <div class="stage-wrap">
+          <section class="stage-header">
+            <div style="min-width:0;flex:1">
+              <div class="stage-title-row">
+                <span class="lab-pill-badge olive mono">${esc(sc.num)} / 19 · ${esc(sc.ls)}</span>
+                <span class="lab-pill-badge slate">${esc(sc.decision)}</span>
+                <span class="lab-pill-badge">角色：${esc(sc.role)}</span>
+                <span class="lab-pill-badge ${sc.engineReady ? 'olive' : 'amber'}">${sc.engineReady ? '🟢 引擎核心已就绪' : '🟠 含原型探索扩展'}</span>
+              </div>
+              <h1 class="stage-h1">${esc(sc.title)} <span style="font-weight:400;font-size:0.62em;color:var(--ink-secondary)">— ${esc(sc.paradigm)}</span></h1>
+              <p class="stage-subtitle">${esc(sc.subtitle)}</p>
+              <div class="discover-strip">
+                <span><strong>01 发现入口：</strong>${esc(sc.discover)}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn sm" data-reset-sc="${sc.id}">↺ 重置本场景</button>
+              ${prevSc ? `<button type="button" class="btn sm" data-pick-sc="${prevSc.id}">← ${esc(prevSc.title)}</button>` : ''}
+              ${nextSc ? `<button type="button" class="btn sm primary" data-pick-sc="${nextSc.id}">下一项：${esc(nextSc.title)} →</button>` : ''}
+            </div>
+          </section>
+
+          <div class="stage-theater">
+            <!-- Left: STAGE 02 Initial Configuration (Used Once) -->
+            <section class="panel-card setup-card" aria-label="初次配置界面">
+              <div class="panel-topbar">
+                <div>
+                  <div class="panel-step-tag slate">STAGE 02 · 初次配置（仅做 1 次）</div>
+                  <h2>${esc(sc.setupRole)}</h2>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div id="setup-mount">${SETUP_ALL[sc.id](st)}</div>
+                <div id="contract-mount" class="contract-box">${renderContractHtml(sc, st)}</div>
+              </div>
+            </section>
+
+            <!-- Right: STAGE 03 High-Frequency Runtime Widget (Used 1000x) + STAGE 04 Evolution -->
+            <section class="panel-card daily-card" aria-label="日常运行组件与长期维护模拟">
+              <div class="daily-widget-surface">
+                <div class="daily-widget-head">
+                  <strong>★ STAGE 03 · 日常高频运行组件（使用 1,000 次 · 最高设计优先级）</strong>
+                  <span class="lab-pill-badge olive">${esc(sc.dailyRole)}</span>
+                </div>
+                <div id="daily-mount">${DAILY_ALL[sc.id](st)}</div>
+              </div>
+
+              <div class="sim-clock-bar">
+                <span>🕒 模拟日期：<strong id="clock-label" class="mono">${esc(st.nowDate || '2026-12-07')}</strong></span>
+                <span style="opacity:.8">STAGE 04 · 长期维护、变化与沉默演进</span>
+              </div>
+
+              <div class="sim-triggers">
+                <span class="sim-triggers-label">模拟时间与异常变化：</span>
+                ${triggers.map(([act, lbl]) => `<button type="button" class="btn sm" data-sim="${act}">${esc(lbl)}</button>`).join('')}
+              </div>
+
+              <div id="chat-mount" class="sim-chat-stream" role="log" aria-live="polite">
+                ${renderChatStreamHtml(sc, store.chats[sc.id])}
+              </div>
+
+              <div id="xray-mount" class="xray-strip">
+                ${renderXrayHtml(sc, st)}
+              </div>
+            </section>
+          </div>
+
+          <!-- 6 Research Questions -->
+          <section class="panel-card" aria-label="场景六问拆解">
+            <div class="panel-topbar">
+              <div>
+                <div class="panel-step-tag">DESIGN RESEARCH · 六问拆解</div>
+                <h2>「${esc(sc.title)}」现实逻辑、信息减法与长期演进</h2>
+              </div>
+            </div>
+            <div class="res-grid">
+              ${sc.q6.map(([q, a]) => `
+                <div class="res-item">
+                  <div class="res-q">${esc(q)}</div>
+                  <div class="res-a">${esc(a)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMatrixMode() {
+    return `
+      <div class="mat-summary-cards">
+        <div class="mat-stat-card">
+          <small style="color:var(--ink-muted)">总库构成</small>
+          <div class="mat-stat-num">462 + 9</div>
+          <p style="font-size:12px;color:var(--ink-secondary);margin-top:4px">462 条用户生活需求 + 9 条系统后台自检（不放入新建入口）。</p>
+        </div>
+        <div class="mat-stat-card">
+          <small style="color:var(--ink-muted)">定性代表母型</small>
+          <div class="mat-stat-num">19 <span style="font-size:13px;font-weight:500">项</span></div>
+          <p style="font-size:12px;color:var(--ink-secondary);margin-top:4px">含「换床单」10秒效率对照组、「找空闲时间」、「财务简报」与「多字段测量」。</p>
+        </div>
+        <div class="mat-stat-card">
+          <small style="color:var(--ink-muted)">关键结构分离</small>
+          <div class="mat-stat-num">1× vs 1000×</div>
+          <p style="font-size:12px;color:var(--ink-secondary);margin-top:4px">初次配置页与日常高频运行组件（旋钮/凭条/书签/速记）彻底拆开设计。</p>
+        </div>
+        <div class="mat-stat-card">
+          <small style="color:var(--ink-muted)">覆盖率口径声明</small>
+          <div class="mat-stat-num" style="font-size:20px;line-height:1.4">定性探索阶段</div>
+          <p style="font-size:12px;color:var(--ink-secondary);margin-top:4px">场景间存在复合机制交叠；在逐条映射与配置验收完成前，不宣称未经实测的覆盖率数字。</p>
+        </div>
+      </div>
+
+      <div class="mat-table-wrap">
+        <h2 style="font-family:var(--font-serif);font-size:20px;margin-bottom:10px">19 个代表性场景：「02 初次配置」与「03 日常运行组件」分离对照表</h2>
+        <table class="mat-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>场景</th>
+              <th>02 初次配置（1 次）</th>
+              <th>03 日常高频运行组件（1000 次）/ 04 维护</th>
+              <th>引擎状态</th>
+              <th>进入</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${window.LAB_SCENARIOS.map((s) => `
+              <tr>
+                <td class="mono"><b>${s.num}</b><br><small style="color:var(--ink-muted)">${esc(s.ls)}</small></td>
+                <td><strong>${esc(s.title)}</strong><br><small style="color:var(--ink-muted)">${esc(s.decision)}</small></td>
+                <td>${esc(s.setupRole)}</td>
+                <td><strong>${esc(s.dailyRole)}</strong></td>
+                <td><span class="lab-pill-badge ${s.engineReady ? 'olive' : 'amber'}">${s.engineReady ? '核心就绪' : '含探索扩展'}</span></td>
+                <td><button type="button" class="btn sm soft" data-jump-sc="${s.id}">体验 ↗</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderSystemMode() {
+    const activeItem = window.LAB_SYSTEM_MAINTENANCE.find((x) => x.ls === store.activeSysDemo) || window.LAB_SYSTEM_MAINTENANCE[0];
+    const demoCards = {
+      'LS-425': {
+        role: '管家 · 按事务性质三级分层处理沉默（绝不一刀切挂起！）',
+        text: '• 【A级重要义务 · 招行信用卡还款】连续未回应 → 绝不静默消失！未结旧账常驻顶部待核实，下月新账期照常提醒。\n• 【B级弹性维护 · 更换床单】连续3轮未回应 → 保持规则有效，温和附问「要不要把14天调宽到21天？」\n• 【C级柔性偶遇 · 灵感召回/联系妈妈】未回应 → 自然冷却翻篇，零积压红点。'
+      },
+      'LS-424': { role: '管家 · 半年度委托盘点', text: '半年到了，这是你目前启用中的主动规则摘要清单。系统不会自动替你关停任何一项，不再需要的可手动归档。' },
+      'LS-426': { role: '妈妈 · 暂停到期轻询', text: '你手动设置的「暂停联系提醒一个月」今天到期啦，要恢复周末傍晚轻拍还是继续暂停？' },
+      'LS-427': { role: '管家 · 数据陈旧转待核（未知≠0）', text: '里程读数已超 90 天未更新，现标为「待核实（不作0km算）」，避免失真推算。' },
+      'LS-428': { role: '管家 · 依赖异常原地挂起', text: '关联抽屉已归档，规则原地安全挂起待重指派，绝不擅自改投其他聊天。' },
+      'LS-429': { role: '系统边界 · 通知能力诚实告知', text: '站内消息与角标可靠写入；系统级后台代理提醒受操作系统配额约束，不作虚假锁屏必达承诺。' },
+      'LS-430': { role: '系统边界 · 局域网单权威端执行', text: '仅在手机主本执行一次规则调度，扫码电脑端同步只读回执，绝不双发。' },
+      'LS-431': { role: '管家 · 旧备份恢复防洪峰', text: '从半年前备份恢复：错过的40余条普通日常提醒已静默归档免刷屏，2笔未结清账单与借物完整保留呈现！' },
+      'LS-432': { role: '系统边界 · 同周期幂等去重', text: '保养的时间轨与里程轨先后达标，已按周期键合并为唯一一张保养工单，零重复事实。' }
+    }[activeItem.ls];
+
+    return `
+      <div class="stage-header" style="margin-bottom:16px">
+        <div>
+          <h2 style="font-family:var(--font-serif);font-size:21px">系统自身维护 9 项（LS-424 ~ LS-432）与分层沉默准则</h2>
+          <p class="stage-subtitle">这 9 项不出现在用户的「新建预设」列表里，而是作为系统底层守护运行。重点修正：长期无回应严格按事务性质分级，重要义务绝不静默消失。</p>
+        </div>
+      </div>
+
+      <div class="stage-theater">
+        <div class="sys-grid">
+          ${window.LAB_SYSTEM_MAINTENANCE.map((m) => `
+            <button type="button" class="sys-card" style="border-color:${m.ls === activeItem.ls ? 'var(--olive-trust)' : 'var(--rule-hairline)'};background:${m.ls === activeItem.ls ? 'var(--olive-soft)' : '#fff'}" data-sys-pick="${m.ls}">
+              <span class="mono" style="font-size:11px;color:var(--olive-trust);font-weight:700">${m.ls} · ${m.p}</span>
+              <strong style="font-size:13.5px">${esc(m.title)}</strong>
+              <p style="font-size:12px;color:var(--ink-secondary)">${esc(m.desc)}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <section class="panel-card daily-card">
+          <div class="panel-topbar">
+            <div>
+              <div class="panel-step-tag">${activeItem.ls} · 守护行为示意</div>
+              <h2>${esc(activeItem.title)}</h2>
+            </div>
+            <span class="lab-pill-badge amber">原型探索协议</span>
+          </div>
+          <div class="sim-chat-stream" style="min-height:220px">
+            <div class="chat-row">
+              <div class="role-avatar">管</div>
+              <div class="chat-bubble">
+                <div class="bubble-kicker"><span>${esc(demoCards.role)}</span><span class="mono">${activeItem.ls}</span></div>
+                <div style="white-space:pre-line">${esc(demoCards.text)}</div>
+              </div>
+            </div>
+            <div class="chat-sys-note">核心保证：${esc(activeItem.action)}</div>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderApp() {
+    const root = document.getElementById('lab-root');
+    document.querySelectorAll('[data-mode-tab]').forEach((btn) => {
+      btn.setAttribute('aria-selected', btn.dataset.modeTab === store.mode ? 'true' : 'false');
+    });
+    if (store.mode === 'lab') root.innerHTML = renderLabMode();
+    else if (store.mode === 'matrix') root.innerHTML = renderMatrixMode();
+    else root.innerHTML = renderSystemMode();
+  }
+
+  function refreshPanels(preserveInputs) {
+    if (store.mode !== 'lab') { renderApp(); return; }
+    const sc = currentScenario();
+    const st = store.states[sc.id];
+    if (!preserveInputs) {
+      const sEl = document.getElementById('setup-mount');
+      if (sEl) sEl.innerHTML = SETUP_ALL[sc.id](st);
+      const dEl = document.getElementById('daily-mount');
+      if (dEl) dEl.innerHTML = DAILY_ALL[sc.id](st);
+    }
+    const cEl = document.getElementById('contract-mount');
+    if (cEl) cEl.innerHTML = renderContractHtml(sc, st);
+    const chEl = document.getElementById('chat-mount');
+    if (chEl) {
+      chEl.innerHTML = renderChatStreamHtml(sc, store.chats[sc.id]);
+      chEl.scrollTop = chEl.scrollHeight;
+    }
+    const xEl = document.getElementById('xray-mount');
+    if (xEl) xEl.innerHTML = renderXrayHtml(sc, st);
+    const clk = document.getElementById('clock-label');
+    if (clk) clk.textContent = st.nowDate || '2026-12-07';
+  }
+
+  document.addEventListener('click', (ev) => {
+    const modeBtn = ev.target.closest('[data-mode-tab]');
+    if (modeBtn) { store.mode = modeBtn.dataset.modeTab; renderApp(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+
+    const pickBtn = ev.target.closest('[data-pick-sc]');
+    if (pickBtn) { store.currentId = pickBtn.dataset.pickSc; renderApp(); return; }
+
+    const jumpBtn = ev.target.closest('[data-jump-sc]');
+    if (jumpBtn) { store.currentId = jumpBtn.dataset.jumpSc; store.mode = 'lab'; renderApp(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+
+    const sysBtn = ev.target.closest('[data-sys-pick]');
+    if (sysBtn) { store.activeSysDemo = sysBtn.dataset.sysPick; renderApp(); return; }
+
+    const resetBtn = ev.target.closest('[data-reset-sc]');
+    if (resetBtn) {
+      const id = resetBtn.dataset.resetSc;
+      store.states[id] = INIT_ALL[id]();
+      store.chats[id] = window.INIT_CHATS[id](store.states[id]);
+      refreshPanels(false);
+      return;
+    }
+
+    const simBtn = ev.target.closest('[data-sim]');
+    if (simBtn) {
+      const sc = currentScenario();
+      window.HANDLE_SIM_ACTION(sc.id, simBtn.dataset.sim, store.states[sc.id], store.chats[sc.id], simBtn.dataset);
+      refreshPanels(false);
+      return;
+    }
+
+    const actEl = ev.target.closest('[data-act]');
+    if (actEl) {
+      const sc = currentScenario();
+      const st = store.states[sc.id];
+      const act = actEl.dataset.act;
+      const val = actEl.dataset.val;
+
+      switch (act) {
+        case 'bs-days':
+          st.intervalDays = Number(val);
+          if (st.lastDoneDate) st.nextRemindDate = H.addDays(st.lastDoneDate, st.intervalDays);
+          break;
+        case 'bs-startmode':
+          st.startMode = val;
+          if (val === 'first_remind') st.nextRemindDate = st.firstRemindDate;
+          else if (val === 'known_last') { st.lastDoneDate = st.lastDoneDate || '2026-11-28'; st.nextRemindDate = H.addDays(st.lastDoneDate, st.intervalDays); }
+          else { st.lastDoneDate = null; st.nextRemindDate = null; }
+          break;
+
+        case 'clean-toggle': st.rooms[Number(val)].on = !st.rooms[Number(val)].on; break;
+        case 'clean-days': { const [ri, d] = val.split(':').map(Number); st.rooms[ri].days = d; break; }
+        case 'clean-boot': st.unknownStartMode = val; break;
+
+        case 'shift-brush': st.activeBrush = val; break;
+        case 'shift-paint': st.cycle[Number(val)] = st.activeBrush; break;
+        case 'shift-anchor': st.anchorMode = val; break;
+        case 'shift-swap-day':
+          if (st.swaps[val]) delete st.swaps[val];
+          else st.swaps[val] = st.activeBrush;
+          break;
+
+        case 'meds-dur': st.durationMode = val; break;
+        case 'meds-toggle-slot': st.slots[Number(val)].on = !st.slots[Number(val)].on; break;
+        case 'meds-check-daily': {
+          const k = `${st.nowDate}|${val}`;
+          st.records[k] = st.records[k] === 'confirmed' ? null : 'confirmed';
+          break;
+        }
+
+        case 'fs-win': st.windowPref = val; break;
+        case 'fs-min':
+          st.minMinutes = Number(val);
+          st.candidates.forEach((c) => { if (!c.conflict) c.ok = c.freeMin >= st.minMinutes; });
+          break;
+        case 'fs-avoid-shift': st.avoidShift = actEl.checked; break;
+        case 'fs-avoid-appt': st.avoidAppt = actEl.checked; break;
+
+        case 'laundry-cfg-preset':
+          if (st.presets.filter((p) => p.enabled).length > 1 || !st.presets[Number(val)].enabled) {
+            st.presets[Number(val)].enabled = !st.presets[Number(val)].enabled;
+          }
+          break;
+        case 'laundry-toggle-trace': st.recordPrepTrace = actEl.checked; break;
+        case 'laundry-quick-spin':
+          st.activePresetId = val;
+          st.phase = 'spinning';
+          window.HANDLE_SIM_ACTION('laundry', 'laundry-started', st, store.chats.laundry);
+          break;
+
+        case 'car-spec':
+          st.specPreset = val;
+          if (val === 'synthetic') { st.intervalMonths = 12; st.intervalKm = 10000; }
+          else if (val === 'mineral_ex') { st.intervalMonths = 6; st.intervalKm = 5000; }
+          else { st.intervalMonths = 12; st.intervalKm = 20000; }
+          break;
+        case 'car-save-reading':
+          st.knowCurrentKm = true;
+          if (Number(st.currentKm) >= Number(st.lastKm) + Number(st.intervalKm)) st.openTicket = true;
+          break;
+        case 'car-toggle-unknown': st.knowCurrentKm = !st.knowCurrentKm; break;
+
+        case 'cat-fidelity':
+          st.fidelity = val;
+          if (val === 'rough') { st.level = 10; st.threshold = 5; }
+          else if (val === 'bag') { st.level = 1.5; st.threshold = 1; }
+          else { st.level = 1.8; st.threshold = 0.5; }
+          break;
+        case 'cat-th': st.threshold = Number(val); break;
+
+        case 'travel-cfg-on': st.items[Number(val)].on = actEl.checked; break;
+        case 'travel-toggle-done': {
+          const it = st.items.find((x) => x.id === val);
+          if (it) it.doneAt = it.doneAt ? null : st.nowDate;
+          break;
+        }
+
+        case 'fridge-every': st.inspectEveryDays = Number(val); break;
+        case 'fridge-lead': st.warnLeadDays = Number(val); break;
+        case 'fridge-honest-add':
+          st.batches.unshift({
+            id: 'B-0' + (st.nextSeq++),
+            name: st.newBatchName || '新入篮物品',
+            kind: st.newDateKind,
+            date: st.newDateKind === 'unknown' ? null : st.newDateVal,
+            status: 'active'
+          });
+          break;
+        case 'fridge-eat': {
+          const b = st.batches.find((x) => x.id === val);
+          if (b) b.status = 'done';
+          break;
+        }
+
+        case 'fin-src': st.sources[Number(val)].on = actEl.checked; break;
+        case 'fin-win': st.windowDays = Number(val); break;
+
+        case 'read-mode':
+          st.progressMode = val;
+          if (val === 'percent') { st.currentPos = 36; st.maxPos = 36; }
+          else if (val === 'chapter') { st.currentPos = 8; st.maxPos = 8; }
+          else if (val === 'pages_opt') { st.currentPos = 58; st.maxPos = 58; }
+          break;
+
+        case 'meas-rule': st.sameDayRule = val; break;
+        case 'recall-room': st.rooms[Number(val)].allowed = !st.rooms[Number(val)].allowed; break;
+        case 'recall-age': st.minAgeDays = Number(val); break;
+        case 'mom-span': st.spanDays = Number(val); break;
+        case 'lend-def-tone': st.defaultTone = val; break;
+        case 'pc-rule': st.rules[Number(val)].inherit = actEl.checked; break;
+
+        case 'away-confirm-handoff': st.handoffConfirmed = !st.handoffConfirmed; break;
+        case 'away-cycle-lane': {
+          const order = ['mute', 'handoff', 'allow'];
+          const r = st.rules.find((x) => x.id === val);
+          if (r) r.lane = order[(order.indexOf(r.lane) + 1) % 3];
+          break;
+        }
+      }
+      refreshPanels(false);
+    }
+  });
+
+  document.addEventListener('input', (ev) => {
+    const t = ev.target;
+    if (t.id === 'mobile-sc-select') { store.currentId = t.value; renderApp(); return; }
+
+    const sc = currentScenario();
+    const st = store.states[sc.id];
+
+    if (t.dataset.bind) {
+      st[t.dataset.bind] = t.value;
+      if (sc.id === 'bedsheet' && t.dataset.bind === 'firstRemindDate') st.nextRemindDate = t.value;
+      refreshPanels(true);
+    } else if (t.dataset.num) {
+      const n = Number(t.value);
+      if (Number.isFinite(n) && n >= 0) {
+        st[t.dataset.num] = n;
+        if (sc.id === 'reading' && t.dataset.num === 'currentPos') st.maxPos = Math.max(st.maxPos, n);
+        refreshPanels(true);
+      }
+    } else if (t.dataset.slotTime !== undefined) {
+      st.slots[Number(t.dataset.slotTime)].time = t.value;
+      refreshPanels(true);
+    } else if (t.dataset.ccDue) {
+      const cyc = st.cycles.find((c) => c.id === t.dataset.ccDue);
+      if (cyc) { cyc.actualDue = t.value; cyc.dueVerified = true; }
+      refreshPanels(true);
+    } else if (t.dataset.range) {
+      const key = t.dataset.range;
+      st[key] = Number(t.value);
+      const lbl = t.closest('.cc-slider-box')?.querySelector('b.mono');
+      if (lbl) lbl.textContent = `${st[key]} 日`;
+      refreshPanels(true);
+    }
+  });
+
+  document.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.dataset.bind || t.dataset.num || t.dataset.range || t.dataset.ccDue) {
+      refreshPanels(false);
+    }
+  });
+
+  renderApp();
+})();
+
+  </script>
+</body>
+</html>

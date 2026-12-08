@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "steps": [
+    {"minute": 0, "command": {"op": "define_life_subject", "engineSubject": {"id":"supplies", "title":"Materials", "group":"inventory", "revision":0}}},
+    {"minute": 0, "command": {"op": "define_life_policy", "enginePolicy": {"id":"restock", "version":1, "kind":"threshold", "title":"Check supplies", "subjectId":"supplies", "roomId":"work", "graceMinutes":120, "metric":"mass", "unit":"g", "threshold":500, "compare":"lt", "freshnessDays":2}}},
+    {"minute": 0, "command": {"op": "record_life_observation", "engineObservation": {"id":"opening", "subjectId":"supplies", "metric":"mass", "kind":"absolute", "value":0.45, "unit":"kg", "at":1796684400000}}},
+    {"minute": 1, "check": "policies"},
+    {"minute": 1, "restart": true},
+    {"minute": 1, "check": "policies"},
+    {"minute": 1, "command": {"op": "query_life_engine", "engineQuery": {"kind":"measurement", "subjectId":"supplies", "metric":"mass", "unit":"g"}}}
+  ]
+}

@@ -1,0 +1,30 @@
+/* Chat review candidate only. These rules are not loaded by desktop/web. */
+/* Let the workspace own scrolling. A clipped flex child could scroll internally
+   during the envelope transition and leave the top writing actions under the heading. */
+html[data-preview="chat-review"] #mailbox {
+  flex: none;
+  overflow: visible;
+}
+
+html[data-preview="chat-review"] #mailbox-back,
+html[data-preview="chat-review"] #chat-dialog .chat-dialog-back {
+  min-height: 44px;
+}
+
+/* Keep the question on the paper and as the input's accessible name, not twice visually. */
+html[data-preview="chat-review"] #mailbox :is(.mail-section:has(> h4) > .mail-label, .mail-section:has(> h4) > .mail-block > .mail-label):has(> textarea) {
+  font-size: 0;
+  gap: 0;
+}
+
+@media (max-width: 680px) {
+  html[data-preview="chat-review"] .shell[data-view="mailbox"] #workspace {
+    scroll-padding-block: 132px 16px;
+  }
+  html[data-preview="chat-review"] #mailbox .mailbox-heading {
+    padding-bottom: 10px;
+  }
+  html[data-preview="chat-review"] #mailbox-subtitle {
+    margin-top: 6px;
+  }
+}

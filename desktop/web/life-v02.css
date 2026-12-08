@@ -1,0 +1,557 @@
+/* Optional v0.2 adapter. Values belong to docs/design/v02/life-tokens.css.
+   Loaded by the current Web server when v0.2 is requested. */
+html[data-theme="life-v02"] {
+  --ink: var(--life-semantic-text);
+  --muted: var(--life-semantic-text-secondary);
+  --paper: var(--life-semantic-background);
+  --cream: var(--life-semantic-panel);
+  --line: var(--life-semantic-divider);
+  --frame: var(--line);
+  --olive: var(--life-semantic-primary);
+  --clay: var(--life-semantic-negative);
+  --leaf: var(--life-color-success-bg);
+  --sans: var(--life-type-sans);
+  --chat-out: var(--life-color-success-bg);
+  --chat-in: var(--life-color-white);
+  --life-motion-unseal: 410ms; /* Mailbox-specific duration from Motion Study 05 */
+  --life-panel: var(--life-component-panel-radius);
+  --life-pill: var(--life-component-button-radius);
+  --life-inset: var(--life-layout-page-inset-current);
+  font-size: var(--life-type-body);
+}
+html[data-theme="life-v02"] :is(body, .login-screen) { background: var(--paper); }
+html[data-theme="life-v02"] [data-legacy-art] { display: none; }
+html[data-theme="life-v02"] :focus-visible {
+  outline-color: var(--life-semantic-focus);
+  outline-width: var(--life-stroke-focus);
+}
+html[data-theme="life-v02"] .life-v02-only { display: block; }
+html[data-theme="life-v02"] .shell { background: transparent; max-width: var(--life-size-content-max); }
+html[data-theme="life-v02"] .sidebar {
+  background: var(--cream);
+  border-color: var(--line);
+}
+html[data-theme="life-v02"] :is(.sidebar-footer, .edition, .theme-switcher) { border-color: var(--line); }
+html[data-theme="life-v02"] :is(.edition, .theme-switcher, .theme-switcher button) { border-radius: var(--life-pill); }
+html[data-theme="life-v02"] .theme-switcher { display: none; }
+html[data-theme="life-v02"] .brand { gap: var(--life-space-2); padding-bottom: var(--life-space-8); }
+/* Text wordmark from Foundation v0.2; not a second illustration. */
+html[data-theme="life-v02"] .life-wordmark {
+  color: var(--ink); font: var(--life-type-weight-bold) 30px/1.1 var(--life-type-serif); letter-spacing: .1em;
+}
+html[data-theme="life-v02"] .life-wordmark small {
+  display: block; margin-top: var(--life-space-1); font: 10px var(--life-type-sans); letter-spacing: .15em;
+}
+html[data-theme="life-v02"] .login-card { border-radius: var(--life-component-dialog-radius); }
+html[data-theme="life-v02"] .desk-stickers { display: none; }
+html[data-theme="life-v02"] #navigation button {
+  border-color: transparent;
+  border-radius: var(--life-pill);
+  box-shadow: none;
+  color: var(--life-semantic-text-emphasis);
+}
+html[data-theme="life-v02"] #navigation button[aria-current] { background: var(--leaf); color: var(--ink); }
+html[data-theme="life-v02"] #navigation svg { width: var(--life-size-icon); height: var(--life-size-icon); stroke: currentColor; stroke-width: var(--life-stroke-icon); }
+html[data-theme="life-v02"] .now-strip { border-color: var(--line); border-radius: var(--life-pill); background: var(--cream); box-shadow: none; padding-inline: var(--life-space-3); }
+html[data-theme="life-v02"] .life-now-icon { width: 22px; height: 22px; fill: none; stroke: var(--life-semantic-text-emphasis); stroke-width: 1.7; stroke-linecap: round; grid-row: 1 / 3; flex: none; }
+html[data-theme="life-v02"] #now-time { font-family: var(--life-type-number); }
+
+html[data-theme="life-v02"] .hero {
+  padding: var(--life-component-hero-padding);
+  min-height: 58px;
+  margin-bottom: var(--life-space-4);
+  border-radius: var(--life-panel);
+}
+html[data-theme="life-v02"] #home-brand { display: none; }
+html[data-theme="life-v02"] .hero .hero-actions { top: var(--life-space-4); right: var(--life-space-4); gap: var(--life-space-1); }
+html[data-theme="life-v02"] .hero.compact .hero-actions { top: 0; }
+html[data-theme="life-v02"] .hero .icon-button { width: var(--life-component-button-min-height); height: var(--life-component-button-min-height); background: var(--cream); }
+
+/* Motion Study 05 · Chat home, organic form / contrast type / citrus palette. */
+html[data-theme="life-v02"] #home-chat-tools,
+html[data-theme="life-v02"] #home-chat-tools .hero-actions {
+  display: flex; align-items: center; gap: var(--life-space-2);
+}
+html[data-theme="life-v02"] #home-chat-tools { margin-bottom: var(--life-space-8); }
+html[data-theme="life-v02"] .life-chat-crumb { flex: 1; font-size: 12px; }
+html[data-theme="life-v02"] #home-chat-tools :is(.icon-button,.home-search) {
+  display: grid; place-items: center; flex: none; position: relative;
+  width: 42px; height: 42px; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: var(--life-pill); background: var(--cream); color: var(--ink); box-shadow: none;
+}
+html[data-theme="life-v02"] #home-chat-tools button[hidden],
+html[data-theme="life-v02"] #home-chat-tools #chat-home-clock,
+html[data-theme="life-v02"] #hero #header-add span { display: none; }
+html[data-theme="life-v02"] #home-chat-tools #header-add svg { display: none; }
+html[data-theme="life-v02"] #home-chat-tools #header-add span { font-size: 20px; line-height: 1; letter-spacing: .04em; }
+html[data-theme="life-v02"] #home-chat-tools button:not([hidden]):hover { background: var(--leaf); }
+html[data-theme="life-v02"] #home-search span { display: none; }
+html[data-theme="life-v02"] #home-chat-tools svg { width: 18px; height: 18px; }
+html[data-theme="life-v02"] .life-chat-heading,
+html[data-theme="life-v02"] .life-space-heading {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: var(--life-space-3);
+}
+html[data-theme="life-v02"] .life-chat-heading { margin-bottom: var(--life-space-6); }
+html[data-theme="life-v02"] .life-chat-heading h1,
+html[data-theme="life-v02"] #chat #room-title {
+  font: 600 clamp(41px, 5vw, 66px)/1.12 var(--life-type-serif); letter-spacing: -.065em; margin: 0;
+}
+html[data-theme="life-v02"] :is(.life-chat-heading p,.life-thread-caption) {
+  font-size: 12px; color: var(--life-semantic-text-secondary); margin: 13px 0 0;
+}
+html[data-theme="life-v02"] #life-chat-date {
+  white-space: nowrap; text-align: right; font: 400 43px/1 Georgia, var(--life-type-serif); letter-spacing: -.055em;
+}
+html[data-theme="life-v02"] #life-chat-date small {
+  display: block; margin-top: 8px; font: 11px var(--life-type-sans); color: var(--life-semantic-text-secondary); letter-spacing: 0;
+}
+html[data-theme="life-v02"] .life-chat-letter {
+  /* Local palette from the study; does not recolor the rest of the product. */
+  --env-end: #ddeed0; --env-flap: #d3eac2; --env-card1: #ffede4; --env-card2: #ffcbb1; --env-seal: #a3d780;
+  display: flex; align-items: flex-end; position: relative; isolation: isolate; overflow: hidden;
+  min-height: 355px; padding: 30px 36px 32px; border-radius: 72px 38px 65px 39px;
+  background: radial-gradient(ellipse at 16% 95%, #fff9, transparent 58%),
+    radial-gradient(ellipse at 79% 8%, #ffb28d, transparent 57%),
+    radial-gradient(ellipse at 71% 88%, #8fc963, transparent 62%),
+    radial-gradient(ellipse at 4% 21%, #f5e99c, transparent 58%), #eef2df;
+}
+html[data-theme="life-v02"] .life-chat-letter .life-reference-envelope {
+  position: absolute; width: 53%; max-width: 380px; max-height: none; height: auto;
+  top: 43%; right: 0; transform: translateY(-50%); pointer-events: none;
+  filter: drop-shadow(0 14px 18px #516d4030);
+}
+html[data-theme="life-v02"] .life-chat-letter .life-reference-envelope .art-base { display: none; }
+html[data-theme="life-v02"] .life-chat-letter .life-reference-envelope .art-organic { display: inline; }
+html[data-theme="life-v02"] .life-chat-letter-copy { position: relative; max-width: 50%; z-index: 1; }
+html[data-theme="life-v02"] .life-chat-letter .eyebrow { color: var(--life-semantic-text-emphasis); font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+html[data-theme="life-v02"] .life-chat-letter h2 {
+  font: 500 clamp(33px, 4vw, 54px)/1.14 var(--life-type-serif); letter-spacing: -.07em; margin: 13px 0 10px;
+}
+html[data-theme="life-v02"] .life-chat-letter p { color: var(--life-semantic-text-emphasis); font-size: 13px; margin: 0 0 21px; }
+html[data-theme="life-v02"] #life-open-daily,
+html[data-theme="life-v02"] #life-create-chat {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; font-size: 12px;
+}
+html[data-theme="life-v02"] #life-open-daily { padding: 10px 17px; font-weight: 500; }
+html[data-theme="life-v02"] #life-open-daily svg { width: 15px; height: 15px; }
+html[data-theme="life-v02"] .life-space-heading { align-items: center; margin: 21px 0 6px; }
+html[data-theme="life-v02"] .life-space-heading h2 { margin: 0; font: 500 20px/1.4 var(--life-type-serif); }
+html[data-theme="life-v02"] #life-create-chat { border: 0; background: none; color: var(--muted); padding: 0 6px; gap: 4px; }
+html[data-theme="life-v02"] #life-create-chat:hover:not(:disabled) { color: var(--ink); }
+html[data-theme="life-v02"] #life-create-chat svg { width: 14px; height: 14px; }
+html[data-theme="life-v02"] #home .room-panel {
+  border: 0; box-shadow: none; padding: 0 18px; border-radius: 32px 17px 30px 17px;
+}
+html[data-theme="life-v02"] #home .room-panel .panel-head { display: none; }
+html[data-theme="life-v02"] #home #room-list .life-avatar {
+  border: 0; border-radius: 42% 58% 54% 46% / 54% 39% 61% 46%;
+  background: linear-gradient(145deg, var(--life-ambient-3), var(--life-ambient-2));
+}
+html[data-theme="life-v02"] #home #room-list .life-avatar[data-life-ambient="citrus"] { background: linear-gradient(145deg, #f5e99c, #8fc963); }
+html[data-theme="life-v02"] #home #room-list .life-avatar[data-life-ambient="rain"] { background: linear-gradient(145deg, #eaf0f5, #bed2df); }
+html[data-theme="life-v02"] #room-list > li { border-bottom: 1px solid var(--line); background: transparent; }
+html[data-theme="life-v02"] #room-list > li:last-child { border-bottom: 0; }
+html[data-theme="life-v02"] #room-list .record-row {
+  padding: var(--life-component-list-padding-y) 0;
+  gap: var(--life-component-list-gap);
+  min-height: 77px; border: 0; background: transparent;
+}
+html[data-theme="life-v02"] #room-list .record-row:hover .record-body > strong { color: var(--life-semantic-positive); }
+html[data-theme="life-v02"] #room-list .record-row time { align-self: center; margin: 0; }
+html[data-theme="life-v02"] #room-list .room-menu {
+  margin: 0 0 0 var(--life-space-1); min-width: var(--life-size-tap); min-height: var(--life-size-tap);
+  color: var(--muted); border: 0; border-radius: var(--life-pill);
+}
+html[data-theme="life-v02"] #room-list .room-menu:is(:hover,:focus-visible) { background: var(--paper); }
+html[data-theme="life-v02"] #room-list .tile-art {
+  width: var(--life-component-avatar-size); height: var(--life-component-avatar-size);
+}
+html[data-theme="life-v02"] :is(.pinned-label,.mail-badge) { border-radius: var(--life-pill); border-color: var(--line); background: var(--leaf); color: var(--life-semantic-text-emphasis); }
+html[data-theme="life-v02"] :is(.tile-art, .pinned-room .tile-art, .chat-modern .chat-msg-avatar, .chat-modern .panel-head #room-avatar) {
+  border: 1px solid var(--line); border-radius: var(--life-component-avatar-radius); background: var(--paper); box-shadow: none;
+}
+
+/* Study 05 line icons in the Foundation avatar shell. Custom portraits are still photos or text. */
+html[data-theme="life-v02"] .life-icon {
+  width: var(--life-size-icon); height: var(--life-size-icon); fill: none;
+  stroke: currentColor; stroke-width: var(--life-stroke-icon); stroke-linecap: round; stroke-linejoin: round;
+}
+html[data-theme="life-v02"] .life-avatar,
+html[data-theme="life-v02"] .chat-panel .panel-head #room-avatar.life-avatar,
+html[data-theme="life-v02"] .chat-modern .chat-msg-avatar.life-avatar {
+  display: grid; place-items: center; flex: none; padding: 0; border: 0; box-shadow: none;
+  border-radius: var(--life-component-avatar-radius); color: var(--life-semantic-text-emphasis);
+  background: linear-gradient(145deg, var(--life-ambient-3), var(--life-ambient-2));
+}
+html[data-theme="life-v02"] :is(#room-list img.tile-art, img#room-avatar, .chat-modern img.chat-msg-avatar) {
+  image-rendering: auto; object-fit: cover; padding: 0;
+}
+html[data-theme="life-v02"] .want-icon:has(.life-avatar) { border: 0; background: none; }
+html[data-theme="life-v02"] .want-drawer-symbol { width: 100%; height: 100%; }
+html[data-theme="life-v02"] .want-dream-art { display: grid; place-items: center; background: var(--paper); color: var(--life-semantic-text-emphasis); }
+html[data-theme="life-v02"] .mail-source-art { width: var(--life-component-avatar-size); height: var(--life-component-avatar-size); justify-self: center; }
+html[data-theme="life-v02"] .metric-split { grid-template-columns: 1fr 1fr; }
+html[data-theme="life-v02"] .diary-invitation { grid-template-columns: minmax(0,1fr); }
+/* Shared component mapping. Specialized paper, user media and graph colors stay separate. */
+html[data-theme="life-v02"] :is(.panel, .clock-card, .latest-card, .mail-card, .mail-link, .mail-template, .mail-details, .mail-empty, .want-card, .want-row, .want-linked, .want-empty, .want-optional, .future-card, .future-row, .history-box, .history-intro, .history-track) {
+  border: 1px solid var(--line);
+  border-radius: var(--life-panel);
+  background: var(--cream);
+  box-shadow: var(--life-shadow-subtle);
+}
+html[data-theme="life-v02"] :is(.mail-card,.mail-empty,.mail-details,.mail-template,.mail-link) { color: var(--ink); }
+html[data-theme="life-v02"] :is(.pixel-panel .panel-head, .chat-modern .panel-head, .mailbox-heading) { background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: none; min-height: 48px; }
+html[data-theme="life-v02"] .home-pane .pixel-panel .panel-head::after,
+html[data-theme="life-v02"] .pixel-panel .panel-head h2::before,
+html[data-theme="life-v02"] .want-section-head h3::before { display: none; }
+html[data-theme="life-v02"] :is(.primary, .mail-button.primary, .want-button.primary) {
+  min-height: var(--life-component-button-min-height);
+  padding-inline: var(--life-component-button-padding-x);
+  border: 1px solid var(--life-semantic-primary);
+  border-radius: var(--life-pill);
+  color: var(--life-semantic-on-primary);
+  background: var(--life-semantic-primary);
+  box-shadow: none;
+}
+html[data-theme="life-v02"] :is(.primary, .mail-button.primary, .want-button.primary):not(:disabled):hover { background: var(--life-semantic-text-emphasis); color: var(--life-semantic-on-primary); }
+html[data-theme="life-v02"] :is(.icon-button,.back-button,.chat-button,.chat-round,.subtle-button,.mail-button:not(.primary),.want-button:not(.primary),.want-chip,.future-button,.history-btn) { border-radius: var(--life-pill); border-color: var(--line); color: var(--ink); background: var(--cream); box-shadow: none; }
+html[data-theme="life-v02"] :is(.icon-button,.back-button,.chat-button,.chat-round,.subtle-button,.mail-button:not(.primary),.want-button:not(.primary),.want-chip,.future-button,.history-btn,.mail-link,.mail-template):not(:disabled):hover { background: var(--leaf); }
+html[data-theme="life-v02"] :is(.mail-button,.want-button) { min-height: var(--life-component-button-min-height); }
+html[data-theme="life-v02"] :is(.mail-button[aria-pressed="true"],.want-chip.current,.want-chip[aria-pressed="true"],.future-button[aria-pressed="true"],.history-btn[aria-pressed="true"]) { background: var(--leaf); border-color: var(--life-semantic-focus); }
+html[data-theme="life-v02"] :is(.chat-modern .composer textarea,.search-form input,.chat-field :is(input:not([type="checkbox"]),textarea,select),.want-field :is(input,textarea,select),.future-field :is(input,textarea,select),.mail-field,#bookmark):not(.mail-paper *) {
+  background: var(--life-color-white);
+  border: 1px solid var(--life-semantic-border-control);
+  border-radius: var(--life-component-input-radius);
+  padding-inline: var(--life-component-input-padding-x);
+}
+html[data-theme="life-v02"] :is(dialog.chat-dialog,dialog.pair-dialog,dialog.want-dialog,dialog.future-dialog) { border: 1px solid var(--line); border-radius: var(--life-component-dialog-radius); background: var(--cream); box-shadow: var(--life-shadow-overlay); }
+html[data-theme="life-v02"] dialog[open] { animation: life-v02-dialog var(--life-motion-dialog) ease-out both; }
+@keyframes life-v02-dialog { from { opacity: .3; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+html[data-theme="life-v02"] :is(.want-top h2,.future-header h2,.history-head h2,.mailbox-heading h2) { font-family: var(--life-type-serif); }
+
+/* Conversation and its optional wallpaper retain their existing layers. */
+html[data-theme="life-v02"] .chat-modern { --chat-out: #d7ebc9; --chat-in: var(--life-color-white); }
+html[data-theme="life-v02"] .chat-modern[data-background="plain"] { --chat-room: var(--life-color-white); }
+html[data-theme="life-v02"] .chat-modern[data-background="sage"] { --chat-room: var(--leaf); }
+html[data-theme="life-v02"] .chat-modern[data-background="rose"] { --chat-room: var(--life-color-error-bg); }
+/* Motion Study's separate header / chatlog / compose surfaces, with real chat tools. */
+html[data-theme="life-v02"] #chat {
+  background: transparent; border: 0; box-shadow: none; border-radius: 0;
+  gap: var(--life-space-2);
+}
+html[data-theme="life-v02"] #chat .panel-head {
+  background: transparent; border: 0; box-shadow: none; padding: var(--life-space-1) 0;
+  min-height: var(--life-size-tap); gap: var(--life-space-2); flex-shrink: 0;
+  flex-wrap: wrap; padding-bottom: 12px;
+}
+html[data-theme="life-v02"] #chat :is(#room-title,.life-thread-caption) {
+  max-width: 100%; min-width: 0; flex: 1 0 100%; order: 1;
+}
+html[data-theme="life-v02"] #chat #room-title { margin-top: var(--life-space-2); }
+html[data-theme="life-v02"] #chat .life-thread-caption { margin: 0; }
+html[data-theme="life-v02"] #chat #back-to-chats {
+  width: auto; margin-right: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 10px 0 0; border: 0; background: transparent; color: var(--muted); font-size: 12px;
+}
+html[data-theme="life-v02"] #chat #back-to-chats svg { width: 16px; }
+html[data-theme="life-v02"] #chat .head-note, html[data-theme="life-v02"] #chat #chat-settings-button { margin-left: 0; }
+html[data-theme="life-v02"] #chat #chat-thread-clock { display: none; }
+html[data-theme="life-v02"] #chat .chat-files-strip { background: var(--cream); border: 1px solid var(--line); border-radius: var(--life-pill); }
+html[data-theme="life-v02"] #chat .panel-head :is(.back-button,.icon-button,.chat-round) {
+  width: var(--life-size-tap); height: var(--life-size-tap); flex-shrink: 0;
+}
+html[data-theme="life-v02"] #chat .legacy-chat-symbol { display: none; }
+html[data-theme="life-v02"] #chat .transcript {
+  background: var(--chat-room, var(--cream)); border: 1px solid var(--line); border-radius: var(--life-panel);
+  padding: var(--life-component-panel-padding);
+}
+html[data-theme="life-v02"] .chat-modern :is(.bubble,.incoming .bubble) {
+  border: 0; box-shadow: none;
+  border-radius: var(--life-radius-avatar) var(--life-radius-avatar) var(--life-space-1) var(--life-radius-avatar);
+  padding: var(--life-space-3) var(--life-space-4); line-height: var(--life-type-line-body);
+}
+html[data-theme="life-v02"] .chat-modern .incoming .bubble {
+  background: var(--chat-in); border: 1px solid var(--line);
+  border-radius: var(--life-radius-avatar) var(--life-radius-avatar) var(--life-radius-avatar) var(--life-space-1);
+}
+html[data-theme="life-v02"] .chat-modern .message-row > time { background: transparent; color: var(--muted); border: 0; padding: 0; }
+html[data-theme="life-v02"] .chat-modern .chat-self { background: var(--paper); color: var(--muted); border: 0; }
+html[data-theme="life-v02"] #chat .composer {
+  background: var(--cream); border: 1px solid var(--line); border-radius: var(--life-panel);
+  padding: var(--life-space-2) var(--life-space-3);
+}
+html[data-theme="life-v02"] #chat .composer textarea { border-color: var(--line); }
+html[data-theme="life-v02"] #chat .composer textarea:focus { border-color: var(--life-semantic-focus); }
+html[data-theme="life-v02"] #chat .composer .chat-round { width: var(--life-size-tap); height: var(--life-size-tap); }
+html[data-theme="life-v02"] #chat .chat-more { color: var(--muted); border: 0; border-radius: var(--life-pill); }
+html[data-theme="life-v02"] #chat .chat-more:is(:hover,:focus-visible) { background: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="life-v02"] #chat .chat-msg-content:not(:hover):not(:focus-within) > .chat-more { opacity: 0; }
+}
+@media (max-width: 680px) {
+  html[data-theme="life-v02"] #chat .transcript { padding: var(--life-space-3); }
+  html[data-theme="life-v02"] #chat .chat-msg-content { gap: var(--life-space-1); }
+  html[data-theme="life-v02"] #chat .bubble { padding: var(--life-space-2) var(--life-space-3); }
+  html[data-theme="life-v02"] #chat .composer .key-hint { display: none; }
+  html[data-theme="life-v02"] #chat .composer-foot #send { margin-left: auto; }
+}
+html[data-theme="life-v02"] .chat-modern .bubble .chat-photo { border-radius: var(--life-radius-input); }
+
+/* Environmental color stays in entrances; the paper, records and controls stay readable. */
+html[data-theme="life-v02"] .mailbox-heading h2 { font-size: var(--life-type-section); }
+html[data-theme="life-v02"] :is(.mail-hero, .want-invite, .future-header, .history-intro)[data-life-ambient] {
+  border: 0;
+  border-radius: var(--life-component-hero-radius);
+  background: var(--life-ambient-field);
+  box-shadow: inset 0 0 0 1px var(--life-color-white), var(--life-shadow-subtle);
+  color: var(--ink);
+  padding: var(--life-inset-hero);
+}
+html[data-theme="life-v02"] .mail-hero[data-life-ambient] { gap: var(--life-space-3); }
+html[data-theme="life-v02"] :is(.want-invite h3, .future-header h2, .history-intro h3) { font-family: var(--life-type-serif); font-weight: var(--life-type-weight-bold); }
+html[data-theme="life-v02"] .mail-hero h3 { font: var(--life-type-weight-bold) clamp(21px, 3vw, 33px)/1.25 var(--life-type-serif); }
+html[data-theme="life-v02"] .mail-hero :is(.mail-muted,small) { color: var(--life-semantic-text-emphasis); }
+html[data-theme="life-v02"] .life-reference-envelope { width: 100%; max-height: 180px; }
+html[data-theme="life-v02"] :is(.life-reference-envelope, .clockart) .art-alt { display: none; }
+html[data-theme="life-v02"] .life-reference-envelope.motion-fly { position: fixed; pointer-events: none; z-index: 31; max-height: none; margin: 0; filter: drop-shadow(0 14px 18px #516d4028); }
+
+/* Timers stay visible, without the old yellow border or hard pixel shadows. */
+html[data-theme="life-v02"] #chat-timer {
+  background: var(--cream); color: var(--ink); border-color: var(--line);
+}
+html[data-theme="life-v02"] .want-now-bar {
+  background: var(--cream); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--life-pill); box-shadow: var(--life-shadow-floating);
+}
+html[data-theme="life-v02"] :is(#chat-timer-time,.want-clock-value) {
+  font-family: var(--life-type-number); font-variant-numeric: var(--life-type-tabular);
+}
+html[data-theme="life-v02"] .want-dream-tile {
+  background: var(--cream); border-color: var(--line); border-radius: var(--life-panel);
+}
+
+/* This is a state indicator, not the time source. No moving sand in idle/paused. */
+html[data-theme="life-v02"] .clock-card { padding: var(--life-component-panel-padding); }
+html[data-theme="life-v02"] .clock-card .eyebrow { color: var(--life-semantic-text-emphasis); }
+html[data-theme="life-v02"] #clock-title { margin: 5px 0 var(--life-space-4); font: var(--life-type-weight-bold) 27px/1.18 var(--life-type-serif); }
+html[data-theme="life-v02"] .clock-time { font: var(--life-type-display)/1.12 var(--life-type-number); letter-spacing: -.04em; font-variant-numeric: var(--life-type-tabular); }
+html[data-theme="life-v02"] .clockart { position:absolute;top:var(--life-space-2);right:var(--life-space-3);width:clamp(62px,8vw,111px);pointer-events:none }
+html[data-theme="life-v02"] .clockart .motion-sand { display:none;pointer-events:none }
+html[data-theme="life-v02"] .clockart[data-running="true"] .motion-sand { display:block }
+html[data-theme="life-v02"] .clockart[data-running="true"] .motion-sand circle { animation:life-sand 1.3s linear infinite }
+html[data-theme="life-v02"] .motion-sand circle:nth-child(2) { animation-delay:-.43s !important }
+html[data-theme="life-v02"] .motion-sand circle:nth-child(3) { animation-delay:-.86s !important }
+html[data-theme="life-v02"] .clockart[data-running="true"] g:not(.motion-sand)>ellipse { animation:life-lustre 4.8s ease-in-out infinite }
+@keyframes life-lustre{0%,100%{opacity:.63}50%{opacity:.95}}
+@keyframes life-sand{0%{transform:translateY(-11px);opacity:0}20%{opacity:.8}80%{opacity:.8}100%{transform:translateY(12px);opacity:0}}
+
+@media (min-width: 1101px) {
+  html[data-theme="life-v02"] .shell { grid-template-columns: var(--life-size-nav-width) minmax(0,1fr) var(--life-size-rail-width); }
+  html[data-theme="life-v02"] .clock-time { font-size: clamp(33px, 3vw, var(--life-type-display)); }
+  html[data-theme="life-v02"] .right-rail:not(.page-clock) .clockart { width: 86px; }
+}
+@media (max-width: 1100px) {
+  html[data-theme="life-v02"] .life-chat-letter {
+    min-height: 365px; padding: 184px 24px 24px; border-radius: 60px 28px 52px 28px;
+  }
+  html[data-theme="life-v02"] .life-chat-letter-copy { max-width: 100%; }
+  html[data-theme="life-v02"] .life-chat-letter .life-reference-envelope { width: 57%; height: 185px; top: 0; right: 4%; transform: none; }
+  html[data-theme="life-v02"] .life-chat-letter h2 { font-size: clamp(29px, 3.6vw, 45px); }
+  html[data-theme="life-v02"] .life-chat-letter h2 br { display: none; }
+}
+@media (max-width: 680px) {
+  html[data-theme="life-v02"] :is(#workspace,.right-rail.page-clock) {
+    padding-left: max(var(--life-inset), env(safe-area-inset-left));
+    padding-right: max(var(--life-inset), env(safe-area-inset-right));
+  }
+  html[data-theme="life-v02"] :is([data-view="home"],[data-view="chat"]) .sidebar { min-height: 19px; }
+  html[data-theme="life-v02"] :is([data-view="home"],[data-view="chat"]) .sidebar-footer { padding-top: 0; min-height: 17px; }
+  html[data-theme="life-v02"] .shell[data-view="home"] { --tab-height: calc(66px + env(safe-area-inset-bottom)); --dock-height: var(--tab-height); }
+  html[data-theme="life-v02"] .shell[data-view="chat"] { --dock-height: var(--tab-height); }
+  html[data-theme="life-v02"] :is([data-view="home"],[data-view="chat"]) #now-strip { display: none; }
+  html[data-theme="life-v02"] #chat .composer { grid-template-columns: minmax(0,1fr); }
+  html[data-theme="life-v02"] #chat .composer-foot { margin-left: 0; }
+  html[data-theme="life-v02"] #chat .panel-head { column-gap: 5px; }
+  html[data-theme="life-v02"] #chat #chat-search-return:not([hidden]) { display: inline-flex; align-items: center; min-width: 0; padding-inline: 6px; white-space: nowrap; }
+  html[data-theme="life-v02"] .short-screen #chat #room-title { font-size: 23px; margin-top: 0; }
+  html[data-theme="life-v02"] .short-screen #chat .life-thread-caption { display: none; }
+  html[data-theme="life-v02"] [data-view="home"] #navigation { left: 0; right: 0; border-radius: 0; justify-items: center; }
+  html[data-theme="life-v02"] [data-view="home"] #navigation button { width: 54px; }
+  html[data-theme="life-v02"] #home-chat-tools { margin-bottom: 20px; }
+  html[data-theme="life-v02"] #home-chat-tools, html[data-theme="life-v02"] #home-chat-tools .hero-actions { gap: 5px; }
+  html[data-theme="life-v02"] #home-chat-tools :is(.icon-button,.home-search) { width: 40px; height: 40px; }
+  html[data-theme="life-v02"] .life-chat-crumb span { display: none; }
+  html[data-theme="life-v02"] #home-chat-tools #chat-home-clock, html[data-theme="life-v02"] #chat #chat-thread-clock { display: grid; }
+  html[data-theme="life-v02"] .life-chat-heading { margin-bottom: var(--life-space-5); }
+  html[data-theme="life-v02"] .life-chat-heading h1, html[data-theme="life-v02"] #chat #room-title { font-size: clamp(35px, 11vw, 43px); }
+  html[data-theme="life-v02"] #life-chat-date { font-size: 28px; }
+  html[data-theme="life-v02"] .life-chat-letter p { font-size: 12px; }
+  html[data-theme="life-v02"] #home .room-panel { padding-inline: 14px; }
+  html[data-theme="life-v02"] #room-list .record-row { min-height: 71px; }
+  html[data-theme="life-v02"] .sidebar { background: transparent; }
+  html[data-theme="life-v02"] .sidebar-footer { padding-inline: var(--life-space-1); border-top: 0; }
+  html[data-theme="life-v02"] #navigation { border-color: var(--line); background: var(--cream); border-radius: var(--life-panel) var(--life-panel) 0 0; }
+  /* v0.2 bottom-nav controls, inside the existing fixed mobile dock. */
+  html[data-theme="life-v02"] #navigation button { border: 0; background: transparent; border-radius: var(--life-radius-avatar); display: grid; justify-items: center; align-content: center; gap: var(--life-component-nav-icon-gap); font-size: var(--life-type-label); }
+  html[data-theme="life-v02"] #navigation button[aria-current] { background: #e4ebdd; color: var(--life-semantic-text); }
+  html[data-theme="life-v02"] #navigation button[aria-current] .nav-art { background: transparent; }
+  html[data-theme="life-v02"] #now-strip { left: var(--life-inset); width: calc(100% - 2 * var(--life-inset)); }
+  html[data-theme="life-v02"] .chat-modern .bubble { font-size: var(--life-type-body-mobile); }
+  html[data-theme="life-v02"] :is(.mail-hero, .want-invite, .future-header, .history-intro)[data-life-ambient] { padding: var(--life-space-4); border-radius: var(--life-panel); }
+  html[data-theme="life-v02"] .mail-hero[data-life-ambient] { grid-template-columns: clamp(46px, 18%, 90px) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="life-v02"] :is(.motion-sand circle,.clockart ellipse,dialog[open]) { animation: none !important; }
+  html[data-theme="life-v02"] :is(.clockart .motion-sand,.motion-fly) { display:none !important; }
+}
+
+html[data-theme="life-v02"] #navigation .want-nav-flag { display: none; }
+html[data-theme="life-v02"] #finish { min-height: var(--life-size-tap); border-radius: var(--life-pill); background: var(--leaf); border-color: var(--line); }
+
+/* Chat descendants · the same Motion 05 surfaces continue past the index. */
+html[data-theme="life-v02"] #mailbox {
+  --mail-inner: clamp(18px, 4vw, 46px);
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+html[data-theme="life-v02"] #mailbox .mailbox-heading {
+  display: grid; align-content: start; justify-items: start; gap: 0;
+  padding: 0 0 14px; margin: 0 0 8px; border: 0; background: var(--paper);
+}
+html[data-theme="life-v02"] #mailbox .mailbox-heading::after,
+html[data-theme="life-v02"] #mailbox-back .legacy-chat-symbol { display: none; }
+html[data-theme="life-v02"] #mailbox-back {
+  display: inline-flex; gap: 6px; align-items: center; width: auto; max-width: 100%; min-height: 40px;
+  font-size: 12px; padding: 0 12px 0 0; background: transparent; border: 0; color: var(--muted);
+}
+html[data-theme="life-v02"] #mailbox-back svg { width: 16px; height: 16px; flex: none; }
+html[data-theme="life-v02"] #mailbox-title {
+  margin: 3px 0 0; font: 600 clamp(35px, 5vw, 60px)/1.15 var(--life-type-serif); letter-spacing: -.058em;
+}
+html[data-theme="life-v02"] #mailbox-subtitle { margin-top: 10px; font-size: 12px; color: var(--muted); }
+html[data-theme="life-v02"] #mailbox-body { padding: 0 0 24px; max-width: none; }
+html[data-theme="life-v02"] #mailbox-body > .mail-stack { gap: 16px; }
+html[data-theme="life-v02"] #mailbox-status { margin: 0 0 10px; border: 0; border-radius: 12px; background: var(--life-color-success-bg); color: var(--ink); }
+html[data-theme="life-v02"] #mailbox-status.error { background: var(--life-color-error-bg); color: var(--life-semantic-negative); }
+html[data-theme="life-v02"] #mailbox .mail-muted,
+html[data-theme="life-v02"] #mailbox :is(.mail-label,.mail-details summary,.mail-chevron) { color: var(--muted); }
+html[data-theme="life-v02"] #mailbox :is(.mail-tag,.mail-glyph) {
+  border-radius: var(--life-pill); padding: 3px 8px; color: var(--life-semantic-text-emphasis); background: var(--leaf);
+}
+html[data-theme="life-v02"] #mailbox :is(.mail-template,.mail-link):hover { background: var(--leaf); }
+html[data-theme="life-v02"] #mailbox :is(.mail-card,.mail-template,.mail-empty,.mail-details) { box-shadow: none; }
+html[data-theme="life-v02"] #mailbox .mail-empty { border-style: dashed; padding: 16px; }
+html[data-theme="life-v02"] #mailbox .mail-card { padding: 16px; }
+html[data-theme="life-v02"] #mailbox :is(.mail-card,.mail-stack,.mail-section) > :is(h3,h4) {
+  font-family: var(--life-type-serif); font-weight: 600; color: var(--ink);
+}
+html[data-theme="life-v02"] #mailbox .mail-card :is(.mail-button,.mail-field) { max-width: 100%; }
+html[data-theme="life-v02"] #mailbox :is(.mail-button,.mail-upload) { text-align: center; justify-content: center; white-space: normal; }
+html[data-theme="life-v02"] #mailbox .mail-upload { min-height: 40px; border-radius: var(--life-pill); color: var(--ink); background: var(--cream); border-color: var(--line); }
+html[data-theme="life-v02"] #mailbox .mail-check input { accent-color: var(--life-semantic-focus); }
+html[data-theme="life-v02"] #mailbox .mail-conflict { background: var(--life-color-warning-bg); border-radius: var(--life-radius-input); }
+
+/* Daily mailbox / original Study 05 envelope, shown large on the entrance and during unseal. */
+html[data-theme="life-v02"] #mailbox[data-mail-view="daily"] .mail-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end;
+  min-height: 355px; padding: 30px 36px 32px; border-radius: var(--life-radius-organic-wide);
+  background: radial-gradient(ellipse at 16% 95%, #fff9, transparent 58%),
+    radial-gradient(ellipse at 79% 8%, #ffb28d, transparent 57%),
+    radial-gradient(ellipse at 71% 88%, #8fc963, transparent 62%),
+    radial-gradient(ellipse at 4% 21%, #f5e99c, transparent 58%), #eef2df;
+  box-shadow: none;
+}
+html[data-theme="life-v02"] #mailbox[data-mail-view="daily"] .mail-hero > .mail-stack {
+  min-width: 0; width: 53%; position: relative; z-index: 1; gap: 12px;
+}
+html[data-theme="life-v02"] #mailbox[data-mail-view="daily"] .mail-hero h3 {
+  font: 500 clamp(29px, 4vw, 49px)/1.15 var(--life-type-serif); letter-spacing: -.06em;
+}
+html[data-theme="life-v02"] .life-reference-envelope.mail-organic-envelope {
+  --env-end: #ddeed0; --env-flap: #d3eac2; --env-card1: #ffede4; --env-card2: #ffcbb1; --env-seal: #a3d780;
+}
+html[data-theme="life-v02"] .mail-organic-envelope .art-base { display: none; }
+html[data-theme="life-v02"] .mail-organic-envelope .art-organic { display: inline; }
+html[data-theme="life-v02"] #mailbox .mail-organic-envelope {
+  position: absolute; width: 53%; max-width: 380px; height: auto; max-height: none;
+  top: 43%; right: 0; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 14px 18px #516d4030);
+}
+html[data-theme="life-v02"] #mailbox :is(.mail-format-toolbar,.mail-inbox-tools) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; justify-content: space-between;
+}
+html[data-theme="life-v02"] #mailbox .mail-format-toolbar small { margin-right: auto; }
+html[data-theme="life-v02"] #mailbox .mail-inbox-folders { padding: 4px; background: var(--cream); border-radius: var(--life-panel); gap: 4px; }
+html[data-theme="life-v02"] #mailbox .mail-inbox-folders .mail-button { flex: 1; border: 0; min-width: max-content; }
+html[data-theme="life-v02"] #mailbox .mail-inbox-list { padding: 0 14px; border-radius: 32px 17px 30px 17px; background: var(--cream); }
+html[data-theme="life-v02"] #mailbox .mail-inbox-list .mail-envelope {
+  min-height: 72px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding-inline: 0; background: transparent;
+}
+html[data-theme="life-v02"] #mailbox .mail-inbox-list .mail-envelope:last-child { border-bottom: 0; }
+html[data-theme="life-v02"] #mailbox .mail-inbox-list .mail-envelope:hover .mail-link-copy strong { color: var(--life-semantic-positive); }
+html[data-theme="life-v02"] #mailbox .mail-envelope .life-avatar { width: 42px; height: 42px; border-radius: 42% 58% 54% 46%; background: linear-gradient(145deg,#f5e99c,#add68d); }
+html[data-theme="life-v02"] #mailbox .mail-envelope .mail-link-copy > .mail-muted { font-size: 12px; }
+
+/* A letter or journal page is a reading surface, not the chrome of the app. */
+html[data-theme="life-v02"] #mailbox .mail-paper {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--ink); display: grid; gap: 20px;
+  padding: var(--mail-inner); border: 1px solid #e1dfd0; border-radius: 7px 18px 12px 8px;
+  background: repeating-linear-gradient(0deg, transparent 0 27px, #a3b08b25 27px 28px), #faf6e9; box-shadow: 0 8px 24px #3a4b2c13;
+}
+html[data-theme="life-v02"] #mailbox .mail-paper-masthead { position: relative; display: grid; gap: 6px; padding: 4px 0 15px; border-bottom: 1px solid #bfc1a8; }
+html[data-theme="life-v02"] #mailbox .mail-paper-masthead:has(.mail-paper-plant) { padding-right: 70px; }
+html[data-theme="life-v02"] #mailbox .mail-paper-day { font: 400 clamp(40px, 6vw, 57px)/1 var(--life-type-number); letter-spacing: -.055em; }
+html[data-theme="life-v02"] #mailbox .mail-paper-plant { position: absolute; z-index: -1; width: clamp(93px, 18vw, 142px); height: auto; right: -3px; top: -13px; opacity: .82; pointer-events: none; }
+html[data-theme="life-v02"] #mailbox .mail-paper .eyebrow { color: var(--life-semantic-text-emphasis); font-size: 10px; letter-spacing: .14em; }
+html[data-theme="life-v02"] #mailbox .mail-paper > h3,
+html[data-theme="life-v02"] #mailbox .mail-paper-masthead > h3 { font: 600 clamp(24px, 4.5vw, 40px)/1.2 var(--life-type-serif); letter-spacing: -.035em; }
+html[data-theme="life-v02"] #mailbox .mail-paper .mail-prose { font: 400 16px/1.85 var(--life-type-serif); }
+html[data-theme="life-v02"] #mailbox .mail-paper .mail-field {
+  border: 1px solid #aeb39e; border-radius: 12px; background: #ffffffb8; color: var(--ink); padding: 8px 10px;
+}
+html[data-theme="life-v02"] #mailbox .mail-paper .mail-field:focus { border-color: var(--life-semantic-focus); }
+html[data-theme="life-v02"] #mailbox .mail-paper .mail-quote { background: #edf1e8; color: var(--life-semantic-text-emphasis); border-color: var(--life-color-mark); }
+html[data-theme="life-v02"] #mailbox .mail-paper.mail-letter { background: #fffdf8; border-radius: 6px 22px 22px 6px; }
+html[data-theme="life-v02"] #mailbox .paper-photo { background: radial-gradient(ellipse at 100% 0,#d7edf4,transparent 65%), #fcfdfa; }
+html[data-theme="life-v02"] #mailbox :is(.paper-fragment,.paper-scrap) .mail-section { background: #fffdf6a6; border-color: #b1b5a1; border-radius: var(--life-radius-input); padding: 12px; }
+html[data-theme="life-v02"] #mailbox :is(.paper-chron,.paper-review) { background: #fcfdfa; border-top: 5px solid var(--ink); }
+
+/* Chat management, search and tools use the study's dialog and the room-list treatment. */
+html[data-theme="life-v02"] #chat-dialog { color: var(--ink); }
+html[data-theme="life-v02"] #chat-dialog::backdrop { background: #1b271c55; backdrop-filter: blur(4px); }
+html[data-theme="life-v02"] #chat-dialog > header { padding: 13px 16px; gap: 10px; border-color: var(--line); }
+html[data-theme="life-v02"] #chat-dialog :is(.chat-dialog-heading,.chat-dialog-body) { min-width: 0; }
+html[data-theme="life-v02"] #chat-dialog .chat-dialog-heading { flex: 1; }
+html[data-theme="life-v02"] #chat-dialog-parent { color: var(--muted); font-size: 11px; line-height: 1.25; margin-bottom: 4px; }
+html[data-theme="life-v02"] #chat-dialog-title { font: 600 24px/1.2 var(--life-type-serif); letter-spacing: -.03em; overflow-wrap: anywhere; }
+html[data-theme="life-v02"] #chat-dialog .chat-group { background: var(--paper); border-color: var(--line); border-radius: var(--life-radius-avatar); padding: 14px; }
+html[data-theme="life-v02"] #chat-dialog :is(.chat-caption,.chat-field,.chat-search-result small) { color: var(--muted); }
+html[data-theme="life-v02"] #chat-dialog .chat-detail-text { background: var(--paper); border-color: var(--line); border-radius: var(--life-radius-input); }
+html[data-theme="life-v02"] #chat-dialog .chat-primary {
+  background: var(--life-semantic-primary); color: var(--life-semantic-on-primary); border-color: transparent; text-align: center;
+}
+html[data-theme="life-v02"] #chat-dialog .chat-actions > button[aria-pressed="true"] { background: var(--leaf); border-color: var(--life-color-mark); }
+html[data-theme="life-v02"] #chat-dialog .chat-primary:hover:not(:disabled) { background: var(--ink); }
+html[data-theme="life-v02"] #chat-dialog .chat-search-result { border-radius: var(--life-radius-input); padding: 10px 14px; }
+html[data-theme="life-v02"] #chat-dialog .chat-tool { background: var(--paper); color: var(--ink); border-color: var(--line); border-radius: var(--life-radius-avatar); }
+html[data-theme="life-v02"] #chat-dialog .chat-tool:hover { background: var(--leaf); }
+html[data-theme="life-v02"] #chat-dialog .chat-tool b { color: var(--life-semantic-text-emphasis); }
+html[data-theme="life-v02"] #chat-dialog .chat-error { background: var(--life-color-error-bg); color: var(--life-semantic-negative); }
+
+/* History is still reached from Chat. Carry its chapter and details into the same surfaces. */
+html[data-theme="life-v02"] .history-workbench {
+  --hist-border: var(--line); --hist-ink: var(--ink); --hist-primary: var(--life-semantic-primary); --hist-muted: var(--muted); --hist-paper: var(--cream);
+}
+html[data-theme="life-v02"] .history-workbench .history-head { background: transparent; border: 0; padding-inline: 0; }
+html[data-theme="life-v02"] .history-workbench .history-head h2 { font: 600 clamp(28px, 3.8vw, 45px)/1.15 var(--life-type-serif); }
+html[data-theme="life-v02"] .history-workbench .history-story { border-radius: var(--life-panel); }
+html[data-theme="life-v02"] .history-workbench .history-fact { border-radius: var(--life-radius-input); }
+
+@media (max-width: 860px) {
+  html[data-theme="life-v02"] #mailbox[data-mail-view="daily"] .mail-hero { min-height: 345px; padding: 161px 22px 22px; border-radius: var(--life-radius-organic); }
+  html[data-theme="life-v02"] #mailbox[data-mail-view="daily"] .mail-hero > .mail-stack { width: 100%; }
+  html[data-theme="life-v02"] #mailbox .mail-organic-envelope { width: 55%; height: 166px; right: 4%; top: 0; transform: none; }
+}
+@media (max-width: 680px) {
+  html[data-theme="life-v02"] [data-view="mailbox"] .sidebar-footer { min-height: 17px; padding-top: 0; }
+  html[data-theme="life-v02"] #chat-dialog { border-radius: 26px 26px 0 0; }
+  html[data-theme="life-v02"] #mailbox :is(.mail-field,textarea.mail-field) { font-size: 16px; }
+}

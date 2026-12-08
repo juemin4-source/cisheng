@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>此生｜核心交互链路 v0.1</title>
+<style>
+  :root{color-scheme:light;--paper:#f7f5ee;--card:#fffefa;--white:#fff;--ink:#202c26;--muted:#4b5a51;--green:#28523e;--green-bg:#e7eee6;--line:#d7ddd1;--rust:#813e24;--rust-bg:#f5e9df;--end:#edf2e9;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  *{box-sizing:border-box}html{scroll-padding-top:var(--jump-height, 92px)}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--font)}a{color:var(--green);text-underline-offset:4px}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #487b60;outline-offset:4px}
+  .wrap{width:min(1180px,100% - 56px);margin-inline:auto}.mast{padding:48px 0 36px;background:#203b30;color:#fcf8ee}.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);gap:40px;align-items:end}.kicker,.eyebrow,.step-id,.flow-id,.branch-at,.tag,.metric-label{font-size:12px;font-weight:700;letter-spacing:.09em}.mast .kicker,.mast p{color:#e0e9dc}.mast h1{font:700 clamp(38px,5vw,68px)/1.1 var(--serif);margin:12px 0 17px;letter-spacing:.02em}.mast p{max-width:660px;margin:0}.summary{border:1px solid #648375;padding:17px 22px;border-radius:18px;display:flex;gap:20px;justify-content:space-between}.metric{display:grid;gap:2px}.metric strong{font:700 30px/1.1 Georgia,var(--serif);font-variant-numeric:tabular-nums}.metric-label{color:#d5e6d8;letter-spacing:.04em}.jump{position:sticky;top:0;z-index:1;background:#f7f5eef5;border-bottom:1px solid var(--line)}.jump .wrap{display:flex;gap:6px 17px;align-items:center;flex-wrap:wrap;padding-block:11px}.jump a{padding:3px 0;text-decoration:none;font-weight:700;font-size:13px}.jump a:hover{text-decoration:underline}.jump a:last-child{margin-left:auto}.intro{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.intro-box{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card)}.intro-box strong{color:var(--green)}.intro-box p{margin:.2rem 0 0;color:var(--muted)}
+  .group{margin-top:44px}.group-heading{margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;align-items:end;border-bottom:1px solid #b9c9bb;padding:0 0 11px}.group-heading h2{margin:0;font:700 clamp(25px,3vw,34px)/1.18 var(--serif)}.group-heading p{margin:0;color:var(--muted);font-size:13px}.toc{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:0}.toc a{display:block;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);text-decoration:none;font-size:13px}.toc a:hover{border-color:var(--green)}
+  article{position:relative;margin:0 0 20px;border:1px solid var(--line);border-radius:19px;background:var(--card);padding:20px 22px;break-inside:avoid;scroll-margin-top:6px}article:target{border-color:var(--green);box-shadow:0 0 0 2px #28523e26}.head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.flow-id{border-radius:7px;background:var(--green-bg);color:var(--green);padding:3px 9px;line-height:1.7;text-decoration:none}.head h3{font-size:23px;line-height:1.3;margin:0}.tag{padding:.19em .66em;background:var(--rust-bg);color:var(--rust);border-radius:5px;letter-spacing:.025em;font-size:11px;margin-left:auto}.tag.base{background:var(--green-bg);color:var(--green)}.goal{margin:.35rem 0 0;color:var(--muted)}
+  .route{list-style:none;margin:16px 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.step{position:relative;padding:11px 12px 12px;border:1px solid var(--line);border-radius:11px;background:var(--white)}.step:last-child{background:var(--end);border-color:#bfd1be}.step:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(100% + 5px);width:15px;border-top:1.5px solid #627e6c}.step:not(:last-child)::before{content:"";position:absolute;top:25px;left:calc(100% + 13px);width:6px;height:6px;border-top:1.5px solid #627e6c;border-right:1.5px solid #627e6c;transform:rotate(45deg)}.step-id{display:block;color:var(--green);font-size:10px}.step strong{display:block;margin:2px 0 4px;font-size:15px;line-height:1.35}.step p{font-size:13px;line-height:1.6;margin:0;color:var(--muted)}
+  .branches{list-style:none;padding:0;margin:12px 0 14px;display:grid;grid-template-columns:repeat(var(--branch-count),minmax(0,1fr));gap:8px}.branch{background:#f7f8f3;border-left:2px dashed #8d9c8d;padding:8px 10px;font-size:12px;line-height:1.6;color:var(--muted)}.branch-at{display:block;color:var(--green);font-size:10px;letter-spacing:.035em}.branch b{font-size:13px;color:var(--ink)}.arrow{display:inline-block;color:var(--green);padding-inline:.18em}
+  .checks{margin:0;display:grid;gap:7px}.check{display:grid;grid-template-columns:79px minmax(0,1fr);gap:8px;font-size:13px;border-top:1px solid #e0e5da;padding-top:7px}.check dt{font-weight:700}.check dd{margin:0}.check.status dt{color:var(--rust)}.check.accept dt{color:var(--green)}.links{display:flex;gap:6px 15px;flex-wrap:wrap;font-size:12px;margin:9px 0 0;color:var(--muted)}.links a{white-space:normal}
+  footer{font-size:13px;color:var(--muted);padding:25px 0 45px}footer p{margin:0 0 10px}.source-list{display:flex;gap:6px 19px;flex-wrap:wrap}.source-list a{display:inline-block}
+  @media(max-width:900px){.mast-grid{grid-template-columns:1fr;gap:20px}.summary{max-width:360px}.wrap{width:calc(100% - 36px)}}
+  @media(max-width:680px){html{scroll-padding-top:var(--jump-height, 122px)}.wrap{width:calc(100% - 24px)}.mast{padding:30px 0 24px}.mast h1{font-size:37px}.intro{grid-template-columns:1fr}.jump .wrap{gap:4px 11px}.jump a:last-child{margin-left:0}.group-heading{display:block}.group-heading p{margin-top:3px}article{padding:15px 13px}.head{gap:6px 9px}.head h3{font-size:20px}.tag{margin-left:0}.route,.branches{grid-template-columns:1fr}.route{gap:16px}.step{padding:8px 12px 9px}.step:not(:last-child)::after{top:calc(100% + 2px);left:17px;width:0;height:11px;border-top:0;border-left:1.5px solid #627e6c}.step:not(:last-child)::before{top:calc(100% + 6px);left:14px;transform:rotate(135deg)}.check{grid-template-columns:67px minmax(0,1fr);gap:5px}}
+  @media print{html{scroll-padding:0}body{background:white;font-size:12px}.wrap{width:100%}.jump,.toc{display:none}.mast{padding:15px 0;color:#16271e;background:white;border-bottom:2px solid #203b30}.mast .kicker,.mast p,.metric-label{color:var(--muted)}.mast h1{font-size:33px}.mast-grid{grid-template-columns:1fr 230px;gap:12px}.summary{padding:9px}.group{margin-top:18px}.group-heading{break-after:avoid}.intro{margin-top:12px}.route{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.branches{grid-template-columns:repeat(var(--branch-count),minmax(0,1fr))}article{padding:11px;margin-bottom:12px}.step,.branch{padding:6px 8px}.head h3{font-size:17px}a{color:inherit}.branch,.step{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header class="mast"><div class="wrap mast-grid"><div><div class="kicker">THIS LIFE / HARMONYOS · 产品验收地图 · 2026-12-06</div><h1>此生 · 核心交互链路</h1><p>从入口到结果，从结果回到原处。以原型和 Web 为主要对照，逐条标记鸿蒙已落地的基础、已知断点，以及尚待设计的跨端能力。</p></div><div class="summary" aria-label="地图范围"><div class="metric"><strong id="flow-count">19</strong><span class="metric-label">核心链路</span></div><div class="metric"><strong>05</strong><span class="metric-label">验收分区</span></div><div class="metric"><strong>v0.1</strong><span class="metric-label">目标态</span></div></div></div></header>
+<nav class="jump" aria-label="验收分区"><div class="wrap" id="jump"></div></nav>
+<main class="wrap">
+  <div class="intro"><div class="intro-box"><strong>实线箭头＝成功路径</strong><p>按 01–04 走主线；下方分支以步骤编号标出从哪里岔开、会去哪、是否写入。末节点必须能看见已提交的结果，或明确显示没有提交。</p></div><div class="intro-box"><strong>目标链路 ≠ 已实现</strong><p>每条的「鸿蒙现状」和「验收句」独立列出。未做真机走查；跨端与外部 Agent 是设计边界，不是功能承诺。先走 01 + 02，不必等全部模块一起改。</p></div></div>
+  <div id="groups"></div>
+  <noscript><p>此文件的图表由内嵌数据本地绘制，请在启用 JavaScript 的浏览器打开；不需联网。</p></noscript>
+</main>
+<footer class="wrap" id="refs"><p>对照资料（项目内路径） · 原型和 Web 约束用户行为；鸿蒙源码只用于核对接入现状。原型里的演示数据与模拟时间不是产品入口。</p><div class="source-list" id="source-list"></div></footer>
+<script>
+'use strict';
+const groups=[
+ ['daily','01 · 每日信箱','先验收写作和素材三级链，再校准信纸与投递'],
+ ['letters','02 · 主动消息与正式来信','生活里的提醒，不等于收信箱里的信'],
+ ['action','03 · 聊天、此刻与想做','一份记录，多个入口；不重复制造事实'],
+ ['memory','04 · 未来与曾经','设想是版本，经历是事实，回顾回到来源'],
+ ['foundation','05 · 设置、同步与 Agent','跨端和授权分开验收，不拿占位当完成'],
+];
+// Steps: [title, text]. Branches: [source step index, condition, result].
+const flows=[
+ {id:'01',g:'daily',name:'写一封日记',badge:'先补这条',goal:'从日期入口进入，写出一份可重新打开的私人信纸。',
+  s:[['从日期进入','聊天列表「每日信箱」→ 今日信封；或从历史、日历补记、生活里的邀请进入同一天。'],['打开正确版本','空白开写；只有草稿就续写；已有保存版先读，再决定继续编辑。主信纸按日期唯一。'],['在信纸上编辑','选栏目与栏首或块后位置，混排文字、照片、引用；可调顺序、写配文、处理额外话题。'],['保存并读回','保存成功进入只读信纸。返回原来的信箱或历史入口；再进仍读到同一封与已保存版本。']],
+  b:[[3,'换题／略过已有答案','确认后将原题＋答案留入正文；取消维持原题。移除非空块先确认，不删来源。'],[3,'返回或存储失败','返回保留草稿；放弃先确认。保存失败不跳阅读，不冒充成功，保留草稿供重试。'],[4,'读回后继续改','草稿不覆盖已保存版；读信可进同日底稿（02），返回仍是原信。']],
+  now:'已有同日唯一、草稿与保存版分离。缺逐块插入入口、非空删除保护、保留问答的换题／略过、编辑及读信内的同日底稿；相册导入待真机验。',
+  test:'写两种内容块并保存 → 编辑只暂存 → 重开仍读旧版 → 继续草稿再保存；后退不出第二封信。',link:['02','03','04']},
+ {id:'02',g:'daily',name:'从聊天素材写入信纸',badge:'先补这条',goal:'三级闭环：编辑 → 当天底稿／挑素材 → 原始素材 → 回到原插入位。',
+  s:[['显式留作素材','聊天长按标记／取消；来源授权先过滤，合规的文件也能显式保留，不自动写进日记。'],['打开编辑器内的底稿','带上日期、日记 ID、栏目和插入锚点；浏览标记优先的聚合、原始时间线，整组或逐条勾选。'],['查看原始素材','在确认前可查看原记录；能回原聊天／时迹，退出详情恢复原勾选和滚动位置。'],['确认插入并读回','确认后回原栏目、原锚点；保存形成快照。读信时仍可尝试跳回来源。']],
+  b:[[2,'取消挑选或授权变化','取消不改稿；提交前重验已选来源，若有失效，提示重新选择；已保存快照不受新授权影响。'],[3,'修改／普通移除来源','改变原记录，不改已保存引用；跳不到原处时明确显示来源不可用。'],[3,'永久清除','单独确认清除范围，结果与普通移除区分；再回读时引用状态一致。']],
+  now:'已有标记、分组、逐条筛选和读回快照。缺选前看来源、独立详情及回跳恢复、原位底稿；未标记文件助手记录有首次标记入口断点。',
+  test:'同一栏目先有两块 → 在两块之间引用其中一条 → 查看来源再返回，勾选与插入位不变；普通删除来源后读信仍能看原快照。',link:['01','07','16']},
+ {id:'03',g:'daily',name:'信纸格式与专项',badge:'部分已接',goal:'能先看清信纸再选择；格式偏好和已写记录互不误伤。',
+  s:[['从信箱或设置进入','浏览 13 种分组格式，或进入 5 类独立专项；专项先确认所写日期。'],['预览真实信纸','按格式看实际栏目和专属控件：心情、片段、照片、收件人等。预览不写入。'],['确认模板或专项','可复制成自定义，编辑固定题、题池、空栏目及排序。启用时区分只用于以后，或确认转换今日未存稿。'],['回到对应信纸','显示最终生效的格式；专项可独立写入并从专项历史读回，同日可有多篇，不改变主信纸。']],
+  b:[[2,'返回预览','格式列表保持选中；从设置进入时，返回仍保留整页未提交修改。'],[3,'今天已有内容','转换前确认并保留原栏目／内容；拒绝转换只更新今后。已保存信纸不改写。'],[4,'取消空白专项','回到专项入口，不把空白信纸算作已写日记；已有内容则遵循草稿规则。']],
+  now:'13 个候选和 5 类专项已有。原生预览偏问题清单；自定义只改今后，设置内的统一暂存／确认未接。',
+  test:'从设置改两个偏好再自定义格式，返回后一起保存；确认转换时旧内容仍在，已有历史保持原样。',link:['01','17']},
+ {id:'04',g:'letters',name:'晚安、日记邀请与顶部通知',badge:'部分已接',goal:'什么时候发、发到哪里、能否弹系统通知，分开判断。',
+  s:[['用户设置节奏','在「生活」设置早晚安和日记邀请；日记可设星期、暂停日期。日记邀请与晚安共用晚间时段、独立开关。'],['到时间检查资格','按本地日期与规则判断。已写主日记、暂停日、同日已发不重复；错过的普通日记邀请不补发。'],['分别投到生活','晚安用自己的文案；日记邀请单发「来写今天的日记吧！」并关联当天。目标是投递时固定信纸内容。'],['点击到正确位置','邀请打开当天信纸或已有日记；获准的早晚安顶部通知只做提醒，不替代应用内消息。']],
+  b:[[2,'关闭晚安／关闭日记邀请','各自生效，互不触发；普通问候与邀请不进正式收信箱。'],[3,'系统通知拒绝或当前不可用','站内已提交消息仍在。日记邀请约定不另发顶部横幅。'],[4,'退后台或重启','当前鸿蒙是前台检查，不承诺关应用投递；重复检查不能新增同日邀请。']],
+  now:'文案、独立邀请、同日去重和日期跳转已有；原生邀请只存日期引用，未在送达时固定信纸。顶部提醒受授权，实机及后台边界需独立验。',
+  test:'开启日记邀请且关闭晚安 → 只到一条日记链接 → 同日重进不重复；点击按链接日期读信。',link:['01','05','17']},
+ {id:'05',g:'letters',name:'正式收信、整理与回来源',badge:'仅欢迎信',goal:'正式来信能被阅读、整理、恢复；读信不是待办。',
+  s:[['规则产生来信','根据授权、类型、频率和期限生成回忆、小结等；明确预约独立于主动来信预算。先提交再显示。'],['从信封看收信箱','顶部徽章只计对应未读；在来信、稍后、归档、收藏和类型之间查找。'],['打开来信并处置','打开即已读；正文读投递快照，可收藏、稍后、归档或移回来信。收藏与文件夹分开。'],['看原对象并返回','回忆去原聊天，小结去原统计，提醒去事项，未来信去相应预约；返回保留原筛选与位置。']],
+  b:[[1,'撤销来源授权／关自动来信','影响后续生成，不偷偷更改已投递正文。'],[3,'选择稍后或归档','可恢复；未读变化按当前规则计算，不当成待办。'],[4,'来源已移除或无权','不越权跳转，展示允许保留的信件快照。']],
+  now:'鸿蒙有独立入口、欢迎信与已读；没有正式来信列表、整理、偏好、真实来源回跳及投递闭环。',
+  test:'产生一封回忆信 → 徽章增加 → 阅读 → 收藏并归档 → 从收藏找回、恢复 → 回来源再返回。',link:['04','06','16']},
+ {id:'06',g:'letters',name:'写给未来／预约事项提醒',badge:'原生未接',goal:'设置未来的一次显式投递，并能追踪它从草稿到抵达。',
+  s:[['打开写信入口','收信箱「写给未来」，或从聊天、事项带入上下文；聊天文字需手动确认附加。'],['写草稿并确认预约','选未来日期，写标题、正文；未来信可封存，事项提醒关联原事项。确认前仍是草稿。'],['管理待抵达预约','从预约列表查看状态，可确认提前查看封存、改期、取消；保留历史。'],['抵达并读回','到期投递；错过后由可用的投递服务补投，按预约 ID 去重。收信箱读快照，能回预约或事项。']],
+  b:[[2,'返回或日期校验失败','保留草稿；不要把未通过的编辑显示为已预约。'],[3,'封存与取消','封存只是界面隐藏，不是加密；取消仅影响未投递，已抵达信件不回收。'],[4,'重启或重复检查','同一预约最多一封来信；投递失败不能消失或变成已投递。']],
+  now:'Web 有预约闭环；鸿蒙没有对应界面与触发路径。未来模块里的「观察邀请」不是未来信。',
+  test:'预约后改期，原日期不抵达；新日期错过后再上线只补一封。另建一封取消，历史仍可查。',link:['05','11']},
+ {id:'07',g:'action',name:'聊天记录、查找与消息管理',badge:'部分已接',goal:'像聊天一样记录，后来能按来源找回并处理那一条。',
+  s:[['进入或建立聊天','选「生活」或自建情境；聊天管理负责名称、背景、快捷、权限和隐藏，主入口不混入正式来信。'],['输入并发送','文字、引用回复或工具卡各有入口。发送成功才落气泡，回复保留引用片段。'],['用消息菜单处理','长按查看详情、编辑、收藏、转发、移除、永久清除，或留作素材／关联事项；高风险动作分开确认。'],['搜索或收藏找回','从全局或当前会话筛选，定位原消息；返回原搜索或收藏视图，不丢查询、筛选或滚动。']],
+  b:[[2,'发送失败','保留输入、引用及编辑上下文；重试后只出现一次已发送记录。'],[3,'普通移除 vs 永久清除','普通移除不自动删除独立业务事实；永久清除前明确告知将影响的引用、快照与原对象。'],[4,'原记录已失效','明确提示无权、已移除或无来源；不跳到不相关的记录。']],
+  now:'有基本发消息、编辑、复制、全局搜索和长按入口。引用回复、收藏、转发／移动、普通移除和永久清除的完整交互缺；会话搜索未真正限在该会话。',
+  test:'发送并回复某条 → 收藏 → 在限定会话搜到 → 跳回精确消息 → 返回仍在原结果；移除和永久清除分别验。',link:['02','08','09','16']},
+ {id:'08',g:'action',name:'聊天附件与文件助手',badge:'部分已接',goal:'导入、预览、另存和清理是同一份资产的不同入口。',
+  s:[['打开聊天工具','从「＋」选择相册、拍摄、文件，或用独立语音入口。文件助手作为单独收纳空间。'],['获取设备授权','系统选择或录制之后校验类型与大小；明确哪些内容会保存到手帐。'],['提交并展示附件','上传或复制成功才发消息；按类型显示图像预览、音视频播放或文件名，复用同一资产。'],['另存或管理附件','从聊天或文件助手预览、下载／另存；批量清理先列范围，已收藏或显式素材默认保留。']],
+  b:[[2,'拒绝权限／取消选择','回到当前聊天，不创建空消息；可重开选择器。'],[3,'复制、上传或保存失败','显示未发送，保留可重试的信息；不插入不可用的预览。'],[4,'默认私有','文件助手默认不参与回忆和整理；用户显式标记与相关授权另算。']],
+  now:'原生文件助手可选文件并另存；还没对齐完整媒体工具、普通聊天的附件链与批量清理。日记相册不是聊天相册。',
+  test:'选文件后先取消，聊天不新增；再次选中则可另存；显式保留一个文件后批量清理仍能打开它。',link:['02','07','18']},
+ {id:'09',g:'action',name:'聊天与抽屉双向关联',badge:'基础已接',base:true,goal:'聊天记录情境；抽屉组织活动。绑定不是把两边变成两份数据。',
+  s:[['从任一侧开始','聊天标题／选项或抽屉详情打开关联管理；新建时可独立创建、关联已有、同时建同名另一侧。'],['确认多对多与默认','一个聊天可连多个抽屉；只可有一个可选默认。用户能看到本次记录实际归属。'],['显式产生或关联记录','普通文字只做回顾素材；确认后转事项或关联已有对象。计时、计数、成果按明确的目标记录。'],['双向查看同一对象','从聊天卡打开事项、时迹或成果；从抽屉／事项回原对话。完成事项是否发聊天由用户决定。']],
+  b:[[2,'修改默认或解除关联','只影响未来默认与相关视图，既有时迹、计数和显式事项引用保留。'],[3,'已有关联或同一事项在计时','防止重复关系；聊天和抽屉继续的是同一场计时，不开第二场。'],[4,'改了事项标题或状态','卡片定位同一对象并按相应视图显示当前状态，不把快照当第二份事项。']],
+  now:'原生双向关联、默认抽屉和同一时迹回读已接；已有事项的关联管理、完整旅程和双端一致性仍需逐项验。',
+  test:'绑定→从聊天启动并收工→两边点开是同一条时迹→换默认并解绑→原归属及记录不变。',link:['07','10','11','12']},
+ {id:'10',g:'action',name:'此刻计时与收工',badge:'部分已接',goal:'从启动到核对，真实投入只在一处结算。',
+  s:[['从聊天、此刻或事项开始','选正／倒计时、可无名；默认抽屉仅预填，现有事项活动归该事项。'],['只维护一场活动','能暂停、继续；暂停不计时，跨页面回到同一活动。聊天内应能处理而非只能跳页。'],['收工核对并确认','先冻结，查看时段与确认时长；可补归属、写断点。异常可先保存待核对，不进统计。'],['看见同一条时迹','发起聊天、抽屉和曾经读同一条；完成事项是另外的用户动作。']],
+  b:[[1,'已有活动','带回正在进行的活动，不因换入口另开计时。'],[3,'取消收工','保持暂停，回原活动，不写时迹；之后可继续或重新收工。'],[4,'发现时长有误','回时迹详情核对；只修正这条的确认口径，不改原始时段。']],
+  now:'已有此刻、收工、时迹、确认和跨模块关联。聊天工具主要跳「此刻」；就地控件与完整异常修正仍要逐项对齐。',
+  test:'从事项在聊天开始 → 暂停换页 → 取消收工 → 继续并确认 → 只出现一条时迹，事项仍未自动完成。',link:['09','11','16']},
+ {id:'11',g:'action',name:'梦想、目标与事项',badge:'部分已接',goal:'想法可以独立存在，建立关系后仍能回到同一原对象。',
+  s:[['从想做或聊天创建','在「想做」选梦想／目标／事项；聊天文字要显式转为新事项或关联已有事项。'],['整理关系和归属','目标可关联梦想或抽屉，事项保持独立身份；需要时调整层级、归属或在规则允许时转换类型。'],['执行并更新状态','从事项开始或继续计时，记录断点；收工后由用户选择完成及是否回发给聊天。'],['从旅程或原聊天回看','查看关联、状态变化、时迹和成果；跳回同一原消息／事项，再回原列表。']],
+  b:[[2,'解除关联／移除空抽屉','只解除指定关系；抽屉有记录或引用不可删，归档和恢复另有动作。'],[3,'还有运行或暂停中的计时','先收工，不能绕过约束标为完成。'],[4,'改名、移动或转换类型','保留对象 ID 与历史；关联卡和预约仍指向同一事项。']],
+  now:'原生已有梦想／目标关系、事项卡、完成及回聊天；类型转换、空抽屉移除和逐对象提醒配置等入口未对齐。',
+  test:'一条聊天消息关联一个既有事项 → 开始计时 → 收工后标完成但不回发 → 事项和聊天卡可回到同一对象。',link:['06','09','10','12']},
+ {id:'12',g:'action',name:'习惯、计数与目标成果',badge:'部分已接',goal:'实际成果和投入时长分开算，事实只记一次。',
+  s:[['定义记录口径','在习惯选事件／数量／时长及日周月周期；目标另设成果量、单位，可明确绑定同单位的计数来源。'],['设置渠道与提醒','选择手动记录、抽屉投入或计数来源；可单独设置投递到哪条聊天及是否提醒。'],['记录或使用聊天卡','记一次事件、一个数量或一段有效时长。更新当前进度；历史提醒卡保留当时快照。'],['展开明细并回原事实','进度可追溯到原事件或时迹；撤销单条后重算，不删除其他记录，条件改动保留历史口径。']],
+  b:[[1,'修改单位或统计条件','有历史时遵守限制；按生效时间分段，不把旧数量换单位重算。'],[2,'周期达标／关闭提醒','不再催记；不解除聊天关联，也不删除事实。'],[4,'撤销一条计数','主页、抽屉和目标都重新读取同一事实；不得再生成一条抵消式展示记录。']],
+  now:'原生有习惯、计数和成果目标等入口；对象级提醒配置、卡片操作和条件分段的界面需逐条验，不把共享规则当用户可达。',
+  test:'目标按同单位计数累计 → 聊天记录一次，目标只加同一份 → 撤销这一条，双方与明细一起变。',link:['09','10','11']},
+ {id:'13',g:'action',name:'每周时间规划',badge:'基础已接',base:true,goal:'规划是一份可回看的预算版本，不等于统计或待办。',
+  s:[['从想做打开时间余额','看当周与历史版本；选择要规划的活动抽屉。'],['分配可支配时间','填本周容量和活动额度；上级与下级不能重叠计算，允许留白。'],['校验后提交一个版本','过期周、超容量或重叠要明确提示。确认成功才出新版本。'],['分开读取计划和实际','看本周版本与已确认实际投入，再下钻原时迹；旧版本保留，不因实际投入更改。']],
+  b:[[2,'不想分满','保留未分配时间；留白不代表真实还剩多少时间。'],[3,'退出或发生跨周','不写入部分规划；提示核对周范围再提交。'],[4,'未确认时迹','标待核对、不计入真实投入。']],
+  now:'原生有预算编辑、版本和投入入口；与 Web 对齐仍需按自然周、重叠、跨周保存和来源下钻逐条验。',
+  test:'保存两版 → 记录并确认时迹 → 实际值更新但两版计划不变；层级重复分配应被拒绝。',link:['10','16']},
+ {id:'14',g:'memory',name:'未来设想与历次回答',badge:'部分已接',goal:'每次设想都是当时的独立答案，不是已发生的人生事实。',
+  s:[['找一个观察问题','从未来首页、题库、主图景或重答邀请进入；可筛选和搜题。'],['填写或继续草稿','按题型填写参数，带着原稿预览；试算情景只预演，不污染原回答。'],['看预览再确认','显示参数、估计与实际含义；只有确认成功才新增回答版本。'],['回读、比较和重答','读当时的参数和估计；可跨题找历史，对比同题两次；从个人图景看年／月／周。']],
+  b:[[2,'返回、清除草稿','前者保留输入，后者确认后只删草稿；已保存历史不变。'],[3,'数据无效或取消','留在表单或返回，仍可修改；不创建半条正式回答。'],[4,'撤回当前设想','留下新的撤回状态，不覆盖以前的答案，也不修改真实记录。']],
+  now:'原生有图景、问卷、确认、历史快照。跨题筛选、两次对比、试算与人生方格的完整切换缺。',
+  test:'先存 A 再存 B → 两份快照可对比 → 试算 C 没保存则不进历史 → 撤回 B 仍可查看 A 和 B。',link:['15','16']},
+ {id:'15',g:'memory',name:'未来的事实记录与邀请',badge:'基础已接',base:true,goal:'设想、真实记录与邀约互相链接，但不互相代写。',
+  s:[['关联事实来源','从观察详情选聊天和已有工具，或明确新建一个工具；确认生效时间与历史统计口径。'],['记录或收到邀请','从观察页、聊天工具，或补记邀请进入真实记录；重答邀请去设想（14）。两种邀请分别授权。'],['保存事实并更新图景','确认填写后，只提交一次实际事件。聊天卡和观察统计读同一事实；被停用的邀请不应还能代写。'],['检索、修正与回跳','从统计到明细、到原聊天；编辑或撤销后双方重读，解绑之后仍可在原处查历史。']],
+  b:[[1,'解绑或换来源','改变纳入当前统计的范围，不移动原事实、不重写过去记录。'],[2,'未授权、预算不足或超时','不发邀请；已经失效的卡给原因，不能补写到错误观察项。'],[4,'撤销事实','只撤销当前一条，不撤回设想、不删其他事实。']],
+  now:'原生已实现工具绑定、真实记录、聊天回跳、邀请设置和编辑／撤销；曾跑模拟器主路径，跨日、预算、失效与实机回跳仍单验。',
+  test:'从补记邀请记录一次 → 聊天与未来各可定位 → 修改、撤销后统计更新 → 解绑仍查得到原历史。',link:['07','14','16']},
+ {id:'16',g:'memory',name:'曾经 · 全局历史',badge:'目前偏时迹列表',goal:'从时间、来源或搜索找回记录，并能返回刚才的查看位置。',
+  s:[['从聊天进入曾经','不是新一级标签。也能从抽屉、未来或来信下钻进入指定范围。'],['用日期或范围筛选','日历、区间、关键词、来源和类型组合筛选；可见性在所有查询和统计之前过滤。'],['时间线与汇总互访','聊天、时迹、日记等按可见事实展示；从统计钻进列表，再由列表打开原对象。'],['从源记录返回','源记录按其业务规则查看或修正；返回恢复日期、筛选和滚动。只读访问不改原记录。']],
+  b:[[2,'无权限或无数据','锁定内容不通过条数或时间标记泄露；无数据给清晰空态。'],[3,'待核对时迹','可见记录明确标状态，不计入确认投入；核对保存后重新计算。'],[4,'来源被删或访问撤销','明确不可用；不得跳错对象或显示原本不可见的信息。']],
+  now:'聊天入口已接；原生主要按范围和抽屉看时迹。日历、综合时间线、来源可见性、统计下钻和返回恢复未完整移植。',
+  test:'从聊天进曾经 → 选一天并筛类型 → 从统计钻到事实再回源 → 返回仍在原筛选和位置。',link:['01','05','10','15']},
+ {id:'17',g:'foundation',name:'设置应用与物理动效',badge:'10 项规划占位',goal:'在预览里能试，在真实界面能验证，重开应用仍一致。',
+  s:[['从设置选管理面','外观、动效、记录、隐私、数据、关于；可用项目与规划入口明确区别。'],['修改、预览或授权','预览色调、字号、按压／转场手感。动效由物理参数和状态驱动，跟随系统或本机减少动态效果。'],['应用并反馈结果','保存支持的偏好；预览不冒充保存。导入先校验，外观导出不混入手帐。'],['回真实界面再重开验证','同一偏好在页面上生效，减少动态效果时功能仍可用；重启后保持。']],
+  b:[[2,'中断或反向操作','弹簧从当前状态接续，不从头播；减少动态时可直接到达正确状态。'],[3,'恢复默认或导入无效','恢复先确认；错误输入不覆盖现有配置，不动生活数据。'],[4,'点击尚未上线的能力','明确显示待实现，不出现假通知开关、假备份或假同步成功。']],
+  now:'第三批：鸿蒙六区和外观配置可用；每日信箱拆信、未来人生格横滑、目标成果格已接到真实界面。仍分别标记未完成的能力。',
+  test:'改字号和手感→真实页面生效并重启仍在→开减少动态效果后仍能完成同一操作；导入错误配置不覆盖。',link:['03','04','18','19']},
+ {id:'18',g:'foundation',name:'扫码、多设备与原生同步',badge:'原生同步待设计',goal:'先说清读的是哪一本手帐，再验证一次写入能否由另一设备读回。',
+  s:[['从可信设备发起配对','现有 Web 在可信主机生成短时、单次二维码；用户看到被配对的是哪本手帐。'],['扫码并确认授权','手机或平板浏览器扫码，进入同一私有 Web 手帐。原生若已有独立数据，不隐式合并。'],['写入并跨设备读回','Web 多设备访问同一主机事实，不是离线双主复制。原生接入前须定义选数据、迁移、冲突及失败结果。'],['管理设备与断开','看设备，允许撤销或退出；断连显示未同步，下次连上先核对已提交结果再决定重试。']],
+  b:[[2,'二维码过期／用过','提示重新生成，不落到某本默认手帐；扫码不授予 Agent 权限。'],[3,'网络或主机不可用','区分本机数据、已同步、未提交；不能用重试造重复记录。'],[4,'撤销设备','旧会话停止访问；不因此删除共享手帐的原记录。']],
+  now:'第三批：私有网页已支持确认手帐、浏览器撤销、聊天文字和回复的提交收据；鸿蒙沙箱独立，无自动合并或写回。',
+  test:'先验 Web 两端同一 ID 的记录；原生只有实现并证明双向读写、失败可恢复且不丢原记录，才算同步上线。',link:['17','19']},
+ {id:'19',g:'foundation',name:'Agent 授权、操作、事件与审计',badge:'本机 MCP · 仅拉取',goal:'AI 和 GUI 走同一业务规则；用户能授权、追踪和撤销，不直连数据库。',
+  s:[['用户绑定身份并授权','选具体 Agent 的范围、可读和可写动作、有效期。默认不授权日记或敏感内容。'],['读状态或调用业务动作','查询和检索走范围过滤；明确动作如开始、收工、计数，统一做参数、权限、业务条件检查。'],['提交、事件、审计','成功才提交同一业务事实、记录操作者与结果；写请求带幂等标识。收工后产生 session.finished。'],['读事件并核对结果','Agent 按获准范围、用游标拉取事件及关联摘要；用户从审计回看谁改了什么。推送订阅另验。']],
+  b:[[1,'撤销或过期','后续读写与事件访问拒绝；不删除历史审计。'],[2,'越权、冲突或参数无效','明确错误、不变更事实、不产生成功事件；相同请求重试不重复记账。'],[4,'事件断线或重复拉取','按游标恢复；消费端去重。没有接推送时不得描绘成外部已实时收取。']],
+  now:'第三批：可信电脑可授权和撤销现有白名单工具，MCP 通过同一业务入口，含事件拉取和审计；不向手机或公网开放，不实时推送。',
+  test:'授权读取创作时迹、拒绝日记 → 以相同请求重试收工不重复 → 拿到一条获准事件 → 撤销后访问失败。',link:['10','17','18']},
+];
+const sources=[
+ ['信箱 v03 原型','../user/THIS_LIFE_mail_wireframe_v03.html'],['聊天 v03 原型','../user/低保真/THIS_LIFE_chat_wireframe_v03.html'],['想做 v05 原型','../user/低保真/THIS_LIFE_wantdo_wireframe_v05.html'],['未来 v06 原型','../user/低保真/THIS_LIFE_remaining_wireframe_v06.html'],['曾经 v04 原型','../user/低保真/THIS_LIFE_global_history_wireframe_v04.html'],['Settings 01','../user/高保真/THIS_LIFE_settings_high_fidelity_01.html'],['物理动效实验','../user/动效/THIS_LIFE_physical_motion_lab.html'],['同步与开发基线','../DEVELOPMENT_BASELINE.md'],['AI 业务接口','../AI_BUSINESS_API.md'],
+];
+const n=(type,cls,text)=>{const e=document.createElement(type);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
+const a=(href,text,cls)=>{const e=n('a',cls,text);e.href=href;return e;};
+const names=new Map(flows.map(f=>[f.id,f.name]));
+const root=document.getElementById('groups');
+const jump=document.getElementById('jump');
+for(const [key,title,description] of groups){
+  jump.append(a('#'+key,title));
+  const section=n('section','group');section.id=key;section.setAttribute('aria-labelledby',key+'-title');
+  const head=n('div','group-heading'),heading=n('h2','',title);heading.id=key+'-title';head.append(heading,n('p','',description));section.append(head);
+  const subset=flows.filter(f=>f.g===key),list=n('ul','toc');
+  for(const f of subset){const item=n('li');item.append(a('#flow-'+f.id,f.id+'　'+f.name));list.append(item);}
+  section.append(list);
+  for(const f of subset){
+    const article=n('article');article.id='flow-'+f.id;article.setAttribute('aria-labelledby','title-'+f.id);
+    const top=n('div','head'),headline=n('h3','',f.name);headline.id='title-'+f.id;
+    top.append(a('#'+article.id,f.id,'flow-id'),headline,n('span','tag'+(f.base?' base':''),f.badge));
+    const route=n('ol','route');route.setAttribute('aria-label','目标主链路');
+    f.s.forEach(([title,text],i)=>{const step=n('li','step');step.append(n('span','step-id',String(i+1).padStart(2,'0')+(i===0?' / 入口':i===f.s.length-1?' / 可验结果':' / 操作')),n('strong','',title),n('p','',text));route.append(step);});
+    const branches=n('ul','branches');branches.setAttribute('aria-label','状态与异常分支');branches.style.setProperty('--branch-count',String(f.b.length));
+    for(const [index,on,to] of f.b){const branch=n('li','branch');branch.append(n('span','branch-at','└ 步骤 '+String(index).padStart(2,'0')+' 分支'),n('b','',on),n('span','arrow',' → '),document.createTextNode(to));branches.append(branch);}
+    const checks=n('dl','checks');
+    for(const [kind,label,value] of [['status','鸿蒙现状',f.now],['accept','验收句',f.test]]){const item=n('div','check '+kind);item.append(n('dt','',label),n('dd','',value));checks.append(item);}
+    article.append(top,n('p','goal',f.goal),route,branches,checks);
+    const links=n('p','links','关联链路：');for(const id of f.link)links.append(a('#flow-'+id,id+' '+names.get(id)));article.append(links);
+    section.append(article);
+  }
+  root.append(section);
+}
+jump.append(a('#refs','对照资料'),a('#top','↑ 返回顶部'));
+const syncJumpHeight=()=>document.documentElement.style.setProperty('--jump-height', Math.ceil(jump.parentElement.getBoundingClientRect().height)+6+'px');
+syncJumpHeight();
+if ('ResizeObserver' in window) new ResizeObserver(syncJumpHeight).observe(jump.parentElement);
+document.getElementById('flow-count').textContent=String(flows.length).padStart(2,'0');
+for(const [label,href] of sources)document.getElementById('source-list').append(a(href,label));
+</script>
+</body></html>

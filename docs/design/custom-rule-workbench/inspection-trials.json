@@ -1,0 +1,53 @@
+{
+  "LS-383": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "local",
+      "name": "物品存放位置核实",
+      "scope": "",
+      "kind": "inspect",
+      "trigger": {
+        "subjectIds": [
+          "sample-lens-a",
+          "sample-lens-b"
+        ],
+        "fieldIds": [
+          "location",
+          "condition"
+        ]
+      },
+      "actions": [
+        "complete"
+      ],
+      "fields": []
+    },
+    "evidence": "两个同名物品通过 ID 分开核实位置和状态；改名换组后引用仍有效，跨窗口旧草稿被拒绝，重开原对象能核对本轮结果及来源。"
+  },
+  "LS-272": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "local",
+      "name": "检查食品期限",
+      "scope": "",
+      "kind": "inspect",
+      "trigger": {
+        "subjectIds": [
+          "sample-yogurt-a",
+          "sample-yogurt-b"
+        ],
+        "fieldIds": [
+          "best-before",
+          "remaining",
+          "disposition"
+        ]
+      },
+      "actions": [
+        "complete"
+      ],
+      "fields": []
+    },
+    "evidence": "用同一工作台逐项记录同名食品的批次、标注有效期、非负剩余量和处理决定；核实后可归档一个批次，其历史可查，另一批次不受影响。"
+  }
+}

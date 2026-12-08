@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>此生 · Physical Motion Lab</title><style>/* THIS LIFE / Design Tokens v0.2 — proposed baseline, not final approval */
+:root{
+  --life-color-canvas: #F0F2ED;
+  --life-color-surface: #FBFCF9;
+  --life-color-white: #FFFFFF;
+  --life-color-ink: #242C25;
+  --life-color-muted: #616C61;
+  --life-color-strong: #435745;
+  --life-color-line: #DCE2DA;
+  --life-color-control: #879287;
+  --life-color-action: #28332A;
+  --life-color-mark: #698D36;
+  --life-color-focus: #456B32;
+  --life-color-success: #356B48;
+  --life-color-warning: #805419;
+  --life-color-error: #A23838;
+  --life-color-success-bg: #E7F2E7;
+  --life-color-warning-bg: #FFF2D8;
+  --life-color-error-bg: #FBE9E8;
+  --life-space-0: 0px;
+  --life-space-1: 4px;
+  --life-space-2: 8px;
+  --life-space-3: 12px;
+  --life-space-4: 16px;
+  --life-space-5: 20px;
+  --life-space-6: 24px;
+  --life-space-8: 32px;
+  --life-space-10: 40px;
+  --life-space-12: 48px;
+  --life-space-16: 64px;
+  --life-radius-sm: 8px;
+  --life-radius-input: 12px;
+  --life-radius-avatar: 16px;
+  --life-radius-card: 24px;
+  --life-radius-large: 32px;
+  --life-radius-pill: 999px;
+  --life-radius-organic: 60px 28px 52px 28px;
+  --life-radius-organic-wide: 72px 38px 65px 39px;
+  --life-stroke-hairline: 1px;
+  --life-stroke-icon: 1.65px;
+  --life-stroke-focus: 2px;
+  --life-type-sans: Inter, "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --life-type-serif: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --life-type-number: Georgia, "Times New Roman", serif;
+  --life-type-caption: 12px;
+  --life-type-body: 14px;
+  --life-type-body-mobile: 16px;
+  --life-type-label: 12px;
+  --life-type-section: 20px;
+  --life-type-title: clamp(36px, 5vw, 66px);
+  --life-type-hero: clamp(30px, 4vw, 54px);
+  --life-type-display: 49px;
+  --life-type-weight-normal: 400;
+  --life-type-weight-medium: 500;
+  --life-type-weight-bold: 600;
+  --life-type-line-body: 1.6;
+  --life-type-line-heading: 1.2;
+  --life-type-track-title: -0.035em;
+  --life-type-track-label: 0.14em;
+  --life-type-tabular: tabular-nums;
+  --life-motion-none: 0ms;
+  --life-motion-press: 120ms;
+  --life-motion-feedback: 160ms;
+  --life-motion-dialog: 170ms;
+  --life-motion-page: 190ms;
+  --life-motion-content: 220ms;
+  --life-motion-ambient: 19s;
+  --life-motion-ambient-expressive: 11s;
+  --life-motion-ease: cubic-bezier(.2,.75,.2,1);
+  --life-motion-ease-ambient: ease-in-out;
+  --life-shadow-subtle: 0 3px 15px #263D1D08;
+  --life-shadow-floating: 0 14px 40px #2D3C2614;
+  --life-shadow-overlay: 0 20px 55px #20272126;
+  --life-size-tap: 44px;
+  --life-size-icon: 20px;
+  --life-size-icon-small: 16px;
+  --life-size-icon-large: 24px;
+  --life-size-nav-width: 204px;
+  --life-size-rail-width: 304px;
+  --life-size-mobile-max: 560px;
+  --life-size-tablet-max: 1080px;
+  --life-size-content-max: 1600px;
+  --life-semantic-background: var(--life-color-canvas);
+  --life-semantic-panel: var(--life-color-surface);
+  --life-semantic-text: var(--life-color-ink);
+  --life-semantic-text-secondary: var(--life-color-muted);
+  --life-semantic-text-emphasis: var(--life-color-strong);
+  --life-semantic-divider: var(--life-color-line);
+  --life-semantic-border-control: var(--life-color-control);
+  --life-semantic-primary: var(--life-color-action);
+  --life-semantic-on-primary: var(--life-color-white);
+  --life-semantic-selection: var(--life-color-mark);
+  --life-semantic-focus: var(--life-color-focus);
+  --life-semantic-positive: var(--life-color-success);
+  --life-semantic-caution: var(--life-color-warning);
+  --life-semantic-negative: var(--life-color-error);
+  --life-component-button-radius: var(--life-radius-pill);
+  --life-component-button-min-height: var(--life-size-tap);
+  --life-component-button-padding-x: var(--life-space-4);
+  --life-component-input-radius: var(--life-radius-input);
+  --life-component-input-min-height: var(--life-size-tap);
+  --life-component-panel-radius: var(--life-radius-card);
+  --life-component-panel-padding: var(--life-inset-card);
+  --life-component-list-gap: var(--life-gap-icon-text);
+  --life-component-list-padding-y: var(--life-space-3);
+  --life-component-avatar-size: var(--life-size-tap);
+  --life-component-avatar-radius: var(--life-radius-avatar);
+  --life-component-section-gap: var(--life-layout-section-gap);
+  --life-component-dialog-radius: var(--life-radius-large);
+  --life-component-hero-radius: var(--life-radius-organic-wide);
+  --life-component-nav-height: var(--life-size-tap);
+  --life-layout-page-inset: var(--life-space-5);
+  --life-layout-page-inset-narrow: var(--life-space-4);
+  --life-layout-section-gap: var(--life-space-6);
+  --life-layout-card-gap: var(--life-space-3);
+  --life-layout-columns: 4;
+  --life-layout-gutter: var(--life-space-3);
+  --life-inset-card: var(--life-space-5);
+  --life-inset-hero: var(--life-space-6);
+  --life-inset-list: var(--life-space-4);
+  --life-inset-control: var(--life-space-3);
+  --life-gap-icon-text: var(--life-space-3);
+  --life-component-list-padding-x: var(--life-inset-list);
+  --life-component-hero-padding: var(--life-inset-hero);
+  --life-component-input-padding-x: var(--life-inset-control);
+  --life-component-nav-icon-size: var(--life-size-icon-large);
+  --life-component-nav-icon-gap: var(--life-space-1);
+  --life-component-nav-padding-x: var(--life-space-2);
+  --life-component-nav-min-height: var(--life-space-16);
+}
+[data-life-ambient="citrus"]{ --life-ambient-base:#eef2df; --life-ambient-1:#ffb28d; --life-ambient-2:#8fc963; --life-ambient-3:#f5e99c; --life-ambient-4:#72c8b0; }
+[data-life-ambient="rain"]{ --life-ambient-base:#e9eff9; --life-ambient-1:#c6bdf2; --life-ambient-2:#80c7e8; --life-ambient-3:#d7ecf7; --life-ambient-4:#87a8db; }
+[data-life-ambient="dusk"]{ --life-ambient-base:#f5e6e8; --life-ambient-1:#ffc1a8; --life-ambient-2:#c8a8dc; --life-ambient-3:#f7e2aa; --life-ambient-4:#a6a0d9; }
+[data-life-ambient="lake"]{ --life-ambient-base:#e0efeb; --life-ambient-1:#c2ead2; --life-ambient-2:#70c7b7; --life-ambient-3:#e4f2be; --life-ambient-4:#7fbdd9; }
+[data-life-ambient="mineral"]{ --life-ambient-base:#eee9e0; --life-ambient-1:#e4c6a4; --life-ambient-2:#b9c4ae; --life-ambient-3:#f4e9d5; --life-ambient-4:#b3c5c5; }
+[data-life-ambient="original"]{ --life-ambient-base:#e8efe5; --life-ambient-1:#f8c5a2; --life-ambient-2:#b5d98c; --life-ambient-3:#f8f2cd; --life-ambient-4:#9bcac2; }
+[data-life-ambient]{--life-ambient-strength:.85;--life-ambient-field:radial-gradient(ellipse at 78% 15%,var(--life-ambient-1),transparent 55%),radial-gradient(ellipse at 68% 82%,var(--life-ambient-2),transparent 57%),radial-gradient(ellipse at 9% 20%,var(--life-ambient-3),transparent 60%),radial-gradient(ellipse at 100% 100%,var(--life-ambient-4),transparent 65%),var(--life-ambient-base)}
+@media(max-width:560px){:root{--life-type-title:38px;--life-type-hero:32px;--life-type-display:42px;--life-component-hero-radius:var(--life-radius-organic)}}
+[data-life-motion="off"]{--life-motion-press:0ms;--life-motion-feedback:0ms;--life-motion-dialog:0ms;--life-motion-page:0ms;--life-motion-content:0ms;--life-motion-ambient:0ms;--life-motion-ambient-expressive:0ms}
+@media(prefers-reduced-motion:reduce){:root{--life-motion-press:0ms;--life-motion-feedback:0ms;--life-motion-dialog:0ms;--life-motion-page:0ms;--life-motion-content:0ms;--life-motion-ambient:0ms;--life-motion-ambient-expressive:0ms}}
+
+/* Responsive page inset: use this alias on screen containers. */
+:root{--life-layout-page-inset-current:var(--life-layout-page-inset)}
+@media(max-width:360px){:root{--life-layout-page-inset-current:var(--life-layout-page-inset-narrow)}}
+
+*{box-sizing:border-box}body{margin:0;background:var(--life-color-canvas);color:var(--life-color-ink);font:14px/1.65 var(--life-type-sans)}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:focus-visible,input:focus-visible{outline:2px solid var(--life-color-focus);outline-offset:3px}button:disabled{opacity:.5;cursor:default}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--life-type-serif);font-weight:500}h1{font-size:clamp(36px,5vw,64px);line-height:1.15;letter-spacing:-.045em}h2{font-size:27px;letter-spacing:-.03em;line-height:1.3}h3{font-size:14px}small,.muted{color:var(--life-color-muted)}.kicker{font-size:11px;font-weight:600;letter-spacing:.15em;color:var(--life-color-muted);text-transform:uppercase}.shell{max-width:1320px;margin:auto;padding:32px 32px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:10px;font:22px var(--life-type-serif)}.brand svg{width:35px;height:35px}.primary,.soft,.pill{padding:10px 16px;border-radius:999px;font-size:13px;min-height:44px}.primary{background:var(--life-color-action);color:white}.soft{background:#fff;border:1px solid var(--life-color-line)}.pill{background:#e4eadf}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 88% 12%,#f8d4b8,transparent 62%),radial-gradient(ellipse at 75% 100%,#9bd6be,transparent 60%),radial-gradient(ellipse at 18% 0%,#f1edb0,transparent 60%),#fbfcf9;border-radius:60px 28px 52px 28px;padding:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}.hero p{max-width:54ch;margin-top:12px;color:#465745}.hero svg{width:100%;max-height:200px}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;background:var(--life-color-surface);border-radius:24px;padding:20px;margin:20px 0 28px}.controls label{display:block;font-weight:600}.controls input[type=range]{width:100%;accent-color:#456b32}.control-head{display:flex;justify-content:space-between;align-items:center;gap:6px}.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.presets button{background:#e8ede3;border-radius:999px;padding:8px 13px;font-size:12px}.presets button[aria-pressed=true]{background:#28332a;color:#fff}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.demo{background:var(--life-color-surface);border-radius:28px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}.demo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.demo-head>div{min-width:0}.idx{font:24px Georgia,serif;color:#84967e}.demo>p{font-size:13px;color:var(--life-color-muted)}.stage{background:#edf1eb;border-radius:20px;padding:18px;min-height:220px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:16px}.stage .caption{font-size:11px;color:var(--life-color-muted);letter-spacing:.06em}.nav{display:grid;grid-template-columns:repeat(3,1fr);position:relative;isolation:isolate;background:#fbfcf9;border-radius:22px;padding:6px}.nav button{display:flex;align-items:center;flex-direction:column;gap:6px;padding:10px 4px;font-size:12px;color:#616c61;min-height:62px;position:relative;z-index:1}.nav button[aria-pressed=true]{color:#26362b;font-weight:600}.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.indicator{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/3);border-radius:17px;background:#dfe9d5;will-change:transform}.tween{transition:transform .26s cubic-bezier(.2,.75,.2,1)}.formula{padding:12px 14px;background:#f0f2ed;border-radius:12px;font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.metrics{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:11px ui-monospace,Consolas,monospace;color:#616c61}.metrics b{color:#28332a;font-weight:600}.rail{position:relative;height:112px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#c9d7c7 calc(25% - 1px),#c9d7c7 25%);border-bottom:1px solid #c0cdbd;touch-action:none;overflow:hidden}.rail:before{content:'';position:absolute;top:56px;left:8px;right:8px;border-top:1px dashed #aab8a7}.dragcard{position:absolute;left:0;top:14px;width:92px;height:84px;background:radial-gradient(circle at 28% 22%,#fffbdc,transparent 60%),linear-gradient(135deg,#d4e8bd,#98cdb5);border-radius:20px;box-shadow:0 7px 18px #37493316;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;font-size:11px;color:#344c36;will-change:transform}.dragcard:active{cursor:grabbing}.dragcard b{font:27px Georgia,serif}.dragcard span{display:block;text-align:center}.stage-center{align-items:center;text-align:center}.object{width:154px;height:110px;border-radius:32px 28px 42px 24px;background:radial-gradient(ellipse at 32% 24%,#fffef2,transparent 48%),linear-gradient(140deg,#bfe2c4,#e8e99b 60%,#9ad4c4);box-shadow:0 10px 20px #577b5020;display:grid;place-items:center;user-select:none;touch-action:none;will-change:transform}.object svg{width:44px;stroke:#405b43;stroke-width:1.5;fill:none}.object:focus-visible{outline-offset:6px}.save{min-width:160px;background:#28332a;color:#fff;padding:13px 22px;border-radius:999px;will-change:transform}.save.done{background:#356b48}.wavegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(100%,340px);margin:4px auto}.wavegrid button{aspect-ratio:1;min-width:0;border-radius:6px;background:#d8e1d3;position:relative;padding:0;will-change:transform;transition:background .1s}.wavegrid button.on{background:#7ca46b}.wavegrid button:focus-visible{z-index:2}.num{font:54px/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;display:flex;align-items:baseline;justify-content:center;gap:5px}.num small{font:13px var(--life-type-sans);letter-spacing:0}.digits{display:flex;align-items:center;justify-content:center;overflow:hidden;height:1.14em}.digits span{display:inline-block;width:.58em;will-change:transform}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.chainbox{height:170px;touch-action:none;user-select:none}.chainbox svg{width:100%;height:100%;overflow:visible}.chainbox svg path{fill:none;stroke:#77a78d;stroke-width:4;stroke-linecap:round}.chainbox circle{fill:#fbfcf9;stroke:#79a286;stroke-width:2}.chainbox .handle{fill:#345b43;stroke:none;cursor:grab}.note{margin-top:24px;border-top:1px solid #dce2da;padding-top:20px;color:#616c61;font-size:13px}.note strong{color:#28332a}.reduced .tween{transition:none!important}.section-title{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px;gap:12px}.curve{width:100%;height:80px;display:block}.curve path{stroke:#547e60;stroke-width:2.5;fill:none}.curve line{stroke:#bdc8b9;stroke-dasharray:4 4}.curve text{font:10px sans-serif;fill:#61705d}@media(max-width:850px){.shell{padding:20px}.hero{padding:28px;grid-template-columns:1fr}.hero svg{max-height:135px}.controls{grid-template-columns:1fr 1fr}.controls>div:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}}@media(max-width:400px){.shell{padding:16px}.hero,.demo{padding:20px}.stage{padding:12px}.controls{padding:16px;grid-template-columns:1fr}.top{flex-wrap:wrap}.hero h1{font-size:34px}.wavegrid{gap:5px}.nav button{font-size:11px}.formula{font-size:11px}.controls>div:last-child{grid-column:auto}}@media(prefers-reduced-motion:reduce){.tween{transition:none}}
+</style></head><body><main class="shell"><header class="top"><div class="brand"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#e0ead9"/><path d="M5 20H17M17 20Q23 20 34 8M17 20Q24 20 34 15M17 20H34M17 20Q24 20 34 25M17 20Q23 20 34 32" stroke="#527d60" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="20" r="2" fill="#527d60"/></svg>此生 <small style="font:10px sans-serif;letter-spacing:.15em">THIS LIFE</small></div><button class="soft" id="reduce" aria-pressed="false">物理动效 · 开启</button></header><section class="hero"><div><div class="kicker">Motion research / 02</div><h1>运动，而非动画。</h1><p>同一个对象在不同状态之间保持速度、位置和因果连续性。用物理模型建立《此生》的交互触感，而不是把游戏特效搬进日常软件。</p></div><svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="hero-g"><stop stop-color="#f7f4d6"/><stop offset="1" stop-color="#88bba4"/></linearGradient></defs><rect x="22" y="25" width="276" height="110" rx="28" fill="#ffffff70"/><path d="M39 105 C75 105 75 47 110 47 S150 81 184 81 S220 66 281 66" fill="none" stroke="#4c7356" stroke-width="2"/><path d="M39 105 C80 105 88 66 144 66 H281" stroke="#fff" stroke-width="3" fill="none"/><circle cx="110" cy="47" r="5" fill="#4c7356"/><circle cx="281" cy="66" r="5" fill="#4c7356"/><text x="40" y="49" font-size="10" fill="#4c7356">POSITION / TIME</text></svg></section><section class="controls"><div><div class="control-head"><label for="freq">自然频率 f</label><b id="freqout"></b></div><input type="range" id="freq" min="2" max="7" step=".1" value="4.2"><small>响应速度；不是每次动画的固定时长</small></div><div><div class="control-head"><label for="zeta">阻尼比 ζ</label><b id="zetaout"></b></div><input type="range" id="zeta" min=".25" max="1.5" step=".05" value=".9"><small>小于 1 欠阻尼；等于 1 临界阻尼</small></div><div><label>材质预设 · 全局实验参数</label><div class="presets"><button data-preset="precise">精密</button><button data-preset="soft" aria-pressed="true">柔韧</button><button data-preset="elastic">弹性</button></div><small>默认柔韧；弹性仅作对照，不建议全局使用</small></div></section><div class="section-title"><h2>六个交互实验</h2><small>可快速反复操作</small></div><section class="grid">
+<article class="demo"><div class="demo-head"><div><div class="kicker">Spring / continuity</div><h2>导航的连续性</h2></div><span class="idx">01</span></div><p>快速点不同标签。物理底板会保留当前速度，再追逐新的目标；下方是普通 CSS 补间对照。</p><div class="stage"><div class="caption">物理弹簧</div><div class="nav" id="navspring"><div class="indicator"></div><button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg>聊天</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>想做</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2"/></svg>未来</button></div><div class="caption">固定时长 · CSS 对照</div><div class="nav" id="navcss"><div class="indicator tween"></div><button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg>聊天</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>想做</button><button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2"/></svg>未来</button></div><div class="metrics"><span>位置 <b id="navx">0.00</b></span><span>速度 <b id="navv">0.00</b> 栏/s</span></div></div><svg class="curve" viewBox="0 0 300 80" aria-label="单位阶跃响应曲线"><line x1="5" y1="15" x2="295" y2="15"/><path id="response"/><text x="250" y="75">600ms</text></svg><div class="formula">ẍ + 2ζωẋ + ω²(x − target) = 0</div></article>
+<article class="demo"><div class="demo-head"><div><div class="kicker">Inertia / constraints</div><h2>抽屉的惯性</h2></div><span class="idx">02</span></div><p>拖动并甩出卡片；释放后由指数阻力减速，在边界处以恢复系数消散能量。不是自定义系统滚动条，而是可拖动物件的实验。</p><div class="stage"><div class="rail" id="rail"><div class="dragcard" id="drag" tabindex="0" role="slider" aria-label="移动卡片" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><b>12</b><br>生活片段</span></div></div><div class="metrics"><span>速度 <b id="dragv">0</b> px/s</span><span>位置 <b id="dragx">0</b> px</span></div><div class="control-head"><label for="friction">阻力 λ</label><b id="fricout">7.0 /s</b></div><input id="friction" type="range" min="3" max="15" step=".5" value="7"><div class="actions"><button class="soft" id="fling">向右轻甩</button><button class="soft" id="dragreset">复位</button></div></div><div class="formula">v(t)=v₀e^(−λt) · Δx=v₀(1−e^(−λt))/λ · v′=−ev</div></article>
+<article class="demo"><div class="demo-head"><div><div class="kicker">Elasticity / volume</div><h2>材质的触感</h2></div><span class="idx">03</span></div><p>按住信封，再松开。轻微压缩与横向舒展模拟柔韧材质；普通保存按钮的形变则小得多。</p><div class="stage stage-center"><button class="object" id="obj" aria-label="按住信封"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="m6 14 18 14 18-14"/></svg></button><button class="save" id="save">保存记录</button><small id="savestatus" aria-live="polite">按压与回弹实验</small></div><div class="formula">sy → 0.95 · sx=sy^(−0.5)（近似二维形变，非真实体积模型）</div></article>
+<article class="demo"><div class="demo-head"><div><div class="kicker">Damped wave / response</div><h2>成果的局部响应</h2></div><span class="idx">04</span></div><p>点击一个方格记录成果。只改变被点击方格的实际状态；周边的短程波动是装饰性反馈，不表示新增记录。</p><div class="stage stage-center"><div class="kicker">目标成果 · <span id="gridcount">0</span> / 32</div><div id="wavegrid" class="wavegrid"></div><button class="soft" id="cleargrid">清空示例</button></div><div class="formula">u(t,r)=A·e^(−βr)·e^(−λτ)·sin(ωτ), τ=t−r/c ≥ 0</div></article>
+<article class="demo"><div class="demo-head"><div><div class="kicker">Local spring / numerals</div><h2>数字的质量感</h2></div><span class="idx">05</span></div><p>连续加减阅读页数。只对发生变化的数字施加短程位移，保留未变化位数；显示值始终等于真实计数。</p><div class="stage stage-center"><div class="kicker">阅读记录</div><div class="num"><div class="digits" id="digits" aria-live="polite"></div><small>页</small></div><div class="actions"><button class="soft" id="minus">− 1</button><button class="primary" id="plus">+ 1 页</button><button class="soft" id="plus10">+ 10</button></div><small>可连点观察运动中断与重定向</small></div><div class="formula">ẍ + 2ζωẋ + ω²x = 0 · 仅变化位数参与</div></article>
+<article class="demo"><div class="demo-head"><div><div class="kicker">Coupled spring / shape</div><h2>柔性轨迹</h2></div><span class="idx">06</span></div><p>拖动深色节点，观察相邻节点受约束、依次响应。用于特殊页的光线轨迹、拉开信纸等探索，不建议套进所有组件。</p><div class="stage"><div class="chainbox" id="chainbox"><svg id="chain" viewBox="0 0 340 160" preserveAspectRatio="xMidYMid meet" aria-label="柔性轨迹交互图"><path id="chainpath"/><g id="chainpoints"></g></svg></div><div class="actions"><button class="soft" id="chainup">拉动上方</button><button class="soft" id="chainreset">释放</button></div><div class="metrics"><span>固定步长 1/240 s</span><span>邻接弹簧 + 锚点弹簧</span></div></div><div class="formula">ÿᵢ = kₙ(yᵢ₋₁+yᵢ₊₁−2yᵢ) − kₐyᵢ − cẏᵢ</div></article>
+</section><div class="note"><strong>实验边界：</strong>全部使用代码和真实数学模型；没有外部依赖、真实记录或后台请求。预设为候选值，原生平台应另外验证触感、刷新率与能耗。关闭动效时状态即时更新，系统减少动态效果设置优先。连续环境光、噪声、粒子、光学折射等表现型效果暂不纳入通用微交互。</div></main><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const mq=matchMedia('(prefers-reduced-motion: reduce)');let disabled=false;const reduced=()=>disabled||mq.matches;let f=4.2,zeta=.9;const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+// Exact solution of damped spring for arbitrary constant target and initial velocity.
+function solve(x,v,target,dt,freq=f,z=zeta){const w=2*Math.PI*freq,y=x-target;let p,q;if(Math.abs(z-1)<1e-5){const B=v+w*y,E=Math.exp(-w*dt);p=E*(y+B*dt);q=E*(B-w*(y+B*dt))}else if(z<1){const a=z*w,b=w*Math.sqrt(1-z*z),A=y,B=(v+a*y)/b,E=Math.exp(-a*dt),C=Math.cos(b*dt),S=Math.sin(b*dt);p=E*(A*C+B*S);q=E*(-a*(A*C+B*S)+b*(-A*S+B*C))}else{const r1=-w*(z-Math.sqrt(z*z-1)),r2=-w*(z+Math.sqrt(z*z-1)),A=(v-r2*y)/(r1-r2),B=y-A;p=A*Math.exp(r1*dt)+B*Math.exp(r2*dt);q=r1*A*Math.exp(r1*dt)+r2*B*Math.exp(r2*dt)}return [target+p,q]}
+const spring=(x=0)=>({x,v:0,target:x});const nav=spring(),obj=spring(1),save=spring(1),nums=Array.from({length:4},()=>spring());let index=0,count=124,selected=new Set(),waves=[],last=0,raf=0,saveTimeout=0,chainTimer=0;const drag={x:0,v:0,held:false,id:null,px:0,tx:0};const chain={y:Array(9).fill(0),v:Array(9).fill(0),held:false,target:0,acc:0};let friction=7;
+function updateSpring(s,dt,freq=f,z=zeta){if(reduced()){s.x=s.target;s.v=0;return false}[s.x,s.v]=solve(s.x,s.v,s.target,dt,freq,z);if(Math.abs(s.x-s.target)<.0005&&Math.abs(s.v)<.006){s.x=s.target;s.v=0;return false}return true}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+function params(){f=+$('#freq').value;zeta=+$('#zeta').value;$('#freqout').textContent=f.toFixed(1)+' Hz';$('#zetaout').textContent=zeta.toFixed(2);const points=[];for(let i=0;i<=120;i++){const [x]=solve(0,0,1,i/200,f,zeta);points.push(`${i?'L':'M'}${5+i*290/120},${65-x*50}`)}$('#response').setAttribute('d',points.join(' '));wake()}
+for(const id of ['freq','zeta'])$('#'+id).addEventListener('input',()=>{$$('.presets button').forEach(b=>b.setAttribute('aria-pressed','false'));params()});$$('[data-preset]').forEach(b=>b.onclick=()=>{let [ff,zz]=({precise:[5.2,1],soft:[4.2,.9],elastic:[3.2,.45]})[b.dataset.preset];$('#freq').value=ff;$('#zeta').value=zz;$$('[data-preset]').forEach(a=>a.setAttribute('aria-pressed',a===b));params()});
+function select(i){index=i;nav.target=i;$$('.nav').forEach(n=>n.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j)));$('#navcss .indicator').style.transform=`translateX(${i*100}%)`;wake()};$$('.nav').forEach(n=>n.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(i)));
+function maxDrag(){return Math.max(0,$('#rail').clientWidth-$('#drag').offsetWidth)}function dragDraw(){drag.x=clamp(drag.x,0,maxDrag());$('#drag').style.transform=`translateX(${drag.x}px)`;$('#dragx').textContent=Math.round(drag.x);$('#dragv').textContent=Math.round(drag.v);$('#drag').setAttribute('aria-valuenow',Math.round(drag.x/(maxDrag()||1)*100))}
+$('#friction').oninput=e=>{friction=+e.target.value;$('#fricout').textContent=friction.toFixed(1)+' /s'};const de=$('#drag');de.onpointerdown=e=>{if(drag.held)return;drag.held=true;drag.id=e.pointerId;de.setPointerCapture(e.pointerId);drag.px=e.clientX;drag.tx=performance.now();drag.v=0;wake()};de.onpointermove=e=>{if(!drag.held||e.pointerId!==drag.id)return;let t=performance.now(),d=e.clientX-drag.px,dt=Math.max(.008,(t-drag.tx)/1000);drag.x=clamp(drag.x+d,0,maxDrag());drag.v=clamp(.5*drag.v+.5*d/dt,-2200,2200);drag.px=e.clientX;drag.tx=t;dragDraw()};function endDrag(e){if(!drag.held||e.pointerId!==drag.id)return;drag.held=false;if(performance.now()-drag.tx>90||e.type==='pointercancel'||reduced())drag.v=0;wake()}de.onpointerup=endDrag;de.onpointercancel=endDrag;de.onlostpointercapture=endDrag;de.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();drag.v=0;drag.x=clamp(drag.x+(e.key==='ArrowLeft'?-20:20),0,maxDrag());dragDraw()}};$('#fling').onclick=()=>{if(reduced()){drag.x=clamp(drag.x+100,0,maxDrag());dragDraw()}else{drag.v=1100;wake()}};$('#dragreset').onclick=()=>{drag.v=0;drag.x=0;dragDraw()};window.addEventListener('resize',dragDraw);
+function press(el,s,target){let down=false;function release(){if(!down)return;down=false;s.target=1;wake()}el.onpointerdown=e=>{down=true;el.setPointerCapture(e.pointerId);s.target=target;wake()};el.onpointerup=release;el.onpointercancel=release;el.onlostpointercapture=release;el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){down=true;s.target=target;wake()}};el.onkeyup=release;el.onblur=release}press($('#obj'),obj,.95);press($('#save'),save,.975);$('#save').onclick=()=>{clearTimeout(saveTimeout);$('#save').classList.add('done');$('#save').textContent='✓ 已保存';$('#savestatus').textContent='仅本次演示状态';saveTimeout=setTimeout(()=>{$('#save').classList.remove('done');$('#save').textContent='保存记录'},1100)};
+for(let i=0;i<32;i++){const b=document.createElement('button');b.setAttribute('aria-label','成果格 '+(i+1));b.setAttribute('aria-pressed','false');b.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);b.classList.toggle('on',selected.has(i));b.setAttribute('aria-pressed',selected.has(i));$('#gridcount').textContent=selected.size;if(!reduced()){waves.push({i,t:performance.now()});if(waves.length>12)waves.shift()}wake()};$('#wavegrid').append(b)}$('#cleargrid').onclick=()=>{selected.clear();waves=[];$$('#wavegrid button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');b.style.transform=''});$('#gridcount').textContent='0';wake()};
+function drawDigits(){let text=String(count).padStart(4,' ');if(!$('#digits').children.length)for(let i=0;i<4;i++)$('#digits').append(document.createElement('span'));[...$('#digits').children].forEach((el,i)=>{el.textContent=text[i];el.style.visibility=text[i]===' '?'hidden':'visible';el.style.width=text[i]===' '?'0':'.58em'});$('#digits').setAttribute('aria-label',count+' 页')};function add(d){let before=String(count).padStart(4,' ');count=clamp(count+d,0,9999);let after=String(count).padStart(4,' ');for(let i=0;i<4;i++)if(before[i]!==after[i]){nums[i].x=clamp(nums[i].x+(d>0?.27:-.27),-.38,.38);nums[i].target=0}drawDigits();wake()}$('#plus').onclick=()=>add(1);$('#minus').onclick=()=>add(-1);$('#plus10').onclick=()=>add(10);drawDigits();
+for(let i=0;i<9;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',i===4?9:3);if(i===4)c.classList.add('handle');$('#chainpoints').append(c)}function chainDraw(){const pts=chain.y.map((y,i)=>[18+i*38,80+y]);let d=`M${pts[0].join(',')}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[0]+b[0])/2;d+=` C${m},${a[1]} ${m},${b[1]} ${b.join(',')}`}$('#chainpath').setAttribute('d',d);[...$('#chainpoints').children].forEach((c,i)=>{c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1])})}const cb=$('#chainbox');function chainPointer(e){let svg=$('#chain'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());chain.target=clamp(q.y-80,-58,58);wake()}cb.onpointerdown=e=>{clearTimeout(chainTimer);chain.held=true;cb.setPointerCapture(e.pointerId);chainPointer(e)};cb.onpointermove=e=>{if(chain.held)chainPointer(e)};cb.onpointerup=cb.onpointercancel=cb.onlostpointercapture=()=>{chain.held=false;wake()};$('#chainup').onclick=()=>{clearTimeout(chainTimer);chain.held=true;chain.target=-52;wake();chainTimer=setTimeout(()=>{chain.held=false;wake()},650)};$('#chainreset').onclick=()=>{clearTimeout(chainTimer);chain.held=false;chain.target=0;wake()};
+function setReduced(){document.body.classList.toggle('reduced',reduced());$('#reduce').setAttribute('aria-pressed',reduced());$('#reduce').textContent=reduced()?(mq.matches?'动效关闭 · 系统偏好':'物理动效 · 关闭'):'物理动效 · 开启';wake()}$('#reduce').onclick=()=>{disabled=!disabled;setReduced()};mq.addEventListener('change',setReduced);
+function frame(now){raf=0;let dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;let active=false;active=updateSpring(nav,dt)||active;$('#navspring .indicator').style.transform=`translateX(${nav.x*100}%)`;$('#navx').textContent=nav.x.toFixed(2);$('#navv').textContent=nav.v.toFixed(2);active=updateSpring(obj,dt)||active;active=updateSpring(save,dt,Math.max(f,5),Math.max(zeta,.85))||active;$('#obj').style.transform=`scale(${Math.pow(obj.x,-.5)},${obj.x})`;$('#save').style.transform=`scale(${save.x})`;
+if(!drag.held&&Math.abs(drag.v)>.5&&!reduced()){let E=Math.exp(-friction*dt);drag.x+=drag.v*(1-E)/friction;drag.v*=E;let max=maxDrag();if(drag.x<0||drag.x>max){drag.x=clamp(drag.x,0,max);drag.v*=-.18}active=true}else if(!drag.held)drag.v=0;dragDraw();
+if(reduced())waves=[];waves=waves.filter(w=>now-w.t<700);$$('#wavegrid button').forEach((b,i)=>{let sum=0;for(let w of waves){let r=Math.hypot(i%8-w.i%8,Math.floor(i/8)-Math.floor(w.i/8));let t=(now-w.t)/1000-r*.027;if(t>=0)sum+=.10*Math.exp(-.8*r-9*t)*Math.sin(34*t)}b.style.transform=`scale(${1+clamp(sum,-.07,.14)})`});active=active||waves.length>0;
+nums.forEach((n,i)=>{active=updateSpring(n,dt,Math.max(4.5,f),Math.max(.85,zeta))||active;$('#digits').children[i].style.transform=`translateY(${n.x}em)`});
+if(reduced()){chain.y=chain.y.map((_,i)=>chain.held&&i===4?chain.target:0);chain.v.fill(0);chain.acc=0}else{chain.acc+=dt;const step=1/240;let kA=(2*Math.PI*f)**2*.55,kN=kA*1.6,c=2*zeta*Math.sqrt(kA);while(chain.acc>=step){let a=chain.y.map((y,i)=>i===0||i===8?0:kN*(chain.y[i-1]+chain.y[i+1]-2*y)-kA*y-c*chain.v[i]+(chain.held&&i===4?kA*9*(chain.target-y):0));for(let i=1;i<8;i++){chain.v[i]+=a[i]*step;chain.y[i]+=chain.v[i]*step}chain.acc-=step}let max=Math.max(...chain.y.map(Math.abs),...chain.v.map(v=>Math.abs(v)/10));if(!chain.held&&max<.08){chain.y.fill(0);chain.v.fill(0)}else active=true}chainDraw();if(active||drag.held||chain.held)raf=requestAnimationFrame(frame)}
+params();setReduced();dragDraw();chainDraw();
+</script></body></html>

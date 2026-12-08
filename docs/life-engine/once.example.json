@@ -1,0 +1,8 @@
+{
+  "kind": "once",
+  "version": 1,
+  "title": "取快递",
+  "roomId": "life",
+  "dueAt": 1796713200000,
+  "graceMinutes": 360
+}

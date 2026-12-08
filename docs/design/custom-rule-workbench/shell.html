@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>此生 · 自定义规则工作台</title><style><!--CSS--></style></head>
+<body>
+<header class="bar"><div class="bar-in"><div class="brand"><span class="seal" aria-hidden="true">此</span><span>此生<small>配置实验室</small></span></div><span class="badge"><span class="dot" aria-hidden="true"></span>离线试配</span></div></header>
+<main class="wrap"><section class="intro"><div class="intro-copy"><span class="kicker">LIFE ENGINE / 规则试配与逐项核实</span><h1>自定义规则工作台</h1><p>用同一把工具配置不同生活场景；配不出来的，不拿普通提醒凑数。</p></div><div class="toolbar"><button type="button" data-act="scratch" class="primary">＋ 空白试配</button><button type="button" data-act="export">导出试配清单</button><button type="button" data-act="import">导入清单</button><button type="button" data-inspect="library">样本对象库</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section>
+<div id="transfer-status" class="global-status" role="status"></div>
+<div class="workspace" data-view="directory">
+ <aside class="rail" aria-labelledby="directory-title"><div class="rail-head"><h2 id="directory-title" tabindex="-1">场景台账</h2><span class="badge" id="rail-total"></span></div><div id="stats" class="stats"></div><div class="filters">
+  <label class="search">找场景<input id="search" type="search" placeholder="例如 LS-157、家务、到期预警"></label>
+  <label class="search">试配批次<select id="batch-filter"><option value="all">全部批次</option><option value="1">第 1 批</option><option value="2">第 2 批</option><option value="3">第 3 批</option></select></label>
+  <label class="search">试配状态<select id="filter"><option value="all">全部</option><option value="todo">未试配</option><option value="configured">已配置待验</option><option value="verified">试配通过</option><option value="gap">缺能力</option><option value="system">系统维护</option></select></label>
+  </div><div id="queue-count" class="queue-count" role="status"></div><div id="queue" class="queue"></div><div class="pager" id="pager"></div>
+ </aside>
+ <div id="work" class="work"></div>
+</div>
+<footer>源自《THIS_LIFE_生活场景库_v01.xlsx》。「试配通过」只表示用此编辑器完成配置并通过示例推演；不写真实手帐、不接系统通知、不代表已上线。<span id="storage-note"></span></footer>
+</main>
+<dialog id="object-dialog" aria-labelledby="objects-heading"></dialog>
+<script type="application/json" id="catalog"><!--CATALOG--></script><script type="application/json" id="initial-trials"><!--TRIALS--></script>
+<script type="application/json" id="campaign-batches"><!--BATCHES--></script>
+<script type="application/json" id="previous-trials"><!--PREVIOUS--></script>
+<script><!--CORE--></script><script><!--INSPECTION--></script><script><!--INSPECTION_UI--></script><script><!--UI--></script></body></html>

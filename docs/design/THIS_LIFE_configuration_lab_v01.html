@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>此生 · 配置实验室</title>
+<style>
+/* Palette and type follow the green v02 / assistant prototype baseline. */
+:root{color-scheme:light;--canvas:#f0f2ed;--surface:#fbfcf9;--ink:#242c25;--muted:#616c61;--strong:#435745;--line:#dce2da;--control:#879287;--action:#28332a;--wash:#e7ece1;--focus:#456b32;--warn:#805419;--warn-bg:#fff2d8;--error:#a23838;--nav:232px;--sans:Inter,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;--num:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 var(--sans)}h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{opacity:.4;cursor:not-allowed}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}h1[tabindex="-1"]:focus{outline:none}
+.bar{height:64px;border-bottom:1px solid var(--line);background:var(--surface)}.bar-inner{height:100%;max-width:1352px;padding:0 clamp(18px,4vw,56px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.seal{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--action);color:#fff;font-size:14px}.brand-sub{font-size:13px;color:var(--muted);font-weight:500;border-left:1px solid var(--line);padding-left:10px}.tag,.chip{border-radius:999px;padding:3px 9px;background:var(--wash);color:var(--strong);font-size:12px;display:inline-flex;align-items:center;gap:5px}.mark{width:6px;height:6px;background:#698d36;border-radius:50%}
+.shell{max-width:1352px;margin:auto;padding:0 clamp(18px,4vw,56px) 54px}.hero{margin:44px 0 34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:28px;align-items:end;border-bottom:1px solid var(--control);padding-bottom:30px}.eyebrow,.id,.index,.num,.date,code{font-variant-numeric:tabular-nums}.eyebrow{color:var(--strong);font-size:12px;font-weight:700;letter-spacing:.12em}.hero h1{font-size:clamp(33px,6vw,68px);letter-spacing:-.025em;font-weight:650;line-height:1.15;margin:9px 0 13px}.hero p,.intro,.muted{color:var(--muted)}.hero-aside{display:grid;gap:9px;max-width:385px;justify-self:end}.hero-aside strong{font-size:16px}.counts{display:flex;gap:12px 20px;flex-wrap:wrap;margin-top:3px}.counts span{font-size:12px;color:var(--muted)}.counts b{font:23px/1 var(--num);color:var(--strong);margin-right:3px}
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:15px}.tabbar button,.seg button,.sequence button,.artbtn,.button{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px;min-height:42px}.tabbar button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--action);color:#fff;border-color:var(--action)}.tabbar p{margin-left:auto;font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{padding:16px 17px 14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) 102px;grid-template-rows:auto 1fr auto;column-gap:10px;align-items:start;min-height:143px;transition:border-color 140ms,background 140ms}.tile:hover{border-color:var(--control);background:#fff}.id{font-size:11px;color:var(--muted);letter-spacing:.055em}.tile h3{font-size:19px;margin:4px 0 2px}.tile p{font-size:13px;color:var(--muted)}.tile-art{grid-area:1/2/4/3;align-self:center;color:#596c50;width:100%;border-radius:12px;background:#edf0e8}.tile-bottom{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;color:var(--strong)}.queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}.queue div{display:grid;gap:3px;grid-template-columns:66px 1fr;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}.queue small{grid-column:2;color:var(--muted)}.archive-note{margin-top:15px;color:var(--muted);font-size:13px}.archive-note summary{cursor:pointer;width:fit-content}.archive-note p{margin-top:7px}
+.work{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);gap:31px;padding-top:26px}.rail{position:sticky;align-self:start;top:20px}.back{display:inline-flex;align-items:center;gap:6px;color:var(--strong);min-height:42px}.rail p{font-size:12px;color:var(--muted);margin:11px 0 7px}.rail-list{display:grid;gap:2px}.rail-list a{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:8px;padding:7px 9px;min-height:36px;border-radius:9px}.rail-list .index{font-size:11px;color:var(--muted)}.rail-list a[aria-current=page],.rail a:hover{background:var(--wash)}.mobile-nav{display:none}.page-title{padding:3px 0 17px;margin-bottom:18px;border-bottom:1px solid var(--control)}.page-title h1{font-size:clamp(30px,5vw,51px);letter-spacing:-.025em;font-weight:650;line-height:1.2;margin:5px 0 9px}.titlemeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.page-title p{max-width:56ch}.columns{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(255px,1fr);gap:16px;align-items:start}.stack{display:grid;gap:12px}.pane{background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:17px;min-width:0}.pane>*+*{margin-top:10px}.pane h2{font-size:18px}.pane h3{font-size:15px}.pane .intro{font-size:13px}.rows>*+*{border-top:1px solid var(--line)}.item{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0}.item>:first-child{min-width:0}.item strong,.item small{display:block;overflow-wrap:anywhere}.item small,small{font-size:12px;color:var(--muted)}.item b,.date{text-align:right;color:var(--strong);overflow-wrap:anywhere}.date{font-size:13px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:grid;align-content:start;gap:4px;min-width:0;color:var(--muted);font-size:13px}.field input,.field select,.mobile-nav select{display:block;width:100%;min-width:0;min-height:43px;border:1px solid var(--control);border-radius:10px;background:white;padding:7px 9px;font-size:16px;color:var(--ink)}.field input:invalid{border-color:var(--error)}.options{display:flex;flex-wrap:wrap;gap:4px 13px}.check{display:flex;align-items:center;gap:7px;min-height:39px;font-size:14px}.check input{width:18px;height:18px;margin:0;accent-color:var(--action);flex:none}.seg,.row-actions,.sequence{display:flex;gap:6px;flex-wrap:wrap}.seg button{font-size:13px}.edit-list{display:grid;gap:7px}.edit-row{padding:9px;border:1px solid var(--line);border-radius:13px;display:grid;gap:6px}.edit-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted)}.button,.artbtn{font-size:13px;color:var(--strong)}.button:hover,.artbtn:hover,.sequence button:hover{background:var(--wash)}.button.primary{background:var(--action);color:#fff;border-color:var(--action);font-weight:600}.button.primary:hover{background:var(--strong)}.button.quiet{background:transparent}.mini{padding:5px 9px;min-height:36px}.danger{color:var(--error)}
+.preview-frame{background:#e8ede4;border-left:3px solid #829576;padding:9px 11px;margin-top:9px;border-radius:0 9px 9px 0;overflow-wrap:anywhere}.warn{background:var(--warn-bg);color:var(--warn);border-left-color:var(--warn)}.metric{font:clamp(26px,4vw,43px)/1.1 var(--num);color:var(--strong);overflow-wrap:anywhere}progress{accent-color:var(--strong);width:100%;height:13px}.step-list{list-style:none;margin:0;padding:0}.step-list li{padding:8px 0 9px 19px;border-left:1px solid var(--control);position:relative;margin-left:5px}.step-list li::before{content:"";position:absolute;left:-5px;top:15px;border:2px solid var(--surface);background:#617a54;border-radius:50%;width:9px;height:9px}.step-list li strong{display:block;overflow-wrap:anywhere}.step-list li small{display:block}.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.cal-cell{background:var(--wash);min-width:0;padding:6px 4px;border-radius:8px;text-align:center;overflow-wrap:anywhere}.cal-cell b{display:block;font-size:13px;font-weight:600}.cal-cell small{display:block;font-size:11px}.cal-cell.off{background:#f0f2ee;color:var(--muted)}.footer-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;border-top:1px solid var(--line);padding-top:12px;margin-top:15px}.status:empty,.demo-status:empty{display:none}.demo-status{color:var(--strong);font-size:13px;border-left:2px solid var(--control);padding:5px 10px}.status{font-size:13px;color:var(--strong);margin-top:7px;min-height:1.55em}.ds-note{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--muted);font-size:13px}.ds-note summary{cursor:pointer;min-height:30px}.preview-jump{display:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair>div{background:var(--wash);border-radius:10px;padding:9px;min-width:0;overflow-wrap:anywhere}.toggle-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.sample{font-size:12px;color:var(--muted)}.title-suffix{font-variant-numeric:tabular-nums}
+@media(max-width:1150px){:root{--nav:168px}.work{gap:20px}.tile{grid-template-columns:minmax(0,1fr) 79px}}
+@media(max-width:974px){.work{display:block}.rail{display:none}.mobile-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.mobile-nav select{width:auto;max-width:60%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:645px){.bar{height:56px}.hero{grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 0 20px;padding-bottom:20px}.hero-aside{justify-self:start}.tabbar p{margin-left:0;flex-basis:100%;font-size:12px}.grid,.queue,.columns{grid-template-columns:minmax(0,1fr)}.tile{grid-template-columns:minmax(0,1fr) 95px;min-height:124px}.work{padding-top:11px}.tabbar button{padding:7px 8px;font-size:13px}.pane{padding:14px}.page-title{margin-bottom:12px}.fields.triple{grid-template-columns:repeat(2,minmax(0,1fr))}.fields.triple>.field:first-child{grid-column:1/-1}.preview-jump{display:inline-flex;margin-top:9px;padding:5px 0;font-size:13px;font-weight:600;color:var(--strong);border:0;background:none;min-height:38px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.shell,.bar-inner{padding-inline:13px}.brand-sub{font-size:12px}.fields.triple{grid-template-columns:repeat(2,minmax(0,1fr))}.tabbar{gap:4px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="#home"><span class="seal" aria-hidden="true">此</span><span>此生</span><span class="brand-sub">配置实验室</span></a><span class="tag"><i class="mark" aria-hidden="true"></i>离线原型</span></div></header>
+<main id="app" class="shell"></main>
+<noscript>请启用 JavaScript 体验互动原型。</noscript>
+<script>
+'use strict';
+const cases = [
+ ['313','信用卡还款','账期编辑','先确定账单归属，再看它何时到期；金额未录入不等于零。','LC03','账期是独立对象。跨月后旧账单仍保留，不用下一期覆盖。'],
+ ['079','轮班工作','循环日历','用班次和轮换顺序描述作息，提醒绑定上班或下班，而不是星期几。','LC15','计划班次和实际下班是两套事实。临时调班只改指定日期，不改循环。'],
+ ['030','按计划服药','多时段计划','逐个录入已有计划规定的提醒时段，每一时段独立确认。','','只提醒，不提供剂量、用药建议或漏服处理。不自动移动或补上任何时段。'],
+ ['166','洗衣服','阶段流程','把动手、等待和确认分开。机器停了，不代表衣服已经晾好。','LC05','等待结束只推进到下一步，不自动把本次家务标为完成。'],
+ ['299','汽车保养','复合条件','时间和里程各有一条线，可以选任一达到或者两项都达到。','LC07','未知里程不是零，也不证明未到阈值。同一次保养只产生一次事务。'],
+ ['249','猫粮库存','库存与消耗','按重量、包装或粗略盘点，选择自己真的愿意维护的精度。','LC06','已下单 ≠ 已入库。盘点是确认库存，不从预测直接扣减。'],
+ ['108','旅行准备','事件时间轴','围绕一个出发时间安排清单。改期时，未完成项跟着移动。','LC09','改期不重置完成状态；已完成项仍显示原完成时间，不重新预约。'],
+ ['230','家庭清洁','空间批量配置','先挑房间，批量改周期；需要时再为单个房间保留不同频率。','','周期以各区域实际完成为起点。无记录的区域要求先核实，不猜测上次日期。'],
+ ['152','灵感召回','随机内容池','从自己选定的内容里偶遇旧灵感，而不是领到一条新待办。','LC14','来源、时段和排除项决定候选池；冷却期不足时宁可空着，不找范围外的内容。'],
+ ['136','阅读一本书','进度与活动','页码和投入时间分开记：回读可以有投入，但不必有净进度。','LC16','读过、读到和本轮完成不是一回事；重读新开一轮，不覆盖上轮。'],
+ ['279','借出物品','关系与跟进','有明确归还日就按约定走；没约日期，也可以只记录或隔一阵问问。','','询问、仍未归还、部分归还和已归还不混为一谈。'],
+ ['370','更换电脑','配置继承','选择哪些规则带去新电脑；旧电脑的事实和历史始终留在原处。','LC17','只迁移规则结构与参数，不迁移已执行记录、未结事务或设备身份。']
+];
+const remaining = [
+ ['016','久坐活动','连续活动与可信中断'],['015','周末作息调整','工作日／休息日模板与例外'],['037','记录血压','同一次测量包含多个值'],['039','记录心情','情绪、强度与自述'],['046','联系妈妈','人物与联系记录缺失 · LC13'],['053','家人生日准备','公历／农历与准备清单'],['084','寻找空闲时段','可用区间与排除条件'],['095','退款跟进','部分到账与跟进节奏 · LC04'],['113','婚礼准备','依赖、里程碑与多人分工'],['128','恢复中断的创作','断点、恢复条件与文件 · LC10'],['140','写作字数进度','当前字数、增加、删除与实际投入'],['233','检查植物土壤','先核实状态，再决定是否养护'],['239','喂食确认','多宠物、多餐及多人去重'],['272','检查食品期限','同品不同批次与开封期限 · LC12'],['314','房贷还款','剩余期数、金额变化与结清']
+];
+const protocols = [['325','家庭共同账单','付款人与分摊'],['334','未来30天财务义务汇总','多来源、币种、未知金额 · LC11'],['342','试用结束','转付费与取消期限'],['352','检查自动续费服务','多订阅与取消决策'],['354','护照到期','分阶段预警与换证存档 · LC08'],['370','更换主力电脑','规则继承、历史隔离 · LC17 · 首批已做'],['383','物品存放位置核实','多级空间与容器'],['384','委派维修设备','责任交接与取回费用 · LC20'],['391','交接宠物照护','时间、照护范围、恢复'],['397','准备搬家','跨住所的对象与规则迁移'],['414','宠物离世后的照护规则结束','批量结束、保留历史与自选纪念内容'],['416','外出旅行后回家','临时覆盖、保留必要义务、恢复 · LC18']];
+const maintenance=['半年度委托盘点','长期无回应规则检查','暂停到期检查','数据过时检查','规则执行异常核实','通知权限检查','同步状态检查','旧备份恢复核实','重复事务核实'];
+const art=[
+ '<rect x="12" y="13" width="47" height="34" rx="5"/><path d="M13 22h45m-36 13h14m8 0h7M66 24v24m-4-4 4 4 4-4"/>',
+ '<rect x="12" y="13" width="53" height="36" rx="5"/><path d="M13 22h51m-40-13v9m29-9v9M22 31h6m5 0h6m5 0h6m5 0h5m-38 9h6m5 0h6m5 0h6"/>',
+ '<path d="M24 41a10 10 0 0 1 0-14l13-13a10 10 0 0 1 14 14L38 41a10 10 0 0 1-14 0Zm7-21 14 14m11 10h14m-7-7v14"/>',
+ '<rect x="18" y="9" width="43" height="45" rx="5"/><circle cx="39.5" cy="36" r="12"/><path d="M28 36q6-6 12 0t11 0M18 20h43m-34-5h4m6 0h4"/>',
+ '<path d="M11 44h57M16 40a24 24 0 1 1 48 0m-24-21v4m-14 2 3 3m25-3-3 3m-11 11 11-11"/><circle cx="40" cy="39" r="2.5"/>',
+ '<path d="m27 14-5 37h36l-5-37zm0 6h26M27 43h26"/><circle cx="40" cy="32" r="7"/><path d="M38 35c-2-4 6-4 4 0m-5-5v-1m6 1v-1"/>',
+ '<rect x="19" y="22" width="41" height="27" rx="5"/><path d="M31 21v-6h17v6m-19 3v23m20-23v23M16 55h48"/>',
+ '<path d="m12 28 27-16 28 16M18 27v24h43V27M38 22v29M18 38h43"/><path d="m23 31 3 3 4-4m16 14 3 3 4-4"/>',
+ '<path d="m39 10 4 15 15 4-15 4-4 15-4-15-15-4 15-4zm22 27v12m-6-6h12M19 12v10m-5-5h10"/>',
+ '<path d="M40 21c-6-7-17-8-26-6v33c11-2 20-1 26 5 6-6 15-7 26-5V15c-9-2-20-1-26 6Zm0 0v32m-19-28 12 1m-12 6 12 1m14-7 12-1m-12 8 12-1"/>',
+ '<rect x="15" y="12" width="32" height="40" rx="5"/><path d="M23 22h16m-16 7h16m-16 7h9m10 7h25m-7-7 7 7-7 7"/>',
+ '<rect x="11" y="13" width="42" height="29" rx="4"/><path d="M32 42v8m-9 0h18m16-29 9 0v24H54m3-15h11m-4-4 4 4-4 4"/>'
+];
+// In-memory examples. Calendar calculations use UTC as civil dates, not the machine timezone.
+const TODAY='2026-12-07', BASE_TIME=TODAY+'T10:00', DAY=86400000;
+const CATALOG_NOTES={preset:'已有 LC 的场景，本轮探索配置交互，不重做现有引擎。',new:'原 Excel 未将该场景列为 LC 核心基准；原型不表示它已上线。'};
+const initial={
+ '313':{name:'我的信用卡',bill:'25',pay:'15',amount:'',paid:'0'},
+ '079':{anchor:'2026-12-07',templates:[{name:'早班',from:'08:00',to:'16:00'},{name:'夜班',from:'22:00',to:'06:00'}],cycle:[0,0,1,1,-1,-1],node:'end',delay:'30',swapDate:'',swap:'-1'},
+ '030':{name:'我的服药提醒',start:'2026-12-07',end:'2026-12-14',times:['08:00','20:00'],checks:[]},
+ '166':{steps:[{name:'分类、装机',kind:'active',minutes:'5'},{name:'机器清洗',kind:'wait',minutes:'45'},{name:'取出、晾晒',kind:'confirm',minutes:'',}], cursor:0,started:false,closed:false},
+ '299':{name:'我的车',last:'2026-06-15',months:'6',startKm:'23500',limit:'5000',nowKm:'27960',mode:'any',source:'manual'},
+ '249':{name:'家里的猫粮',mode:'weight',qty:'2.0',threshold:'0.5',pending:'0',txn:'1',kind:'order'},
+ '108':{name:'周末出行',date:'2026-12-19T09:00',items:[{name:'确认车票和住宿',lead:'7',unit:'天',done:false},{name:'收齐证件',lead:'2',unit:'天',done:false},{name:'装好充电器',lead:'3',unit:'小时',done:false}]},
+ '230':{batch:'14',rooms:[{name:'厨房',days:'7',last:'2026-12-02',on:true,tick:true},{name:'客厅',days:'14',last:'2026-11-28',on:true,tick:true},{name:'阳台',days:'28',last:'',on:true,tick:false},{name:'储物间',days:'30',last:'2026-11-20',on:false,tick:false}],newRoom:''},
+ '152':{sourceA:true,sourceB:true,from:'2025-01-01',to:'2026-06-30',topic:'全部',exclude:true,pace:'7',cool:'30',picked:[],shown:null,attempt:1,recallDay:TODAY},
+ '136':{name:'看不见的城市',total:'164',current:'38',minutes:'25',mode:'manual',draftMinutes:'18',draftPage:'48',round:1,history:[],finished:false},
+ '279':{name:'投影仪',person:'林澄',start:'2026-12-04',mode:'date',due:'2026-12-15',interval:'7',qty:'2',back:'',returned:'0',checked:''},
+ '370':{old:'书房工作机',name:'新主力电脑',checks:[true,true,false],applied:false}
+};
+const mem=structuredClone(initial), saved={}, feedback={}, demoFeedback={};
+const listRules=[['系统备份','每周日 · 20:00'],['检查磁盘空间','每 30 天核实一次'],['键盘清洁','完成后 14 天']];
+const notes=[
+ {id:1,title:'未来图书馆的楼梯',date:'2025-04-06',source:'A',topic:'创作',text:'楼梯通往不同年代，每一级都有一段声音。'},
+ {id:2,title:'傍晚的面包店',date:'2025-09-28',source:'B',topic:'日常',text:'有时想留住的不是那条街，而是门口烤面包的味道。'},
+ {id:3,title:'给旧文件做一张地图',date:'2026-02-11',source:'A',topic:'创作',text:'不是按文件格式分类，而是沿着第一次想到它的那一天。'},
+ {id:4,title:'私人备忘示例',date:'2026-03-07',source:'B',topic:'日常',private:true,text:'这是一条模拟排除记录，不读取任何真实内容。'},
+ {id:5,title:'雨停后绕一圈',date:'2026-06-17',source:'B',topic:'日常',text:'看见天亮了一点，就再多走五分钟。'}
+];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stamp=s=>Date.parse(s.length===10?s+'T00:00Z':s+'Z');
+const civil=t=>new Date(t).toISOString().slice(0,10);
+const clock=t=>new Date(t).toISOString().slice(11,16);
+const fmt=t=>`${civil(t)} ${clock(t)}`;
+const dn=(s,d)=>civil(stamp(s)+DAY*d);
+const monthDate=(y,m,d)=>{const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return civil(Date.UTC(y,m,Math.min(d,last)))};
+const addMonth=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return monthDate(y,m-1+n,d)};
+const number=v=>v===''||v==null?null:Number(v);
+const ok=(v,min=0,max=Infinity,whole=false)=>number(v)!==null&&Number.isFinite(number(v))&&number(v)>=min&&number(v)<=max&&(!whole||Number.isInteger(number(v)));
+const has=v=>v.trim().length>0;
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(stamp(s));
+const validTime=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const validDT=s=>typeof s==='string'&&s.length===16&&validDate(s.slice(0,10))&&validTime(s.slice(11));
+const mod=(n,m)=>((n%m)+m)%m;
+const money=v=>`¥${(+v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const get=(o,k)=>k.split('.').reduce((a,b)=>a[b],o);
+function set(o,k,v){const a=k.split('.'), key=a.pop();a.reduce((x,y)=>x[y],o)[key]=v}
+const pane=(title,body,hint='')=>`<section class="pane"><h2>${title}</h2>${hint?`<p class="intro">${hint}</p>`:''}${body}</section>`;
+const fields=(parts,cls='')=>`<div class="fields ${cls}">${parts.join('')}</div>`;
+const edit=(title,body,controls='')=>`<div class="edit-row"><div class="edit-head"><span>${title}</span>${controls}</div>${body}</div>`;
+const arr=parts=>`<div class="edit-list">${parts.join('')}</div>`;
+const line=(title,detail,right='')=>`<div class="item"><div><strong>${title}</strong>${detail?`<small>${detail}</small>`:''}</div>${right}</div>`;
+const rows=parts=>`<div class="rows">${parts.join('')}</div>`;
+const dat=v=>`<span class="date">${v}</span>`;
+const info=(s,warn=false)=>`<p class="preview-frame${warn?' warn':''}">${s}</p>`;
+const btn=(t,a,i='',cls='',attrs='')=>`<button type="button" class="button ${cls}" data-act="${a}" data-i="${i}" ${attrs}>${t}</button>`;
+const remove=(i,label)=>btn('移除','remove',i,'mini quiet danger',`aria-label="移除${label} ${i+1}"`);
+const actrow=(...parts)=>`<div class="row-actions">${parts.join('')}</div>`;
+const group=(...parts)=>`<div class="options">${parts.join('')}</div>`;
+const metric=s=>`<div class="metric">${s}</div>`;
+function inp(d,k,label,type='text',attrs=''){return `<label class="field">${label}<input type="${type}" data-key="${k}" value="${esc(get(d,k))}" ${type==='text'?'maxlength="48"':''} ${attrs}></label>`}
+function sel(d,k,label,options){return `<label class="field">${label}<select data-key="${k}">${options.map(([v,t])=>`<option value="${esc(v)}"${String(get(d,k))===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+function check(d,k,label){return `<label class="check"><input type="checkbox" data-key="${k}"${get(d,k)?' checked':''}>${esc(label)}</label>`}
+const stepTypes=[['active','主动操作'],['wait','机器等待'],['confirm','人工确认']];
+const app=document.querySelector('#app');
+let route='home', tab='first', previous=null, homeScroll=0, homeFocus='';
+const editors={
+ '313':d=>pane('两条日期线',fields([inp(d,'name','卡片名称'),inp(d,'bill','每月账单日','number','min="1" max="31"'),inp(d,'pay','每月还款日','number','min="1" max="31"')])+info('还款日不晚于账单日时，按次月到期；短月落在月末。这里演示固定约定日，不代表银行政策。'))
+    +pane('这期金额',fields([inp(d,'amount','应还金额（元，可留空）','number','min="0" step="0.01"'),inp(d,'paid','已还金额（元）','number','min="0" step="0.01"')]),'先存账期，拿到账单再补应还金额。'),
+ '079':d=>pane('先写下班次模板',arr(d.templates.map((t,i)=>edit('班次 '+(i+1),fields([inp(d,`templates.${i}.name`,'班次名称'),inp(d,`templates.${i}.from`,'上班','time'),inp(d,`templates.${i}.to`,'下班','time')],'triple'),d.templates.length>1?btn('移除班次','removeShift',i,'mini quiet danger',`aria-label="移除班次 ${i+1}"`):'')))+actrow(btn('＋ 添加班次模板','addShift','','mini',d.templates.length>=6?'disabled':''))+fields([inp(d,'anchor','循环起始日','date')]))
+    +pane('拼成一轮',`<div class="sequence">${d.cycle.map((s,i)=>btn(`${i+1} · ${s<0?'休息':esc(d.templates[s].name||'未命名')}`,'rotateShift',i,'',`aria-label="第 ${i+1} 天：${s<0?'休息':esc(d.templates[s].name||'未命名')}，切换班次"`)).join('')}</div>`+actrow(btn('＋ 加一天','addCycle','','mini',d.cycle.length>=28?'disabled':''),btn('删最后一天','dropCycle','','mini',d.cycle.length<=1?'disabled':'')),'点某一天切换班次；按这一轮的顺序不断重复。')
+    +pane('提醒跟着哪个节点',fields([sel(d,'node','提醒时点',[['end','下班后'],['start','上班前']]),inp(d,'delay','相隔多少分钟','number','min="0" max="1440"'),inp(d,'swapDate','临时调班日期（选填）','date'),sel(d,'swap','当日改为',[['-1','休息'],...d.templates.map((s,i)=>[i,s.name||'未命名'])])])),
+ '030':d=>pane('设定计划日期',inp(d,'name','提醒名称')+fields([inp(d,'start','开始日期','date'),inp(d,'end','结束日期（含当天）','date')]),'按你已有的计划填写。这里不记录剂量，也不会给用药建议。')
+    +pane('每日要提醒的时段',arr(d.times.map((_,i)=>edit(`时段 ${i+1}`,inp(d,`times.${i}`,'提醒时间','time'),d.times.length>1?remove(i,'时段'):'')))+actrow(btn('＋ 加一个时段','add','','mini',d.times.length>=12?'disabled':'')),'每个时段有自己的确认记录。'),
+ '166':d=>pane('安排动作和等待',arr(d.steps.map((s,i)=>edit(`步骤 ${i+1}`,fields([inp(d,`steps.${i}.name`,'步骤名'),sel(d,`steps.${i}.kind`,'步骤类型',stepTypes),...(s.kind==='confirm'?[]:[inp(d,`steps.${i}.minutes`,'参考时长（分钟）','number','min="1" max="1440"')])]),d.steps.length>1?remove(i,'步骤'):'')))+actrow(btn('＋ 加一步','add','','mini',d.steps.length>=12?'disabled':'')),'操作与等待可以各自计时；人工确认不设倒计时。编辑流程会重置模拟运行。'),
+ '299':d=>pane('上次保养的基准',inp(d,'name','车辆名称')+fields([inp(d,'last','上次保养日期','date'),inp(d,'startKm','当时里程（km）','number','min="0" max="10000000"')]))
+    +pane('下一次保养怎么判断',fields([inp(d,'months','间隔月数','number','min="1" max="120"'),inp(d,'limit','新增里程（km）','number','min="1" max="10000000"'),sel(d,'mode','触发方式',[['any','任一条件满足'],['all','两项条件都满足']]),sel(d,'source','当前里程来源',[['manual','手动填最近读数'],['unknown','暂无可用读数']]),...(d.source==='manual'?[inp(d,'nowKm','当前里程（km，可留空）','number','min="0" max="10000000"')]:[])])),
+ '249':d=>pane('你愿意记到多精细？',inp(d,'name','库存对象')+sel(d,'mode','记录方式',[['weight','按重量（kg）'],['pack','按整包（包）'],['rough','粗略盘点（估计还有几天）']])+fields([inp(d,'qty',`现有库存（${catUnit(d)}，未知可留空）`,'number',catAttrs(d)),inp(d,'threshold',`补货阈值（${catUnit(d)}）`,'number',catAttrs(d))])+info('切换记录方式时重新录入库存，不自动把包换算成重量或余量天数。')),
+ '108':d=>pane('先钉住出发节点',inp(d,'name','行程名称')+inp(d,'date','出发时间','datetime-local'),'修改出发时间后，未完成项的提醒一起移动。')
+    +pane('出发前要做什么',arr(d.items.map((s,i)=>edit(`事项 ${i+1}${s.done?' · 已完成':''}`,fields([inp(d,`items.${i}.name`,'事项名称'),inp(d,`items.${i}.lead`,'提前量','number','min="0" max="365"'),sel(d,`items.${i}.unit`,'单位',[['天','天'],['小时','小时']])],'triple'),d.items.length>1&&!s.done?remove(i,'事项'):'')))+actrow(btn('＋ 添加准备项','add','','mini',d.items.length>=15?'disabled':''))),
+ '230':d=>pane('选择空间，再批量调整',fields([inp(d,'batch','统一周期（天）','number','min="1" max="365"')])+actrow(btn('应用到勾选的房间','batch','','mini'))+arr(d.rooms.map((r,i)=>edit(esc(r.name),group(check(d,`rooms.${i}.on`,`纳入${r.name}`),check(d,`rooms.${i}.tick`,`批量选中${r.name}`))+fields([inp(d,`rooms.${i}.days`,'完成后多少天','number','min="1" max="365"'),inp(d,`rooms.${i}.last`,'上次完成（可留空）','date')]))))+inp(d,'newRoom','新增房间名称')+actrow(btn('＋ 添加房间','add','','mini',d.rooms.length>=12?'disabled':'')),'纳入管理和这次批量选择是两回事。取消纳入不删除历史。'),
+ '152':d=>pane('从哪些记忆里挑选',group(check(d,'sourceA','收藏样例'),check(d,'sourceB','聊天样例'),check(d,'exclude','排除标记为私密的样例'))+fields([inp(d,'from','内容起日','date'),inp(d,'to','内容止日','date'),sel(d,'topic','标签范围',[['全部','全部标签'],['创作','创作'],['日常','日常']])]),'全部内容均为虚构的内置样例，不打开聊天、收藏或日记。')
+    +pane('隔多久重新相遇',fields([inp(d,'pace','每隔几天尝试一次','number','min="1" max="365"'),inp(d,'cool','同一条至少几天内不再出现','number','min="1" max="365"')])),
+ '136':d=>pane('阅读对象',inp(d,'name','书名')+fields([inp(d,'total','总页数','number','min="1" max="100000"'),inp(d,'current','当前读到第几页','number','min="0" max="100000"')]))
+    +pane('怎样记录投入',sel(d,'mode','时间记录方式',[['manual','手动补记分钟'],['timed','由计时记录带入（模拟）']])+info('读到最后一页仍需确认本轮读完。回读可以往回记页码，不会扣掉投入时间。')),
+ '279':d=>pane('谁借了什么',fields([inp(d,'name','物品名称'),inp(d,'person','借给谁'),inp(d,'start','借出日期','date'),inp(d,'qty','借出数量','number','min="1" max="999"')]))
+    +pane('有没有约定什么时候还',sel(d,'mode','跟进方式',[['date','约定了归还日期'],['check','未约日期，隔一阵问问'],['none','只记录，不做提醒']])+(d.mode==='date'?inp(d,'due','约定归还日','date'):d.mode==='check'?inp(d,'interval','每隔多少天跟进','number','min="1" max="365"'):info('可以随时手动记录归还；不会自动创建提醒。'))),
+ '370':d=>pane('从哪台换到哪台',fields([inp(d,'old','原设备'),inp(d,'name','新设备')]))
+    +pane('选择要继承的规则',rows(listRules.map(([n,r],i)=>line(n,r,check(d,`checks.${i}`,'带走'+n)))),'只带走配置。旧设备事实和未结事项不会迁移。')
+};
+function catUnit(d){return ({weight:'kg',pack:'包',rough:'天'})[d.mode]}
+function catAttrs(d){return `min="0" max="100000" step="${d.mode==='weight'?'0.01':'1'}"`}
+function catRound(v){return Math.round(v*100)/100}
+function errors(id,d){
+ const err=[];const req=(valid,msg)=>{if(!valid)err.push(msg)};
+ switch(id){
+ case '313':req(has(d.name),'请填写卡片名称。');req(ok(d.bill,1,31,true)&&ok(d.pay,1,31,true),'两个约定日都要填 1–31 的整数。');req((d.amount===''||ok(d.amount,0,100000000))&&ok(d.paid,0,100000000),'请填写有效的非负金额。');req(d.amount===''||+d.paid<=+d.amount,'已还金额不能超过已知的应还金额。');break;
+ case '079':req(validDate(d.anchor),'请选择循环起始日。');req(d.templates.every(t=>has(t.name)&&validTime(t.from)&&validTime(t.to)&&t.from!==t.to),'每个班次都要填写名称和不同的上下班时间。');req(ok(d.delay,0,1440,true),'请输入 0–1440 分钟的整数。');req(!d.swapDate||validDate(d.swapDate)&&d.swapDate>=d.anchor,'临时调班日期不能早于循环起始日。');break;
+ case '030':req(has(d.name),'请填写提醒名称。');req(validDate(d.start)&&validDate(d.end)&&d.end>=d.start,'请输入有效起止日期，结束不能早于开始。');req(d.times.every(validTime)&&new Set(d.times).size===d.times.length,'每个时段都要填写，且不能重复。');break;
+ case '166':req(d.steps.every(s=>has(s.name)&&(s.kind==='confirm'||ok(s.minutes,1,1440,true))),'每一步都需要名称；操作与等待需要有效时长。');break;
+ case '299':req(has(d.name),'请填写车辆名称。');req(validDate(d.last)&&d.last<=TODAY,'请填写不晚于示例日的保养日期。');req(ok(d.months,1,120,true)&&ok(d.startKm,0,10000000,true)&&ok(d.limit,1,10000000,true),'请填写有效的间隔和里程基准。');req(d.source==='unknown'||d.nowKm===''||(ok(d.nowKm,0,10000000,true)&&+d.nowKm>=+d.startKm),'已知的当前里程不能小于上次保养里程。');break;
+ case '249':req(has(d.name),'请填写库存对象。');req((d.qty===''||ok(d.qty,0,100000,d.mode!=='weight'))&&ok(d.threshold,0,100000,d.mode!=='weight'),'请填写有效的库存与阈值，库存未知时可留空。');break;
+ case '108':req(has(d.name)&&validDT(d.date),'行程需要名称与出发时间。');req(d.items.every(x=>has(x.name)&&ok(x.lead,0,365,true)),'每个准备项都需要名称和有效的提前量。');break;
+ case '230':req(d.rooms.some(r=>r.on),'请至少纳入一个房间。');req(d.rooms.filter(x=>x.on).every(r=>ok(r.days,1,365,true)&&(!r.last||validDate(r.last)&&r.last<=TODAY)),'纳入的房间需要有效周期；完成日期不能晚于示例日。');break;
+ case '152':req(d.sourceA||d.sourceB,'请至少选择一个来源。');req(validDate(d.from)&&validDate(d.to)&&d.to>=d.from,'内容筛选起止日期不正确。');req(ok(d.pace,1,365,true)&&ok(d.cool,1,365,true),'请输入 1–365 天的整数。');break;
+ case '136':req(has(d.name),'请填写书名。');req(ok(d.total,1,100000,true)&&ok(d.current,0,+d.total,true),'总页数大于零，当前页不得超过总页数。');break;
+ case '279':req(has(d.name)&&has(d.person),'请填写物品和借用人。');req(validDate(d.start)&&d.start<=TODAY,'借出日期不能晚于示例日。');req(ok(d.qty,1,999,true)&&+d.qty>=+d.returned,'借出数量不能小于已归还数量。');if(d.mode==='date')req(validDate(d.due)&&d.due>=d.start,'约定归还日不能早于借出日期。');if(d.mode==='check')req(ok(d.interval,1,365,true),'请输入 1–365 天的整数。');break;
+ case '370':req(has(d.old)&&has(d.name)&&d.old.trim()!==d.name.trim(),'请填写不同的原设备和新设备名。');break;
+ }
+ return err;
+}
+function cycleBill(d,offset){
+ const [y,m]=TODAY.split('-').map(Number), month=m-1+offset;
+ const bill=monthDate(y,month,+d.bill), due=monthDate(y,month+(+d.pay<=+d.bill?1:0),+d.pay);
+ return {bill,due};
+}
+function invitePool(d){
+ return notes.filter(n=>(n.source==='A'?d.sourceA:d.sourceB)&&n.date>=d.from&&n.date<=d.to&&(d.topic==='全部'||n.topic===d.topic)&&!(d.exclude&&n.private));
+}
+function inviteEligible(d){
+ return invitePool(d).filter(n=>!d.picked.some(h=>h.id===n.id&&stamp(d.recallDay)-stamp(h.day)<(+d.cool)*DAY));
+}
+function shiftAt(d,s){return s===d.swapDate?+d.swap:d.cycle[mod((stamp(s)-stamp(d.anchor))/DAY,d.cycle.length)]}
+function shiftStart(d){return d.anchor>TODAY?d.anchor:TODAY}
+function shiftEvent(d,s,i){
+ const t=d.templates[i], start=stamp(`${s}T${t.from}`), stop=stamp(`${s}T${t.to}`)+(t.to<t.from?DAY:0);
+ return d.node==='start'?start-d.delay*60000:stop+d.delay*60000;
+}
+const previews={
+ '313':d=>{
+  const cycles=[-2,-1,0,1,2].map(i=>cycleBill(d,i)), index=cycles.findIndex(c=>c.due>=TODAY), [thisCycle,next]=cycles.slice(index,index+2);
+  return pane('当前到期的一期',metric(thisCycle.bill.slice(0,7))+rows([line('出账','标识这期账单',dat(thisCycle.bill)),line('还款截止',thisCycle.bill.slice(0,7)!==thisCycle.due.slice(0,7)?'跨月还款':'同月还款',dat(thisCycle.due)),line('剩余待还',+d.paid?`已还 ${money(d.paid)}`:'暂无已还金额',`<b>${d.amount===''?'金额待确认':money(Math.max(0,+d.amount-d.paid))}</b>`)])+info('下一期：'+next.bill+' 出账，'+next.due+' 到期。往期仍按各自账期处理。'));
+ },
+ '079':d=>{
+  const days=Array.from({length:8},(_,i)=>dn(shiftStart(d),i));
+  return pane('看接下来的 8 天',`<div class="cal">${days.map(s=>{const i=shiftAt(d,s);return `<div class="cal-cell ${i<0?'off':''}"><small>${s.slice(5)}${s===d.swapDate?' · 调':''}</small><b>${i<0?'休息':esc(d.templates[i].name)}</b>${i<0?'':`<small>${d.templates[i].from}–${d.templates[i].to}${d.templates[i].to<d.templates[i].from?' +1':''}</small>`}</div>`}).join('')}</div>`)
+    +pane('提醒实际落点',days.every(s=>shiftAt(d,s)<0)?info('这段时间没有班次；休息日不产生提醒。'):rows(days.map(s=>[s,shiftAt(d,s)]).filter(([,i])=>i>=0).map(([s,i])=>[s,i,shiftEvent(d,s,i)]).sort((a,b)=>a[2]-b[2]).map(([s,i,t])=>line(esc(d.templates[i].name)+(s===d.swapDate?' · 临时调班':''),`${s} 的${d.node==='end'?'下班后':'上班前'}${t<stamp(BASE_TIME)?' · 已过示例时间':''}`,dat(fmt(t))))));
+ },
+ '030':d=>{
+  const example=TODAY<d.start?d.start:TODAY;
+  return pane('每个时段单独确认',example>d.end?info('计划已结束。不会产生新提醒或补服提示。'):rows([...d.times].sort().map(t=>line(t,example,btn(d.checks.includes(`${example}|${t}`)?'撤销已确认':'模拟确认','med',`${example}|${t}`,'mini'))))+info('确认只标记该日期和该时段，不更改其他时间。'),esc(d.name));
+ },
+ '166':d=>{
+  const s=d.steps[d.cursor], last=d.steps.at(-1), needsConfirm=!s&&last.kind==='wait'&&!d.closed;
+  return pane('试走一次',`<ol class="step-list">${d.steps.map((step,i)=>`<li><strong>${esc(step.name)}</strong><small>${stepTypes.find(t=>t[0]===step.kind)[1]}${step.kind==='confirm'?'':` · ${step.minutes} 分钟`}${i<d.cursor?' · 已完成':i===d.cursor?' · 当前步骤':''}</small></li>`).join('')}</ol>`+
+    (s?actrow(s.kind==='wait'&&!d.started?btn('开始等待','startWait','','primary'):btn(s.kind==='wait'?'模拟等待结束':s.kind==='active'?'完成主动操作':'确认完成此步','nextStep','','primary'),...(d.cursor||d.started?[btn('重新演练','restart','','mini')]:[]))
+      :needsConfirm?info('机器等待结束，还需要你确认本次流程已处理。')+actrow(btn('确认结束本次','closeLaundry','','primary'),btn('重新演练','restart','','mini')):info('本次流程完成。')+actrow(btn('重新演练','restart','','mini'))));
+ },
+ '299':d=>{
+  const date=addMonth(d.last,+d.months), timeReached=date<=TODAY, at=+d.startKm+ +d.limit;
+  const reading=d.source==='manual'?number(d.nowKm):null, kmReached=reading===null?null:reading>=at;
+  const outcome=d.mode==='any'?(timeReached||kmReached===true?true:kmReached===null?null:false):(!timeReached||kmReached===false?false:kmReached===null?null:true);
+  return pane('分开看，两条都清楚',rows([line('时间线',timeReached?'已到期':'尚未到期',dat(date)),line('里程线',reading===null?'当前里程未知':kmReached?'已达到阈值':`还差 ${(at-reading).toLocaleString('zh-CN')} km`,dat(`${at.toLocaleString('zh-CN')} km`))])+info(outcome===true?'满足规则，生成一项保养待确认。':outcome===false?'当前未达到所选条件。':'暂不能判断；请先核实里程。',outcome===null),esc(d.name));
+ },
+ '249':d=>{
+  const q=number(d.qty), unit=catUnit(d);
+  return pane('盘点板',metric(q===null?'库存待核实':`${q} ${unit}`)+rows([line('补货阈值','库存达到或低于阈值',dat(`${d.threshold} ${unit}`)),...(d.mode==='rough'?[]:[line('已下单未入库','不计入现有库存',dat(`${d.pending} ${unit}`))])])+info(q===null?'剩余量未知，不按零库存发补货提示。':q<=+d.threshold?'达到阈值，可以考虑补货。':'目前尚未达到补货阈值。',q===null||q<=+d.threshold),esc(d.name))
+   +pane('模拟一笔库存变化',fields([sel(d,'kind','动作',d.mode==='rough'?[['count','重新估计剩余天数']]:[['order','下单'],['receipt','实际收货'],['consume','记消耗'],['count','盘点修正']]),inp(d,'txn',`数量（${unit}）`,'number',catAttrs(d))])+actrow(btn('模拟记一笔','cat','','primary')),'盘点覆盖当前读数；下单只增加在途；收货才增加现有库存。');
+ },
+ '108':d=>{
+  const lead=x=>stamp(d.date)-x.lead*(x.unit==='天'?DAY:3600000);
+  const ordered=d.items.map((it,i)=>({it,i,when:lead(it)})).sort((a,b)=>a.when-b.when);
+  return pane('从准备到出发',`<ol class="step-list">${ordered.filter(x=>!x.it.done).map(({it,i,when})=>`<li><strong>${esc(it.name)}</strong><small>${fmt(when)}${when<stamp(BASE_TIME)?' · 已过示例时间':''}</small>${btn('模拟完成','travelDone',i,'mini')}</li>`).join('')}<li><strong>${esc(d.name)} · 出发</strong><small>${fmt(stamp(d.date))}</small></li></ol>`)
+   +(d.items.some(x=>x.done)?pane('已完成 · 不随改期移动',rows(d.items.map((it,i)=>it.done?line(esc(it.name),'完成于 '+it.done,btn('撤销完成','travelDone',i,'mini')):'').filter(Boolean))):'');
+ },
+ '230':d=>pane('本次巡查范围',rows(d.rooms.filter(r=>r.on).map(r=>{const date=r.last?dn(r.last,+r.days):null;return {r,date}}).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(({r,date})=>line(esc(r.name),date?`每 ${r.days} 天 · ${date<=TODAY?'现在可检查':'未到期'}`:'暂无清洁记录 · 先核实',dat(date??'未排期'))))+info(`未纳入：${d.rooms.filter(r=>!r.on).map(r=>esc(r.name)).join('、')||'无'}。`)),
+ '152':d=>{
+  const pool=invitePool(d), ready=inviteEligible(d), hit=pool.find(n=>n.id===d.shown);
+  return pane('候选池',metric(`${pool.length} 条`)+rows(pool.map(n=>line(esc(n.title),`${n.date} · ${n.source==='A'?'收藏样例':'聊天样例'} · ${n.topic}${n.private?' · 私密标记':''}`)))+(!pool.length?info('没有符合范围的内容。本轮不会召回。',true):''))
+   +pane('模拟一次偶遇',actrow(btn(ready.length?'尝试召回':'跳过并模拟下一次','recall','','primary',pool.length?'':'disabled'))+(!ready.length?info(pool.length?'目前都在冷却期内。本轮不补其他内容。':'请先调整候选范围。',true):'')+(hit?info(`<strong>${esc(hit.title)}</strong><br>${esc(hit.text)}`):'')+`<p class="sample">第 ${d.attempt} 次尝试 · 示例日 ${d.recallDay} · 不产生待办。</p>`,'每次点击模拟一个到期采样点，不读取真实数据。');
+ },
+ '136':d=>pane(`第 ${d.round} 轮${d.finished?' · 已读完':''}`,metric(`${d.current} / ${d.total} 页`)+`<progress aria-label="本轮阅读进度" value="${d.current}" max="${d.total}"></progress>`+rows([line('本轮投入','回读不会减少已投入时间',dat(`${d.minutes} 分钟`))])+(!d.finished?fields([inp(d,'draftPage','这次读到第几页','number',`min="0" max="${d.total}"`),inp(d,'draftMinutes',d.mode==='manual'?'补记这段投入（分钟）':'模拟计时结果（分钟）','number','min="1" max="1440"')])+actrow(btn('模拟记一段','read','','primary'),btn('确认读完本轮','finishRead','','mini',+d.current<+d.total?'disabled':'')):actrow(btn('开始重读','reread','','primary'))),esc(d.name))
+   +(d.history.length?pane('已结束的阅读轮次',rows(d.history.map((h,i)=>line(`第 ${i+1} 轮`,`结束于 ${h.date} · ${h.pages} 页`,dat(`${h.minutes} 分钟`))))):''),
+ '279':d=>{
+  const remaining=+d.qty-+d.returned;
+  const date=remaining===0||d.mode==='none'?null:d.mode==='date'?d.due:dn(d.checked||d.start,+d.interval);
+  return pane('借用记录',metric(remaining?`${remaining} 件待还`:'已全部归还')+rows([line(esc(d.name),`借给 ${esc(d.person)} · ${d.start}`),line('跟进时间',date?(d.mode==='date'?'按约定归还日':'按上次询问继续计算'):remaining?'只记录，无提醒':'已结案，不再提醒',date?dat(date):''),...(d.checked?[line('最近询问',d.checked,dat('仍未归还'))]:[])])+
+   (remaining?inp(d,'back','这次归还数量','number',`min="1" max="${remaining}"`)+actrow(btn('模拟记录归还','return','','primary'),...(d.mode==='check'?[btn('模拟问过，仍未归还','ask','','mini')]:[])):''));
+ },
+ '370':d=>{
+  const selected=listRules.filter((_,i)=>d.checks[i]);
+  return pane('应用前后，放在一起看',`<div class="pair"><div><b>${esc(d.old)}</b><p class="sample">原设备</p><small>3 条旧规则 · 5 条执行记录 · 1 件未结事项</small></div><div><b>${esc(d.name)}</b><p class="sample">新设备${d.applied?' · 模拟已创建':''}</p><small>${selected.length} 条${d.applied?'已继承':'待继承'} · 0 条执行记录 · 0 件旧事务</small></div></div>`+rows(selected.map(([n,r])=>line(n,r,dat('仅规则'))))+(d.applied?info('模拟换机已完成。旧设备历史按原样保留，已选规则只在新设备启用。'):info('应用后旧设备规则停止触发，之前的记录与未结事项仍可在原设备查看。')+actrow(btn('模拟确认更换','applyComputer','','primary'))));
+ }
+};
+function tile(entry,i){const [id,name,pattern,desc,lc]=entry;return `<a class="tile" id="tile-${id}" href="#${id}"><div class="id">${String(i+1).padStart(2,'0')} / LS-${id}</div><div><h3>${name}</h3><p>${pattern}</p></div><svg class="tile-art" viewBox="0 0 80 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${art[i]}</svg><span class="tile-bottom">打开配置<span aria-hidden="true">↗</span>${lc?`<span class="id">${lc}</span>`:''}</span></a>`}
+const queueTable=list=>`<div class="queue">${list.map(([id,name,note])=>`<div><span class="id">LS-${id}</span><strong>${name}</strong>${note?`<small>${note}</small>`:''}</div>`).join('')}</div>`;
+const tabData=[['first','首批实验 12'],['rest','待研究 26'],['system','系统维护 9']];
+function home(){
+ app.innerHTML=`<section class="hero"><div><div class="eyebrow">LIFE ENGINE / 配置研究 01</div><h1 tabindex="-1">配置实验室</h1><p>有些生活场景，不能只问「几时提醒」。</p></div><div class="hero-aside"><strong>用案例找出「自定义」还缺什么。</strong><p>这 12 个是交互实验，不是 12 个专用服务。用不同的生活场景验证同一项能力能不能复用。</p><a style="color:var(--strong);text-decoration:underline;text-underline-offset:3px" href="THIS_LIFE_configuration_research_02.html">查看通用配置能力 →</a><p><a style="color:var(--strong);text-decoration:underline" href="THIS_LIFE_custom_rule_workbench_v01.html">进入同一编辑器试配 →</a></p><div class="counts"><span><b>471</b> 原库</span><span><b>38</b> 候选</span><span><b>12</b> 可操作原型</span></div></div></section>
+ <nav class="tabbar" aria-label="场景分组">${tabData.map(([id,title])=>`<button type="button" data-tab="${id}" aria-pressed="${tab===id}">${title}</button>`).join('')}<p>${tab==='first'?'选择一个场景，试改配置并看结果。':tab==='rest'?'已完成配置调研，不是尚未完成的工程清单。':'系统自行检测，不放进新建提醒。'}</p></nav>
+ ${tab==='first'?`<div class="grid">${cases.map(tile).join('')}</div>`:tab==='rest'?`<div class="stack"><section class="pane"><h2>剩余 26 项研究手册</h2><p class="intro">逐项核对原库与已有基准，记录用户路径、关键验收、复用与缺口。</p><a class="button" style="display:inline-flex;align-items:center" href="THIS_LIFE_configuration_research_02.html">打开配置研究手册 ↗</a></section><section class="pane"><h2>单场景 · 未进入首批</h2>${queueTable(remaining)}</section><section class="pane"><h2>多对象协议 · 未进入首批</h2>${queueTable(protocols.filter(x=>x[0]!=='370'))}</section></div>`:`<section class="pane"><h2>由系统维护</h2><p class="intro">需要用户介入时再请求确认；不会把这些能力误标为生活预设或已经上线。</p>${queueTable(maintenance.map((x,i)=>[424+i,x,'']))}</section>`}
+ <details class="archive-note"><summary>范围与来源</summary><p>Excel《此生 · 生活场景库 v0.1》「生活场景总库」共 471 条。候选来自本轮给出的 26 项特殊配置与 12 项多对象协议，首批 12 项是其中的子集。9 项系统维护另列。与 LC01–20 重合的场景只研究配置，不改动现有数据、App 或通知能力。</p></details>`;
+}
+const idx=i=>String(i+1).padStart(2,'0');
+function page(){
+ const ci=cases.findIndex(c=>c[0]===route), [id,name,pattern,desc,lc,note]=cases[ci], d=mem[id];
+ const back=`<a href="#home" class="back">← 实验目录</a>`;
+ app.innerHTML=`<div class="work"><aside class="rail">${back}<p>首批配置实验 · 12</p><nav class="rail-list" aria-label="实验列表">${cases.map(([cid,n],i)=>`<a href="#${cid}"${id===cid?' aria-current="page"':''}><span class="index">${idx(i)}</span>${n}</a>`).join('')}</nav></aside>
+ <div class="workspace"><div class="mobile-nav">${back}<select id="quick-nav" aria-label="切换实验">${cases.map(([cid,n],i)=>`<option value="${cid}"${cid===id?' selected':''}>${idx(i)} · ${n}</option>`).join('')}</select></div>
+ <div class="page-title"><div class="titlemeta"><span class="eyebrow">实验 ${idx(ci)} / 12</span><span class="chip">LS-${id}${lc?' · '+lc:''}</span><span class="id">${pattern}</span></div><h1 tabindex="-1">${name}</h1><p class="intro">${desc}</p><button type="button" class="preview-jump" data-act="jump">查看示例结果 ↓</button></div>
+ <div class="columns"><div class="stack" id="editor">${editors[id](d)}</div><div class="stack"><div class="stack" id="preview" aria-label="示例结果" tabindex="-1"></div><div class="demo-status" id="demo-status" role="status"></div></div></div>
+ <div class="footer-actions"><div class="row-actions">${btn('保存这份示例','save','','primary')}${btn('重置为示例','reset','','quiet')}</div><span class="sample">示例时间：2026-12-07 10:00 · 不会发送通知</span></div>
+ <div class="status" id="status" role="status" aria-live="polite"></div><details class="ds-note"><summary>设计边界 · ${pattern}</summary><p>${note} ${lc?CATALOG_NOTES.preset:CATALOG_NOTES.new}</p><p>保存仅保留在当前浏览器标签的内存中，刷新会清除，不写入《此生》。</p></details></div></div>`;
+ update();
+}
+function status(text='',at='#status'){ const node=document.querySelector(at); if(node&&node.textContent!==text)node.textContent=text; }
+function update(){
+ const id=route,d=mem[id], checks=errors(id,d);
+ const p=document.querySelector('#preview');
+ p.innerHTML=checks.length?pane('配置还没完整',`<div class="preview-frame warn"><ul>${checks.map(msg=>`<li>${msg}</li>`).join('')}</ul></div>`):previews[id](d);
+ const snap=JSON.stringify(d);
+ status(feedback[id]||(saved[id]===snap?'已保存示例。切换实验会保留，刷新会清除。':saved[id]?'已改动，还没有保存新的示例。':''));
+ status(demoFeedback[id]||'','#demo-status');
+}
+function redraw(field){
+ document.querySelector('#editor').innerHTML=editors[route](mem[route]);
+ update();
+ if(field)document.querySelector(`[data-key="${field}"]`)?.focus({preventScroll:true});
+}
+function refreshShiftLabels(d,k){
+ if(route!=='079'||!k.endsWith('.name'))return;
+ // Refresh the labels in-place so typing a template name does not lose caret/focus.
+ document.querySelectorAll('[data-act="rotateShift"]').forEach((b,i)=>{
+  const s=d.cycle[i], n=s<0?'休息':d.templates[s].name||'未命名';b.textContent=`${i+1} · ${n}`;b.setAttribute('aria-label',`第 ${i+1} 天：${n}，切换班次`);
+ });
+ [...document.querySelector('[data-key="swap"]').options].slice(1).forEach((o,i)=>o.textContent=d.templates[i].name||'未命名');
+}
+function readHash(){
+ const current=location.hash.slice(1), next=cases.some(c=>c[0]===current)?current:'home';
+ if(previous==='home'&&next!=='home')homeScroll=window.scrollY;
+ route=next; if(route==='home')home();else page();
+ if(previous!==null&&previous!==route){
+  if(route==='home'){
+   window.scrollTo(0,homeScroll);
+   const tile=document.getElementById(homeFocus);
+   (tile||app.querySelector('h1')).focus({preventScroll:true});
+  }else{
+   window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true});
+  }
+ }
+ previous=route;
+}
+function applyInput(e){
+ const el=e.target, key=el.dataset.key;
+ if(!key||route==='home')return;
+ const d=mem[route], value=el.type==='checkbox'?el.checked:el.value;
+ if(get(d,key)===value)return;
+ set(d,key,value);feedback[route]='';demoFeedback[route]='';status('','#demo-status');
+ if(route==='166'&&key.startsWith('steps.')){d.cursor=0;d.started=false;d.closed=false;}
+ if(route==='370')d.applied=false;
+ if(route==='313'&&['bill','pay'].includes(key)){const before=d.amount!==''||d.paid!=='0';d.amount='';d.paid='0';if(before){document.querySelector('[data-key=amount]').value='';document.querySelector('[data-key=paid]').value='0';feedback[route]='账期规则已变，示例金额已清空，避免沿用到另一期。';}}
+ if(route==='136'&&['total','current'].includes(key)&&+d.current<+d.total)d.finished=false;
+ if(el.closest('#preview'))return; // demo inputs rerender on their explicit action, not while typing
+ if(route==='249'&&key==='mode'){d.qty='';d.threshold='';d.pending='0';d.txn='';d.kind=d.mode==='rough'?'count':'order';redraw(key);return;}
+ if((route==='166'&&key.endsWith('.kind'))||(route==='299'&&key==='source')||(route==='279'&&key==='mode')){redraw(key);return;}
+ refreshShiftLabels(d,key);update();
+}
+function action(el){
+ const a=el.dataset.act, k=el.dataset.i??'', i=Number(k), id=route, d=mem[id];
+ if(a==='jump'){const p=document.querySelector('#preview');p.focus({preventScroll:true});p.scrollIntoView({block:'start'});return;}
+ if(a==='reset'){mem[id]=structuredClone(initial[id]);delete saved[id];delete demoFeedback[id];feedback[id]='已还原这项实验的默认示例。';redraw();return;}
+ const problem=errors(id,d);
+ if(a==='save'){
+  if(problem.length){feedback[id]='未保存：'+problem[0];status(feedback[id]);return;}
+  saved[id]=JSON.stringify(d);feedback[id]='';update();return;
+ }
+ const fromPreview=el.closest('#preview');
+ const reject=msg=>{if(fromPreview){demoFeedback[id]=msg;status(msg,'#demo-status')}else{feedback[id]=msg;status(msg)}};
+ if(fromPreview&&problem.length)return;
+ feedback[id]='';demoFeedback[id]='';
+ let refreshEditor=!fromPreview;
+ switch(a){
+ case 'add':
+  if(id==='030')d.times.push('');
+  if(id==='166'){d.steps.push({name:'',kind:'active',minutes:'10'});d.cursor=0;d.started=false;d.closed=false;}
+  if(id==='108')d.items.push({name:'',lead:'1',unit:'天',done:false});
+  if(id==='230'){
+   const name=d.newRoom.trim();if(!name||d.rooms.some(r=>r.name===name))return reject('请填写一个未使用的房间名。');
+   d.rooms.push({name,days:'14',last:'',on:true,tick:false});d.newRoom='';
+  }
+  break;
+ case 'remove':
+  if(id==='030')d.times.splice(i,1);
+  if(id==='166'){d.steps.splice(i,1);d.cursor=0;d.started=false;d.closed=false;}
+  if(id==='108')d.items.splice(i,1);
+  break;
+ case 'addShift': d.templates.push({name:'',from:'12:00',to:'20:00'});break;
+ case 'removeShift':
+  d.templates.splice(i,1);d.cycle=d.cycle.map(j=>j===i?-1:j>i?j-1:j);d.swap=String(+d.swap===i?-1:+d.swap>i?+d.swap-1:+d.swap);break;
+ case 'rotateShift':d.cycle[i]=d.cycle[i]>=d.templates.length-1?-1:d.cycle[i]+1;break;
+ case 'addCycle':d.cycle.push(-1);break;
+ case 'dropCycle':d.cycle.pop();break;
+ case 'med':d.checks=d.checks.includes(k)?d.checks.filter(s=>s!==k):[...d.checks,k];break;
+ case 'startWait':d.started=true;break;
+ case 'nextStep':d.cursor++;d.started=false;break;
+ case 'restart':d.cursor=0;d.started=false;d.closed=false;break;
+ case 'closeLaundry':d.closed=true;break;
+ case 'cat': {
+  const unit=catUnit(d), q=number(d.qty), n=+d.txn, order=+d.pending;
+  if(!ok(d.txn,d.kind==='count'?0:d.mode==='weight'?0.01:1,100000,d.mode!=='weight'))return reject(`请输入有效的${unit}数量。`);
+  if(d.kind==='consume'&&(q===null||n>q))return reject('消耗不能超过已知库存。库存未知时，请先盘点。');
+  if(d.kind==='receipt'&&q===null)return reject('现有库存未知。请先盘点再记录收货。');
+  if(d.kind==='order')d.pending=String(catRound(order+n));
+  if(d.kind==='receipt'){if(q+n>100000)return reject('现有库存和入库之和超出示例范围。');d.pending=String(catRound(Math.max(0,order-n)));d.qty=String(catRound(q+n));}
+  if(d.kind==='consume')d.qty=String(catRound(q-n));
+  if(d.kind==='count')d.qty=String(catRound(n));
+  demoFeedback[id]=d.kind==='order'?'已模拟下单，现有库存不变。':d.kind==='receipt'?'已模拟收货并更新库存。':'库存读数已更新。';
+  refreshEditor=true;break;
+ }
+ case 'travelDone':d.items[i].done=d.items[i].done?false:BASE_TIME.replace('T',' ');refreshEditor=true;break;
+ case 'batch':
+  if(!ok(d.batch,1,365,true))return reject('批量周期必须为 1–365 天。');
+  if(!d.rooms.some(r=>r.tick))return reject('请先勾选要批量修改的房间。');
+  d.rooms.filter(r=>r.tick).forEach(r=>r.days=d.batch);feedback[id]='只修改了勾选房间的周期。';break;
+ case 'recall':{
+  const eligible=inviteEligible(d), candidate=eligible[Math.floor(Math.random()*eligible.length)];
+  d.shown=candidate?.id??null;
+  if(candidate)d.picked.push({id:candidate.id,day:d.recallDay});
+  demoFeedback[id]=candidate?'已模拟召回一条内容，没有新建待办。':'本次跳过；下一模拟采样点已就绪。';
+  d.recallDay=dn(d.recallDay,+d.pace);d.attempt++;break;
+ }
+ case 'read':
+  if(!ok(d.draftPage,0,+d.total,true)||!ok(d.draftMinutes,1,1440,true))return reject('请填写有效的页码和本段分钟数。');
+  d.current=d.draftPage;d.minutes=String(+d.minutes+ +d.draftMinutes);refreshEditor=true;break;
+ case 'finishRead':d.finished=true;break;
+ case 'reread':d.history.push({date:TODAY,pages:d.current,minutes:d.minutes});d.finished=false;d.round++;d.current='0';d.minutes='0';d.draftPage='';refreshEditor=true;break;
+ case 'return':
+  if(!ok(d.back,1,+d.qty- +d.returned,true))return reject('本次归还要大于零且不超过剩余数量。');
+  d.returned=String(+d.returned+ +d.back);d.back='';break;
+ case 'ask':d.checked=TODAY;demoFeedback[id]='记录了询问，归还状态不变。';break;
+ case 'applyComputer':d.applied=true;break;
+ default:return;
+ }
+ if(refreshEditor)redraw();else update();
+ const key=el.dataset.focus || (a==='add'&&id==='030'?`times.${d.times.length-1}`:a==='add'&&id==='108'?`items.${d.items.length-1}.name`:a==='add'&&id==='166'?`steps.${d.steps.length-1}.name`:a==='addShift'?`templates.${d.templates.length-1}.name`:null);
+ if(key)document.querySelector(`[data-key="${key}"]`)?.focus();
+ else if(!el.isConnected){const selectors=[...document.querySelectorAll(`[data-act="${a}"]`)]; const focus=selectors.find(x=>x.dataset.i===k&&!x.disabled)||selectors.find(x=>!x.disabled)||(fromPreview?document.querySelector('#preview'):document.querySelector('[data-act="save"]'));focus?.focus({preventScroll:true});}
+}
+app.addEventListener('input',applyInput);
+app.addEventListener('change',e=>{if(e.target.id==='quick-nav')location.hash=e.target.value;else applyInput(e);});
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]'), tile=e.target.closest('.tile'), a=e.target.closest('[data-act]');
+ if(tile)homeFocus=tile.id;
+ if(t){tab=t.dataset.tab;home();document.querySelector(`[data-tab="${tab}"]`).focus({preventScroll:true});return;}
+ if(a&&route!=='home')action(a);
+});
+window.addEventListener('hashchange',readHash);readHash();
+</script>
+</body>
+</html>

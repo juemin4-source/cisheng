@@ -1,0 +1,100 @@
+{
+  "name": "THIS LIFE App Art Tokens",
+  "version": "1.0.0",
+  "date": "2026-12-07",
+  "status": "organized-from-shipped-settings-01",
+  "sourceOfTruth": {
+    "web": "desktop/web/design/interface.css",
+    "nativeGenerator": "scripts/build-harmony-design.mjs",
+    "nativeOutputs": [
+      "entry/src/main/ets/components/DesignTokens.ets",
+      "entry/src/main/ets/model/SettingsDesign.ts"
+    ],
+    "nonNormative": [
+      "docs/design/this-life.tokens.json (v0.1 proposed)",
+      "docs/design/v02/life-tokens.json (v0.2 candidate)"
+    ]
+  },
+  "color": {
+    "canvas": { "web": "--life-canvas", "native": "PAPER", "value": "#F0F2ED", "role": "app background" },
+    "surface": { "web": "--life-surface", "native": "CARD", "value": "#FBFCF9", "role": "panel" },
+    "white": { "web": "--life-white", "native": "WHITE", "value": "#FFFFFF" },
+    "ink": { "web": "--life-ink", "native": "INK", "value": "#242C25" },
+    "muted": { "web": "--life-muted", "native": "MUTED", "value": "#616C61" },
+    "line": { "web": "--life-line", "native": "LINE/EDGE", "value": "#DCE2DA" },
+    "control": { "web": "--life-control", "native": "CONTROL", "value": "#879287" },
+    "action": { "web": "--life-action", "native": "OLIVE", "value": "#28332A" },
+    "selection": { "web": "--life-selection", "native": null, "value": "#698D36" },
+    "focus": { "web": "--life-focus", "native": null, "value": "#456B32" },
+    "emphasis": { "web": "--life-emphasis", "native": "ACCENT", "value": "#435745" },
+    "soft": { "web": "--life-soft", "native": "LEAF", "value": "#E4E9E1" },
+    "hover": { "web": "--life-hover", "native": null, "value": "#E9EFE5" },
+    "positive": { "web": "--life-positive", "native": null, "value": "#356B48" },
+    "warning": { "web": "--life-warning", "native": "WARNING", "value": "#805419" },
+    "negative": { "web": "--life-negative", "native": null, "value": "#A23838" },
+    "errorBg": { "web": "--life-error-bg", "native": null, "value": "#FBE9E8" },
+    "focusHalo": { "web": "--life-focus-halo", "native": null, "value": "#9DBB9628" },
+    "chatOut": { "web": "--chat-out", "native": "CHAT_OUT", "value": "#E3EDDA" },
+    "chatIn": { "web": "--chat-in", "native": "CHAT_IN", "value": "#FFFFFF" },
+    "chatRoom": { "web": "--chat-room", "native": "CHAT_PAPER", "value": "#F0F3ED" }
+  },
+  "radius": {
+    "panel": { "web": "24px", "nativeTarget": 24, "usage": "panel/card" },
+    "input": { "web": "12px", "nativeTarget": 12, "usage": "input/form" },
+    "icon": { "web": "16px", "nativeTarget": 16, "usage": "icon container/avatar" },
+    "pill": { "web": "999px", "nativeTarget": "Capsule", "usage": "button/filter" },
+    "dialog": { "web": "28px", "nativeTarget": 28, "usage": "dialog" },
+    "hero": { "web": "48px 24px 48px 24px", "nativeTarget": "module-specific", "usage": "organic hero" },
+    "bubble": { "web": "20px", "directionCornerWeb": "7px", "nativeObserved": "18px/5px", "usage": "chat bubble" },
+    "photo": { "web": "13px", "nativeTarget": 12, "nativeObserved": { "chatThumbnail": 10, "diaryPhoto": 12, "diarySource": 0 }, "usage": "image/photo frame" },
+    "listRow": { "web": "0", "nativeTarget": 0, "usage": "full-bleed row inside clipped panel; exception" }
+  },
+  "space": {
+    "scale": [4, 8, 12, 16, 20, 24, 32, 40],
+    "pageInset": 20,
+    "pageInsetNarrow": 16,
+    "heroInset": 24,
+    "listInset": 16,
+    "gap": 12,
+    "section": 24,
+    "tap": 44
+  },
+  "type": {
+    "sans": "Inter, 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif",
+    "serif": "'Noto Serif CJK SC', 'Songti SC', SimSun, serif",
+    "number": "Georgia, 'Times New Roman', serif",
+    "title": 36,
+    "subtitle": 25,
+    "section": 20,
+    "body": 14,
+    "label": 13,
+    "caption": 12,
+    "bodyLeading": 1.65,
+    "titleLeading": 1.2
+  },
+  "shadow": {
+    "subtle": "0 3px 15px #263D1D08",
+    "overlay": "0 20px 55px #20272126",
+    "native": "not applied (platform difference)"
+  },
+  "motion": {
+    "press": 120,
+    "feedback": 160,
+    "page": 190,
+    "content": 220,
+    "reduced": 0,
+    "ease": "cubic-bezier(.2,.75,.2,1)"
+  },
+  "tones": ["original", "warm", "cool"],
+  "typeSizes": ["compact", "normal", "large"],
+  "materials": ["precise", "soft", "calm"],
+  "rules": [
+    "Content-bearing surfaces (panel, card, image frame, photo thumbnail) must not use 0 radius; minimum 12px.",
+    "Full-bleed list rows inside a clipped panel and fullscreen photo viewers are the only 0-radius exceptions.",
+    "LifeLine must stay inside a rounded LifePanel; standalone use must be wrapped or given panel radius (24px).",
+    "Photo frames must use radius.photo; native target 12px, web 13px until unified.",
+    "Native UI colors must come from DesignTokens or designTone; module artwork palettes are registered separately.",
+    "Touch target minimum 44px; icon visual size is not the tap area.",
+    "System reduced-motion preference always wins."
+  ]
+}

@@ -1,0 +1,3640 @@
+{
+  "LS-071": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "取快递",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-07T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-07 19:00 一项；已核对选定的处理动作。"
+  },
+  "LS-072": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "开会",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-08T10:00"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-08 10:00 一项；已核对选定的处理动作。"
+  },
+  "LS-073": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "接人",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-08T15:30"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-08 15:30 一项；已核对选定的处理动作。"
+  },
+  "LS-074": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "赴约",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-09T12:00"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-09 12:00 一项；已核对选定的处理动作。"
+  },
+  "LS-075": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "出门",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-08T08:00"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-08 08:00 一项；已核对选定的处理动作。"
+  },
+  "LS-076": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "取洗好的衣服",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-07T20:00"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-07 20:00 一项；已核对选定的处理动作。"
+  },
+  "LS-077": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "领取证件",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-11T17:15"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-11 17:15 一项；已核对选定的处理动作。"
+  },
+  "LS-078": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "归还租用物品",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-10T17:00"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-10 17:00 一项；已核对选定的处理动作。"
+  },
+  "LS-451": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "退租交接",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-18T14:30"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-18 14:30 一项；已核对选定的处理动作。"
+  },
+  "LS-453": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "核对搬运日期",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-10T12:15"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-10 12:15 一项；已核对选定的处理动作。"
+  },
+  "LS-456": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "出发日期",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-19T08:30"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白配置单次提醒，预览只有 2026-12-19 08:30 一项；已核对选定的处理动作。"
+  },
+  "LS-001": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "早餐提醒",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "08:00"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白试配周期，下一次为 2026-12-08 08:00；过去时段不补发。各天独立显示。"
+  },
+  "LS-002": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "午餐提醒",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "12:15"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白试配周期，下一次为 2026-12-07 12:15；过去时段不补发。各天独立显示。"
+  },
+  "LS-004": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "饮水提醒",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "15:20"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白试配周期，下一次为 2026-12-07 15:20；过去时段不补发。各天独立显示。"
+  },
+  "LS-009": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "准备睡觉",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "weekly",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "22:40"
+        ],
+        "week": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白试配周期，下一次为 2026-12-07 22:40；过去时段不补发。周末排除。"
+  },
+  "LS-013": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "睡前充电",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "21:20"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白试配周期，下一次为 2026-12-07 21:20；过去时段不补发。各天独立显示。"
+  },
+  "LS-030": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "按计划服药",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "2026-12-08",
+        "ends": "2026-12-09",
+        "slots": [
+          "08:00",
+          "20:00"
+        ],
+        "week": []
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "从空白放进同一条计划，示例两天四个时段分别生成独立键；同日重复时段被拦，结束日后无预约。仅演示按已有计划提醒。"
+  },
+  "LS-021": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "更换牙刷",
+      "scope": "洗手间用品",
+      "kind": "after",
+      "trigger": {
+        "days": "90",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 90 天得到 2027-03-06 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-022": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "修剪指甲",
+      "scope": "个人护理",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 14 天得到 2026-12-20 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-023": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "理发",
+      "scope": "个人护理",
+      "kind": "after",
+      "trigger": {
+        "days": "42",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 42 天得到 2027-01-17 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-025": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "更换剃须刀片",
+      "scope": "洗手间用品",
+      "kind": "after",
+      "trigger": {
+        "days": "28",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 28 天得到 2027-01-03 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-026": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洗梳子",
+      "scope": "洗手间梳子",
+      "kind": "after",
+      "trigger": {
+        "days": "21",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 21 天得到 2026-12-27 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-157": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "更换床单",
+      "scope": "主卧床单",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 14 天得到 2026-12-20 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-158": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洗被套",
+      "scope": "主卧被套",
+      "kind": "after",
+      "trigger": {
+        "days": "28",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 28 天得到 2027-01-03 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-159": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "更换枕套",
+      "scope": "主卧枕套",
+      "kind": "after",
+      "trigger": {
+        "days": "10",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 10 天得到 2026-12-16 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-163": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "吸尘床底",
+      "scope": "主卧床底",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 14 天得到 2026-12-20 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-187": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洁窗帘",
+      "scope": "客厅窗帘",
+      "kind": "after",
+      "trigger": {
+        "days": "120",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 120 天得到 2027-04-05 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-217": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洁空调滤网",
+      "scope": "书房换气设备",
+      "kind": "after",
+      "trigger": {
+        "days": "60",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 60 天得到 2027-02-04 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-235": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "修剪植物",
+      "scope": "窗台盆栽",
+      "kind": "after",
+      "trigger": {
+        "days": "45",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 45 天得到 2027-01-20 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-245": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洗宠物窝",
+      "scope": "客厅宠物窝",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 14 天得到 2026-12-20 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-309": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洁车内",
+      "scope": "通勤车辆",
+      "kind": "after",
+      "trigger": {
+        "days": "28",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 28 天得到 2027-01-03 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-361": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "备份项目文件",
+      "scope": "项目 A",
+      "kind": "after",
+      "trigger": {
+        "days": "7",
+        "firstAt": "2026-12-08T19:00"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T11:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "无历史时明确设首次，不伪造完成；补录实际完成后按 7 天得到 2026-12-13 11:20，首次预约不再并列。间隔只作示例参数。"
+  },
+  "LS-041": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "体检预约",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "预约日期",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-042": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "牙科预约",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "预约日期",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-045": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "复诊前准备",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "约定的复诊时间",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-085": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "项目交付",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "项目交付截止",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-086": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "作业提交",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "作业提交截止",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-087": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "报名截止",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "报名截止",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "4",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-091": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "归还图书",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "图书约定归还时间",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-285": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "房屋租约到期",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "已有租约截止",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "10",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-287": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "设备保修到期",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "设备证书到期日",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "10",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-360": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "证件有效期核实",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "证件核实截止",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "2026-12-28T09:00",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "锚点未知无预约；示例日期由 12 月 26 日改到 28 日，偏移跟着移动。同一截止事项的多次提示不拆成多个事务。"
+  },
+  "LS-015": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "周末作息调整",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "weeklySplit",
+        "starts": "2026-12-07",
+        "ends": "2026-12-20",
+        "daySlots": [
+          [
+            "09:30"
+          ],
+          [
+            "07:10"
+          ],
+          [],
+          [],
+          [],
+          [
+            "07:35"
+          ],
+          [
+            "09:00",
+            "13:00"
+          ]
+        ],
+        "overrides": [
+          {
+            "date": "2026-12-08",
+            "mode": "replace",
+            "slots": [
+              "11:15"
+            ]
+          },
+          {
+            "date": "2026-12-12",
+            "mode": "replace",
+            "slots": [
+              "08:10"
+            ]
+          },
+          {
+            "date": "2026-12-13",
+            "mode": "skip",
+            "slots": []
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "同一周规则可分别设周一／五／六／日。临时周六整日换时段、周日跳过、原先不排的周二加一次；下周自动回常规，不补过去时段。重复日期、重复时段、范围外日期都拒绝。"
+  },
+  "LS-016": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "久坐活动",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "专注时迹",
+            "kind": "age",
+            "compare": "gte",
+            "value": "1",
+            "unit": "",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "只支持距上次记录的天数或数值，无法表达进行中时迹的连续分钟数与暂停。活动传感器也未接入。"
+  },
+  "LS-037": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "记录血压",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "20:00"
+        ],
+        "week": []
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": [
+        {
+          "title": "同次读数 A",
+          "kind": "number",
+          "unit": "示例单位",
+          "choices": ""
+        },
+        {
+          "title": "同次读数 B",
+          "kind": "number",
+          "unit": "示例单位",
+          "choices": ""
+        }
+      ]
+    },
+    "evidence": "能配置同屏两个读数字段，但不能表达成组观测的整组保存、同日多次和逐笔更正语义；不把两个通用字段记成完成。"
+  },
+  "LS-046": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "联系妈妈",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "最近实际通话",
+            "kind": "age",
+            "compare": "gte",
+            "value": "14",
+            "unit": "",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "通用间隔能推演，但来源只是标签，无法绑定「有效通话、见面」而忽略未接通，也没有联系邀请的冷却期。"
+  },
+  "LS-053": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "家人生日准备",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "家人生日",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "可以模拟某年已知生日的提前量，但不能确定每年公历／农历重现、闰月规则或当年例外；不能用一次性日期冒充。"
+  },
+  "LS-079": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "轮班下班后安排",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "weeklySplit",
+        "starts": "",
+        "ends": "",
+        "daySlots": [
+          [],
+          [
+            "19:15"
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "overrides": []
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "按星期分别设时段通过，但轮班跨周循环需要按相对班期，不等同每七天重复；还缺从班次下班节点取偏移。"
+  },
+  "LS-108": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "出行前检查行李",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "出发",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "hours"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "能给一个锚点排多次提示，但两个准备项要分别确认、一项已完成后改期不动。当前偏移属于同一事项，缺独立清单动作。"
+  },
+  "LS-166": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "洗衣服",
+      "scope": "",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": ""
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "这里的「完成后」是下一次循环，不是一次洗衣里的机器等待。缺阶段和人手确认；不能让等待结束等同于完成。"
+  },
+  "LS-233": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "检查植物土壤",
+      "scope": "",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": ""
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": [
+        {
+          "title": "观察结果",
+          "kind": "choice",
+          "unit": "",
+          "choices": "还湿、需处理"
+        }
+      ]
+    },
+    "evidence": "能记录检查结果并重算检查周期，但不能根据「需处理」建立独立后续动作；浇水不应与完成检查共享一个事实。"
+  },
+  "LS-239": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "喂食确认",
+      "scope": "一只宠物",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "18:30"
+        ],
+        "week": []
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "能列一个对象的时段，缺可引用的多个宠物及餐次级去重和实际执行人；仅改对象标签不会把历史隔离。"
+  },
+  "LS-249": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "猫粮库存不足",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "最近盘点",
+            "kind": "number",
+            "compare": "lte",
+            "value": "0.5",
+            "unit": "kg",
+            "fresh": "3"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "低库存、过期读数和去重可用同一条件预演；工具还不能表达下单、实际收货、盘点和消耗等有不同写入含义的库存动作。"
+  },
+  "LS-299": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "汽车保养检查",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "all",
+        "conditions": [
+          {
+            "source": "累计里程",
+            "kind": "number",
+            "compare": "gte",
+            "value": "28500",
+            "unit": "km",
+            "fresh": ""
+          },
+          {
+            "source": "上次保养",
+            "kind": "age",
+            "compare": "gte",
+            "value": "180",
+            "unit": "",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "任一／同时条件均可推演，缺「相对上次保养里程」和结案后基准重置；不能把手填的绝对里程阈值和天数冒充完整规则。"
+  },
+  "LS-313": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "信用卡还款",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "monthly",
+        "starts": "2027-02-01",
+        "ends": "2027-03-31",
+        "slots": [
+          "20:00"
+        ],
+        "week": [],
+        "monthDay": "31",
+        "shortMonth": "skip"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "短月处理可预演，但月度提醒不等于账期。缺账单日与还款日的归属、按期金额及部分付款，不能标成已做完信用卡。"
+  },
+  "LS-342": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "试用结束",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "试用截止",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "一个截止支持多次提示，取消截止和转付费却是两个各自存在的节点，不一定相隔固定天数。通用工具缺多锚点简编。"
+  },
+  "LS-354": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "护照到期",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "护照到期",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "30",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "通用时间可配多阶段预警；证件接续需要新旧对象及去重关系，不能只改旧证截止日。已有专用 LC08 不等于编辑器支持。"
+  },
+  "LS-383": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "物品存放位置核实",
+      "scope": "书房/柜子/盒子",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": ""
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "对象字段是文字标签，不能引用空间树或移动容器后沿用同一物品身份。改文字不会自动迁移引用。"
+  },
+  "scratch": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "磨豆机用满 200 次或保养超过 180 天",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "磨豆机累计使用",
+            "kind": "number",
+            "compare": "gte",
+            "value": "200",
+            "unit": "次",
+            "fresh": ""
+          },
+          {
+            "source": "上次实际保养",
+            "kind": "age",
+            "compare": "gte",
+            "value": "180",
+            "unit": "",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": [
+        {
+          "title": "保养备注",
+          "kind": "text",
+          "unit": "",
+          "choices": ""
+        }
+      ]
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "2026-12-06T10:00",
+          "value": "201"
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": true
+    },
+    "evidence": "从空白组合累计次数与间隔条件，缺数据不当零、已有待处理不再开；可加结果备注。不在 Excel 471 条内。"
+  },
+  "LS-012": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "睡前放下手机",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "weeklySplit",
+        "starts": "2026-12-11",
+        "ends": "2026-12-13",
+        "daySlots": [
+          [
+            "22:35"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [
+            "23:00"
+          ],
+          [
+            "23:40"
+          ]
+        ],
+        "overrides": [
+          {
+            "date": "2026-12-12",
+            "mode": "skip",
+            "slots": []
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "周五、六、日分别设屏幕收尾时段；临时跳过周六，不影响周五和周日。提醒不尝试控制手机。"
+  },
+  "LS-006": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "准备便当",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "weeklySplit",
+        "starts": "2026-12-07",
+        "ends": "2026-12-14",
+        "daySlots": [
+          [],
+          [
+            "18:50"
+          ],
+          [],
+          [
+            "21:15"
+          ],
+          [],
+          [],
+          []
+        ],
+        "overrides": [
+          {
+            "date": "2026-12-13",
+            "mode": "replace",
+            "slots": [
+              "17:00"
+            ]
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "按实际备餐日配周一早档、周三晚档；这周日临时加做，下周不自动重复；有截止日。"
+  },
+  "LS-003": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "晚餐提醒",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "18:40"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 18:40 与对应处理动作；示例下一次为 2026-12-07 18:40，不补今天已过去的时段。"
+  },
+  "LS-005": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "准备明天早餐",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "21:05"
+        ],
+        "week": []
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 21:05 与对应处理动作；示例下一次为 2026-12-07 21:05，不补今天已过去的时段。"
+  },
+  "LS-007": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "补充水壶",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "13:10"
+        ],
+        "week": []
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 13:10 与对应处理动作；示例下一次为 2026-12-07 13:10，不补今天已过去的时段。"
+  },
+  "LS-010": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "起床提醒",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "07:35"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 07:35 与对应处理动作；示例下一次为 2026-12-08 07:35，不补今天已过去的时段。"
+  },
+  "LS-011": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "午休结束",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "13:25"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 13:25 与对应处理动作；示例下一次为 2026-12-07 13:25，不补今天已过去的时段。"
+  },
+  "LS-014": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "晨间出门准备",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "08:10"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "复用每日结构，自己填写 08:10 与对应处理动作；示例下一次为 2026-12-08 08:10，不补今天已过去的时段。"
+  },
+  "LS-043": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "眼镜验光预约",
+      "scope": "验光预约",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "用户确认的验光日期",
+        "anchorAt": "2026-12-18T14:30",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的用户确认的验光日期（2026-12-18 14:30）；提前2天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-044": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "疫苗预约核实",
+      "scope": "待核实的预约",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "已安排的核实日期",
+        "anchorAt": "2026-12-19T09:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的已安排的核实日期（2026-12-19 09:00）；提前3、1天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-088": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "续签合同",
+      "scope": "工作室租赁",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "确认的续签截止",
+        "anchorAt": "2027-01-20T18:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "10",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的确认的续签截止（2027-01-20 18:00）；提前10、2天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-089": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "提交报销",
+      "scope": "项目出差",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "本期报销截止",
+        "anchorAt": "2026-12-28T17:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "4",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的本期报销截止（2026-12-28 17:00）；提前4、1天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-090": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "提交申请材料",
+      "scope": "课程报名",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "申请材料截止",
+        "anchorAt": "2026-12-30T20:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的申请材料截止（2026-12-30 20:00）；提前7、2天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-092": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "回复重要邮件",
+      "scope": "合作邀约",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "约定回复期限",
+        "anchorAt": "2026-12-16T16:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的约定回复期限（2026-12-16 16:00）；提前3天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-093": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "提交作品",
+      "scope": "作品征集",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "作品提交截止",
+        "anchorAt": "2027-01-08T22:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "5",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的作品提交截止（2027-01-08 22:00）；提前5、2天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-094": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "缴交资料",
+      "scope": "工作室 L 资料",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "缴交资料期限",
+        "anchorAt": "2026-12-22T18:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "2",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "1",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的缴交资料期限（2026-12-22 18:00）；提前2、1天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-286": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "物业合同到期",
+      "scope": "工作室物业",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "合同有效期",
+        "anchorAt": "2027-02-15T18:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "30",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的合同有效期（2027-02-15 18:00）；提前30、7天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-288": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "家电延保到期",
+      "scope": "客厅设备 A",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "延保有效期",
+        "anchorAt": "2027-03-05T09:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "21",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "5",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的延保有效期（2027-03-05 09:00）；提前21、5天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-289": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "网络合约到期",
+      "scope": "家庭网络",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "当前网络合约到期",
+        "anchorAt": "2027-01-31T19:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "20",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的当前网络合约到期（2027-01-31 19:00）；提前20、3天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-290": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "房屋保险到期",
+      "scope": "住所 A",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "当前保单到期",
+        "anchorAt": "2027-02-22T16:50",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "28",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "7",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的当前保单到期（2027-02-22 16:50）；提前28、7天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-437": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "保险续期",
+      "scope": "车辆 A",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "本期保单到期",
+        "anchorAt": "2027-01-25T09:25",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "18",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的本期保单到期（2027-01-25 09:25）；提前18、3天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-440": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "年检期限",
+      "scope": "车辆 B",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "本次核实的年检期限",
+        "anchorAt": "2027-03-12T14:00",
+        "basis": "deadline",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "30",
+            "unit": "days"
+          },
+          {
+            "side": "before",
+            "amount": "10",
+            "unit": "days"
+          }
+        ]
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "规则保存已知的本次核实的年检期限（2027-03-12 14:00）；提前30、10天。临时试算改期后二者同步挪动，清掉试算回到保存值；不执行实际业务。"
+  },
+  "LS-442": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "兽医预约",
+      "scope": "宠物 A",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-16T14:40"
+      },
+      "actions": [
+        "complete",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "一条用户已确认预约的单次提醒，保留宠物标签，不替用户预约。"
+  },
+  "LS-436": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "换床单",
+      "scope": "次卧床单",
+      "kind": "after",
+      "trigger": {
+        "days": "12",
+        "firstAt": "2026-12-09T08:20"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-05T16:00",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "次卧床单按确认完成后的 12 天滚动；缺记录时可显式预约第一次。模拟补录后只按真实完成时点推算，下一次 2026-12-17 16:00；不自动备份或养护。"
+  },
+  "LS-444": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "资料备份",
+      "scope": "项目归档盘",
+      "kind": "after",
+      "trigger": {
+        "days": "7",
+        "firstAt": "2026-12-09T08:20"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-06T21:45",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "项目归档盘按确认完成后的 7 天滚动；缺记录时可显式预约第一次。模拟补录后只按真实完成时点推算，下一次 2026-12-13 21:45；不自动备份或养护。"
+  },
+  "LS-465": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "素材整理",
+      "scope": "片段素材盘",
+      "kind": "after",
+      "trigger": {
+        "days": "9",
+        "firstAt": "2026-12-09T08:20"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-07T07:20",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "片段素材盘按确认完成后的 9 天滚动；缺记录时可显式预约第一次。模拟补录后只按真实完成时点推算，下一次 2026-12-16 07:20；不自动备份或养护。"
+  },
+  "LS-466": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "项目备份",
+      "scope": "独立项目 A",
+      "kind": "after",
+      "trigger": {
+        "days": "5",
+        "firstAt": "2026-12-09T08:20"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-07T09:00",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "独立项目 A按确认完成后的 5 天滚动；缺记录时可显式预约第一次。模拟补录后只按真实完成时点推算，下一次 2026-12-12 09:00；不自动备份或养护。"
+  },
+  "LS-469": {
+    "result": "verified",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "养护记录",
+      "scope": "窗台草本",
+      "kind": "after",
+      "trigger": {
+        "days": "10",
+        "firstAt": "2026-12-09T08:20"
+      },
+      "actions": [
+        "complete",
+        "snooze",
+        "skip"
+      ],
+      "fields": []
+    },
+    "rehearsal": {
+      "completed": "2026-12-05T07:50",
+      "anchor": "",
+      "observed": [
+        {
+          "at": "",
+          "value": ""
+        },
+        {
+          "at": "",
+          "value": ""
+        }
+      ],
+      "open": false
+    },
+    "evidence": "窗台草本按确认完成后的 10 天滚动；缺记录时可显式预约第一次。模拟补录后只按真实完成时点推算，下一次 2026-12-15 07:50；不自动备份或养护。"
+  },
+  "LS-081": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "夜班结束后休息",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "夜班结束",
+        "anchorAt": "2026-12-07T08:00",
+        "basis": "actual",
+        "offsets": [
+          {
+            "side": "after",
+            "amount": "3",
+            "unit": "hours"
+          },
+          {
+            "side": "after",
+            "amount": "5",
+            "unit": "hours"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "手填一个结束时间可推演一次，无法跟随后续跨日夜班的实际下班事件。"
+  },
+  "LS-109": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "会议前准备资料",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "会议开始",
+        "anchorAt": "2026-12-18T16:00",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "hours"
+          },
+          {
+            "side": "before",
+            "amount": "5",
+            "unit": "hours"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "同一会议可多次提醒，但资料准备项要各自确认；多提醒属于同一发生项，不是清单。"
+  },
+  "LS-118": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "出差准备",
+      "scope": "",
+      "kind": "relative",
+      "trigger": {
+        "anchor": "出差出发",
+        "anchorAt": "2026-12-18T16:00",
+        "basis": "planned",
+        "offsets": [
+          {
+            "side": "before",
+            "amount": "3",
+            "unit": "hours"
+          },
+          {
+            "side": "before",
+            "amount": "5",
+            "unit": "hours"
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "可以改出发日并平移偏移，但多个准备项不能单独改期或完成。不能靠多个提醒模拟检查清单。"
+  },
+  "LS-136": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "阅读一本书",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "当前页码",
+            "kind": "number",
+            "compare": "gte",
+            "value": "120",
+            "unit": "页",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "页数阈值可以试算，但缺当前页／总页的关联、每次阅读、已读完和重新阅读的状态。"
+  },
+  "LS-160": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "清洗枕芯",
+      "scope": "",
+      "kind": "after",
+      "trigger": {
+        "days": "14",
+        "firstAt": ""
+      },
+      "actions": [
+        "complete"
+      ],
+      "fields": []
+    },
+    "evidence": "循环与补录日期可推演，但此条的计时要能保存一次实际投入，目前只有完成时刻。"
+  },
+  "LS-334": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "未来30天财务义务汇总",
+      "scope": "",
+      "kind": "condition",
+      "trigger": {
+        "combine": "any",
+        "conditions": [
+          {
+            "source": "未来待付金额",
+            "kind": "number",
+            "compare": "gte",
+            "value": "120",
+            "unit": "元",
+            "fresh": ""
+          }
+        ]
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "可以比较两个单独读数，不能选择未来一段时间的财务对象集合、分币种汇总并保留未知金额。"
+  },
+  "LS-352": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "检查自动续费服务",
+      "scope": "",
+      "kind": "period",
+      "trigger": {
+        "cadence": "daily",
+        "starts": "",
+        "ends": "",
+        "slots": [
+          "20:00"
+        ],
+        "week": []
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "周期只会安排一次提醒，未能选择订阅集合，也不能逐一核实保留或取消。"
+  },
+  "LS-370": {
+    "result": "gap",
+    "rule": {
+      "schema": 1,
+      "channel": "chat",
+      "name": "更换主力电脑",
+      "scope": "",
+      "kind": "once",
+      "trigger": {
+        "at": "2026-12-08T15:30"
+      },
+      "actions": [
+        "ack",
+        "snooze"
+      ],
+      "fields": []
+    },
+    "evidence": "可以安排换电脑的日期，但选不出旧新对象，无法对配置继承与历史隔离逐项确认。"
+  }
+}

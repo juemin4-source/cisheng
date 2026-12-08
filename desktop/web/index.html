@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#faf5ed">
+  <title>此生 · 手帐</title>
+  <link rel="icon" href="/media/avatars_life_lily.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mailbox.css">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/want-do.css">
+  <link rel="stylesheet" href="/future.css">
+  <link rel="stylesheet" href="/history.css">
+  <link rel="stylesheet" href="/scenes.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到工作区</a>
+  <main class="login-screen" id="login-screen" hidden>
+    <section class="login-card" aria-labelledby="login-title">
+      <img src="/media/brand_this_life_logo.png" alt="此生 · THIS LIFE" width="127" height="61">
+      <span class="life-v02-only life-wordmark">此生<small>THIS LIFE</small></span>
+      <h1 id="login-title">打开你的手帐</h1>
+      <p id="login-instructions">在电脑上的《此生》点「连接手机」，再用手机相机扫二维码。</p>
+      <p id="login-status" role="status"></p>
+      <label id="pair-device-field" hidden>设备名称（选填） <input id="pair-device-label" maxlength="40" placeholder="例如：手机"></label>
+      <button class="primary" id="pair-retry" type="button" hidden>重试连接</button>
+    </section>
+  </main>
+  <div class="shell" id="shell">
+    <aside class="sidebar" aria-label="手帐导航">
+      <div class="brand">
+        <img src="/media/brand_this_life_logo.png" alt="此生 · THIS LIFE" width="127" height="61">
+        <span class="life-v02-only life-wordmark">此生<small>THIS LIFE</small></span>
+        <span class="edition" id="edition">网页版</span>
+      </div>
+      <p class="eyebrow sidebar-label">我的手帐</p>
+      <nav id="navigation" aria-label="手帐页面">
+        <button type="button" data-page="home" aria-current="page"><span class="nav-art"><img src="/media/navigation_chat.png" alt=""><svg class="life-v02-only icon life-reference-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l1.4-3.3A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h8"/></svg></span><span>聊天</span></button>
+        <button type="button" data-page="drawers"><span class="nav-art"><svg class="want-nav-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m1 1h11l-2.8 3L18 11H7"/><path d="M3 21h7"/></svg><svg class="life-v02-only icon life-reference-nav" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M10 8h4M10 16h4"/></svg></span><span>想做</span></button>
+        <button type="button" data-page="remaining"><span class="nav-art"><img src="/media/navigation_remaining.png" alt=""><svg class="life-v02-only icon life-reference-nav" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l4 2"/></svg></span><span>未来</span></button>
+      </nav>
+      <button id="now-strip" class="now-strip" type="button" aria-label="打开此刻计时"><img src="/media/icons_now_headphones.png" alt=""><svg class="life-v02-only life-now-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 20h12M7 4c0 4 1 5 5 8-4 3-5 4-5 8m10-16c0 4-1 5-5 8 4 3 5 4 5 8"/></svg><span id="now-caption">此刻 · 今日自然剩余</span><strong id="now-time" aria-hidden="true">00:00:00</strong><span class="now-arrow" aria-hidden="true">▸</span></button>
+      <div class="sidebar-footer">
+        <button type="button" hidden id="life-settings-side"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>设置</span></button>
+        <div class="theme-switcher" role="group" aria-label="界面风格">
+          <button type="button" data-theme-pick="pixel" aria-pressed="true">像素</button>
+          <button type="button" data-theme-pick="editorial" aria-pressed="false">刊物</button>
+          <button type="button" data-theme-pick="swiss" aria-pressed="false">精密</button>
+          <button type="button" data-theme-pick="night" aria-pressed="false">夜读</button>
+          <button type="button" data-theme-pick="bento" aria-pressed="false">波普</button>
+        </div>
+        <div class="connection" id="connection" role="status">正在连接本机</div>
+        <button class="text-button" id="phone-outbox-open" type="button" hidden>未同步消息</button>
+        <p id="mode-caption">本机试用手帐</p>
+        <button class="text-button" id="connect-phone" type="button" hidden>连接手机</button>
+        <button class="text-button" id="scene-maintain" type="button" hidden>本人维护 · 内部项目</button>
+        <button class="text-button" id="devices-shortcut" type="button" hidden>管理设备</button>
+        <button class="text-button" id="logout" type="button" hidden>退出登录</button>
+      </div>
+    </aside>
+    <main id="workspace" class="workspace" tabindex="-1">
+      <header class="hero" id="hero" aria-labelledby="heading">
+        <div class="hero-copy">
+          <p class="eyebrow" id="chapter" hidden>THIS LIFE</p>
+          <h1 id="heading" class="sr-only">此生</h1>
+          <img id="home-brand" class="home-brand" src="/media/brand_this_life_logo.png" alt="" width="138" height="65">
+        </div>
+        <img id="hero-art" class="hero-art" src="/media/decor_chat_header_desktop.png" alt="">
+        <div class="hero-actions" id="page-actions">
+          <button type="button" class="icon-button" id="utility-back" aria-label="返回" title="返回" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+          <button type="button" class="icon-button" id="header-search" aria-label="搜索" title="搜索（Ctrl+K）" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
+          <button type="button" class="icon-button" id="open-history" aria-label="历史回顾" title="历史回顾"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></button>
+          <button type="button" class="icon-button" id="open-inbox" aria-label="来信" title="来信"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span id="mail-badge" class="mail-badge" hidden>1</span></button>
+        <button type="button" hidden class="icon-button" id="life-settings-entry" aria-label="设置" title="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+          <button type="button" class="icon-button mutation" id="header-add" aria-label="新建空间" title="新建空间" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg><span class="life-v02-only" aria-hidden="true">···</span></button>
+        </div>
+      </header>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="notice" id="send-recovery" hidden><span id="send-recovery-status" role="status"></span>
+        <button class="text-button" id="send-retry" type="button" disabled>重试同一条</button>
+        <button class="text-button" id="send-abandon" type="button" disabled>不再重试</button>
+      </div>
+      <section id="home" class="home-pane" aria-label="聊天首页">
+        <button class="text-button" id="scene-open" type="button" hidden>生活场景 · 配置与历史</button>
+        <div id="home-chat-tools" class="home-chat-tools" role="group" aria-label="聊天首页工具">
+          <span class="life-v02-only life-chat-crumb"><span>此生　›　</span>聊天</span>
+          <button id="chat-home-clock" class="life-v02-only icon-button" type="button" aria-label="打开此刻计时" title="打开此刻计时"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></button>
+          <button id="home-search" class="home-search" type="button" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>搜索</span></button>
+        </div>
+        <div class="life-v02-only life-chat-heading">
+          <div><h1>我的生活</h1><p>每一件小事，都可以在这里留下。</p></div>
+          <time id="life-chat-date" hidden><span></span><small></small></time>
+        </div>
+        <section class="life-v02-only life-chat-letter" aria-labelledby="life-chat-prompt">
+          <div class="life-chat-letter-copy">
+            <div class="eyebrow">DAILY LETTER<span id="life-letter-date"></span></div>
+            <h2 id="life-chat-prompt">今天过得<br>怎么样？</h2>
+            <p>写一句话，也是一封给自己的信。</p>
+            <button type="button" class="primary" id="life-open-daily" disabled>每日信箱 <svg class="life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+          </div>
+        </section>
+        <div class="life-v02-only life-space-heading">
+          <h2 id="life-spaces">我的空间</h2>
+          <button id="life-create-chat" class="mutation" type="button" disabled><svg class="life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建</button>
+        </div>
+        <section class="panel pixel-panel room-panel" aria-labelledby="rooms-heading">
+          <div class="panel-head"><h2 id="rooms-heading">聊天 · 我的空间</h2></div>
+          <ul class="record-list" id="room-list"></ul>
+          <p class="panel-copy" id="rooms-loading">正在打开手帐…</p>
+        </section>
+        <div class="desk-stickers" aria-hidden="true">
+          <img src="/media/decor_books_and_strawberry.png" alt="">
+          <img src="/media/decor_sleeping_orange_cat.png" alt="">
+        </div>
+      </section>
+      <section id="chat" class="panel chat-panel" aria-label="聊天记录" hidden>
+        <div class="panel-head">
+          <button id="back-to-chats" type="button" class="back-button" aria-label="返回聊天列表"><span class="legacy-chat-symbol" aria-hidden="true">‹</span><svg class="life-v02-only life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span class="life-v02-only life-thread-back">聊天</span></button>
+          <img id="room-avatar" class="avatar" src="/media/avatars_life_lily.png" alt="" width="36" height="36">
+          <h2 id="room-title">生活</h2>
+          <p class="life-v02-only life-thread-caption">写下你想留下的事情。</p>
+          <span class="head-note" id="chat-count"></span>
+          <button id="chat-search-return" class="chat-button" type="button" hidden>返回搜索</button>
+          <button id="chat-history-button" class="icon-button" aria-label="历史回顾" title="历史回顾" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></button>
+          <button id="chat-thread-clock" class="life-v02-only icon-button" type="button" aria-label="打开此刻计时" title="打开此刻计时"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></button>
+          <button id="chat-settings-button" class="chat-round" aria-label="聊天设置" type="button" hidden>···</button>
+        </div>
+        <div id="files-strip" class="chat-files-strip" hidden><span>同一本手帐 · 文件互传</span><button id="chat-files-manage" class="chat-button" type="button">文件管理</button></div>
+        <div id="chat-timer" class="chat-files-strip chat-timer" hidden>
+          <span id="chat-timer-status" role="status"></span>
+          <strong id="chat-timer-time" role="timer">00:00:00</strong>
+          <button id="chat-timer-toggle" class="chat-button mutation" type="button">暂停</button>
+          <button id="chat-timer-finish" class="chat-button mutation" type="button">收工</button>
+        </div>
+        <div class="transcript" id="transcript" tabindex="0" role="region" aria-label="生活记录">
+          <div class="empty" id="chat-empty"><img src="/media/decor_sleeping_white_cat.png" alt=""><h3>还没有记录</h3><p>今天发生了什么？写一句就好。</p></div>
+          <img id="chat-backdrop" class="chat-backdrop" alt="" hidden>
+          <ol id="messages" aria-label="记录列表"></ol>
+        </div>
+        <form id="composer" class="composer">
+          <label id="chat-label" for="message" class="sr-only">写给生活</label>
+          <div id="quick-chat-feedback" class="chat-feedback" role="status" hidden></div>
+          <div id="chat-reply-state" class="chat-reply-state" hidden></div>
+          <div id="chat-shortcuts" class="chat-shortcuts" hidden></div>
+          <textarea id="message" rows="2" maxlength="4000" placeholder="写给生活…" required></textarea>
+          <div id="chat-mail-tools" class="mail-chat-actions" hidden>
+            <label class="mail-upload">＋ 照片<input class="sr-only" id="chat-photo-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <button class="mail-button mutation" id="chat-count-add" type="button" hidden></button>
+          </div>
+          <div class="composer-foot"><div id="chat-composer-tools" class="chat-actions" hidden><button id="chat-voice" class="chat-round" type="button" aria-label="语音">◖</button><button id="chat-tool-button" class="chat-round" type="button" aria-label="打开聊天工具"><span class="legacy-chat-symbol" aria-hidden="true">＋</span><svg class="life-v02-only life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><span class="key-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 发送</span><button class="primary" id="send" type="submit" disabled>发送 <span aria-hidden="true">↗</span></button></div>
+        </form>
+      </section>
+      <section id="mailbox" class="panel pixel-panel mailbox-panel" aria-labelledby="mailbox-title" hidden>
+        <header class="panel-head mailbox-heading">
+          <button id="mailbox-back" class="back-button" type="button" aria-label="返回聊天"><span class="legacy-chat-symbol" aria-hidden="true">‹</span><svg class="life-v02-only life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span class="life-v02-only" id="mailbox-parent" aria-hidden="true">聊天</span></button>
+          <h2 id="mailbox-title" tabindex="-1">信箱</h2>
+          <p id="mailbox-subtitle" class="life-v02-only" hidden></p>
+        </header>
+        <p id="mailbox-status" role="status" hidden></p>
+        <div id="mailbox-body"></div>
+      </section>
+      <section id="daily" class="panel pixel-panel diary-panel" aria-labelledby="daily-title" hidden>
+        <div class="panel-head diary-head"><button id="back-from-daily" type="button" class="back-button" aria-label="返回聊天列表">‹</button><h2 id="daily-title">每日信箱</h2></div>
+        <div class="diary-inner">
+          <button id="diary-today" class="diary-invitation" type="button">
+            <span class="invitation-copy"><span class="eyebrow">今天的信</span><time id="diary-today-date"></time><strong>今天过得怎么样？</strong><small id="diary-today-action">打开信纸 <span aria-hidden="true">›</span></small></span>
+            <img src="/mail/closed_lily.png" alt="" loading="lazy" width="163" height="114">
+          </button>
+          <div class="diary-shelf">
+            <div class="diary-shelf-heading"><h3>以前的日记</h3><span id="diary-history-count"></span></div>
+            <p id="diary-history-empty" class="diary-empty"><img src="/mail/letter_stack.png" alt="" loading="lazy" width="189" height="133">写过的日记会留在这里。不用补齐每一天。</p>
+            <ul id="diary-history" class="record-list"></ul>
+            <form id="diary-date-form" class="diary-date-form">
+              <label for="diary-date">按日期补写或回看</label>
+              <div><input id="diary-date" type="date" required><button class="text-button" type="submit">打开</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="diary" class="panel pixel-panel diary-panel" aria-labelledby="diary-title" hidden>
+        <div class="panel-head diary-head"><button id="back-to-daily" type="button" class="back-button" aria-label="返回每日信箱">‹</button><h2 id="diary-title">日记信纸</h2></div>
+        <form id="diary-form" class="diary-inner diary-editor">
+          <div class="diary-paper">
+            <div class="diary-paper-heading"><div><p class="eyebrow">写给这一天</p><h3><time id="diary-day"></time></h3></div><img src="/mail/open_leaf.png" alt="" loading="lazy" width="157" height="164"></div>
+            <label for="diary-text" class="sr-only">日记正文</label><textarea id="diary-text" rows="7" maxlength="4000" placeholder="写下一件想留下的事。"></textarea>
+          </div>
+          <div class="diary-actions"><p id="diary-status" role="status"></p><button class="primary" id="save-diary" type="submit" disabled>保存日记</button></div>
+          <p id="diary-error" class="diary-error" role="alert" hidden></p>
+          <div id="diary-conflict" class="diary-conflict" hidden>
+            <p>这页在另一端有改动。你的草稿没有被覆盖。</p>
+            <details><summary>查看已保存的正文</summary><p id="diary-other-text"></p></details>
+            <div><button id="diary-use-saved" type="button" class="text-button">放弃草稿</button><button id="diary-overwrite" type="button" class="primary">用我的草稿覆盖</button></div>
+          </div>
+        </form>
+      </section>
+      <section id="search" class="panel result-panel" aria-label="搜索记录" hidden>
+        <form id="search-form" class="search-form">
+          <label for="query" class="sr-only">搜索关键词</label>
+          <input id="query" type="search" maxlength="200" placeholder="输入一句话里的关键词…" required>
+          <button class="primary" type="submit">搜索</button>
+        </form>
+        <p class="result-caption" id="search-caption" role="status">搜索各个空间里的文字记录，不包含日记。</p>
+        <ol class="entry-list" id="matches"></ol>
+      </section>
+      <section id="drawers" class="page-stack" aria-label="想做" hidden>
+        <div id="want-do" hidden></div>
+        <div id="legacy-drawers" class="page-stack">
+        <section class="panel pixel-panel" aria-labelledby="budget-title"><div class="panel-head"><h2 id="budget-title">时间余额 · 本周</h2></div>
+          <div class="metric-split"><img class="tile-art" src="/media/icons_budget_clock.png" alt=""><div><small>规划留白</small><strong id="week-left">—</strong></div><div><small>已确认投入</small><strong id="week-invested">—</strong></div></div>
+          <p id="week-budget-caption" class="panel-copy">周预算还没设置。</p>
+        </section>
+        <section class="panel pixel-panel" aria-labelledby="drawers-title"><div class="panel-head"><h2 id="drawers-title">我的抽屉</h2></div>
+          <ul class="record-list" id="drawer-list"></ul>
+        </section>
+        </div>
+      </section>
+      <section id="drawer" class="panel pixel-panel" aria-labelledby="drawer-title" hidden>
+        <div class="panel-head"><button id="back-to-drawers" type="button" class="back-button" aria-label="返回抽屉总览">‹</button><h2 id="drawer-title">抽屉</h2><button class="text-button head-note mutation" id="new-task" type="button">＋ 新建事项</button></div>
+        <p class="panel-copy" id="tasks-empty">这里还没有事项。想做什么，可以先记下来。</p>
+        <ul class="record-list" id="tasks"></ul>
+      </section>
+      <section id="remaining" class="page-stack" aria-label="关于未来" hidden>
+        <div id="future-module" hidden></div>
+        <div id="future-legacy">
+        <section class="panel pixel-panel future-intro" aria-labelledby="about-future"><div class="panel-head"><h2 id="about-future">关于未来</h2></div>
+          <div class="future-copy"><p class="soft-label">关于尚未发生的生活</p><h3 id="future-heading">以后，还想做些什么？</h3>
+            <p id="future-caption" class="subtle">记下此刻的设想。它不是预测，也不是任务。</p>
+            <button type="button" id="answer-future" class="primary mutation">认识未来</button>
+            <button type="button" id="show-answers" class="subtle-button">历次回答</button>
+            <img class="future-cat" src="/media/decor_sleeping_white_cat.png" alt="">
+          </div>
+        </section>
+        <div id="future-cards" class="future-cards"></div>
+        </div>
+      </section>
+      <section id="past-observation" class="page-stack" aria-label="曾经 · 生活观察" hidden></section>
+      <section id="chat-observation" class="page-stack" aria-label="聊天 · 记录工具" hidden></section>
+      <section id="answers" class="panel pixel-panel" aria-labelledby="answers-title" hidden>
+        <div class="panel-head"><button id="back-to-future" type="button" class="back-button" aria-label="返回未来">‹</button><h2 id="answers-title">历次回答</h2></div>
+        <p id="answers-empty" class="panel-copy">还没有保存过的回答。</p><ol id="answer-list" class="entry-list"></ol>
+      </section>
+      <button id="history-source-return" class="subtle-button" type="button" hidden>‹ 返回历史回顾</button>
+      <section id="past" class="page-stack" aria-label="历史回顾" hidden>
+        <div id="history-workbench" class="history-workbench"></div>
+      </section>
+      <section id="inbox" class="panel pixel-panel" aria-label="收件箱" hidden>
+        <div class="panel-head"><h2>收件箱</h2></div>
+        <button type="button" id="welcome-letter" class="record-row mutation"><img class="tile-art" src="/media/avatars_daily_mail.png" alt=""><span class="life-v02-only life-avatar tile-art" data-life-ambient="mineral" data-life-icon="mail" aria-hidden="true"><svg class="life-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span class="record-body"><strong>欢迎来到此生</strong><small id="welcome-state">来自此生</small></span><span aria-hidden="true" class="chevron">›</span></button>
+        <p class="panel-copy">网页版目前只收录欢迎信；主动来信和归档尚未接入。</p>
+      </section>
+      <section id="letter" class="panel pixel-panel" aria-label="来信正文" hidden>
+        <div class="panel-head"><button id="back-to-inbox" type="button" class="back-button" aria-label="返回收件箱">‹</button><h2>欢迎来到此生</h2></div>
+        <div class="letter-paper"><p>这里没有需要追赶的进度。</p><p>你可以先去「生活」写下一句话，把想做的事放进「抽屉」，或者只为此刻计一段时间。收工时，给下次的自己留个断点。</p><p>愿这里成为你自己的空间。</p><p>—— 此生</p></div>
+      </section>
+    </main>
+
+    <aside class="right-rail" id="clock" tabindex="-1" aria-labelledby="clock-title">
+      <section class="clock-card">
+        <img class="clock-art" src="/media/icons_now_headphones.png" alt="">
+        <svg class="life-v02-only clockart" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hg-life-clock" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="var(--hg1,#88d9c6)"/><stop offset=".48" stop-color="var(--hg2,#d5ef91)"/><stop offset="1" stop-color="var(--hg3,#a5ce95)"/></linearGradient><radialGradient id="shine-life-clock"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="art-base"><path d="M67 9Q43 9 43 35v28q0 22 25 29 19 5 19 12t-19 12q-25 7-25 29v22q0 24 24 24h66q24 0 24-24v-22q0-22-25-29-19-5-19-12t19-12q25-7 25-29V35q0-26-24-26Z" fill="url(#hg-life-clock)"/><ellipse cx="104" cy="45" rx="48" ry="34" fill="url(#shine-life-clock)" opacity=".6"/><ellipse cx="104" cy="157" rx="48" ry="36" fill="url(#shine-life-clock)" opacity=".85"/><path d="M72 104h56" stroke="var(--hg-stroke,#354333)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/></g><g class="art-alt art-organic"><path d="M67 9 C50 9 42 18 42 35 L42 58 C42 76 51 83 70 88 C82 91 88 95 88 101 C88 107 81 112 70 116 C51 123 42 132 42 151 L42 166 C42 183 51 191 68 191 L132 191 C149 191 158 183 158 166 L158 151 C158 132 149 123 130 116 C119 112 112 107 112 101 C112 95 118 91 130 88 C149 83 158 76 158 58 L158 35 C158 18 150 9 133 9 Z" fill="url(#hg-life-clock)"/><ellipse cx="97" cy="47" rx="43" ry="29" fill="url(#shine-life-clock)"/><ellipse cx="103" cy="157" rx="43" ry="30" fill="url(#shine-life-clock)"/><path d="M73 100H127" stroke="var(--hg-stroke,#354333)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/></g><g class="art-alt art-editorial"><circle cx="100" cy="100" r="83" fill="none" stroke="var(--hg-stroke,#354333)" stroke-opacity=".32"/><circle cx="100" cy="100" r="75" fill="url(#hg-life-clock)" opacity=".65"/><path d="M100 25A75 75 0 0 1 172 122L100 100Z" fill="#ffffffa0"/><circle cx="100" cy="100" r="57" fill="none" stroke="#fff" stroke-width="1"/><path d="M100 100 100 36M100 100 141 117" stroke="var(--hg-stroke,#354333)" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="100" r="4" fill="var(--hg-stroke,#354333)"/></g><g class="motion-sand" fill="var(--hg-stroke,#354333)"><circle cx="99" cy="100" r="1.35"/><circle cx="101" cy="100" r="1.35"/><circle cx="99" cy="100" r="1.35"/></g></svg>
+        <button id="back-from-clock" type="button" class="back-button" aria-label="离开此刻">‹</button>
+        <p class="eyebrow">投入计时</p>
+        <h2 id="clock-title">此刻</h2>
+        <p id="clock-time" class="clock-time" role="timer" aria-label="已投入时间">00:00:00</p>
+        <p id="clock-status" class="clock-status">尚未开始</p>
+        <div class="clock-actions">
+          <button id="clock-config" class="chat-button" type="button" hidden>配置正计时或倒计时</button>
+          <button id="clock-source" class="chat-button" type="button" hidden>定位来源聊天</button>
+          <button id="clock-toggle" class="primary" type="button" disabled>开始计时</button>
+        </div>
+        <form id="finish-form" class="finish" hidden>
+          <label for="bookmark">收工备注 <small>选填</small></label>
+          <textarea id="bookmark" rows="2" maxlength="600" placeholder="下次从哪里继续？"></textarea>
+          <button id="finish" type="submit">收工并留下时迹</button>
+        </form>
+      </section>
+      <section class="latest-card" aria-label="最近一次时迹">
+        <div class="latest-head"><h2>最近时迹</h2><button class="text-button" id="show-past" type="button">查看全部 <span aria-hidden="true">↗</span></button></div>
+        <p id="latest">还没有时迹。</p>
+      </section>
+    </aside>
+  </div>
+  <template id="life-envelope-template"><svg class="life-v02-only heroart life-reference-envelope" viewBox="0 0 280 240" aria-hidden="true"><defs><linearGradient id="life-mail-env" x2=".8" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="var(--env-end,#e4ebd7)"/></linearGradient><linearGradient id="life-mail-flap" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="var(--env-flap,#dce6d1)"/></linearGradient><linearGradient id="life-mail-card" x2=".5" y2="1"><stop stop-color="var(--env-card1,#fff6e7)"/><stop offset="1" stop-color="var(--env-card2,#f5cfb3)"/></linearGradient></defs><g class="art-base"><g transform="translate(30 25) rotate(-9 115 95)"><rect x="39" y="0" width="150" height="154" rx="17" fill="url(#life-mail-card)"/><path d="M59 27h85m-85 13h56" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="153" cy="40" r="18" fill="#fff8"/><path d="M146 40h14m-7-7v14" stroke="var(--env-detail,#9eac85)" stroke-width="1.6"/><rect x="13" y="67" width="208" height="137" rx="22" fill="url(#life-mail-env)" stroke="#fff" stroke-width="1.5"/><path d="M15 188 99 122q18-13 36 0l84 66" fill="var(--env-face,#f9fbf1)" stroke="var(--env-line,#d4dfc8)"/><path d="m17 79 88 70q12 9 24 0l88-70" fill="url(#life-mail-flap)" stroke="#fff" stroke-width="1.5"/><circle cx="117" cy="146" r="17" fill="var(--env-seal,#c1d9a1)" stroke="var(--env-seal-line,#f5fae8)" stroke-width="2"/><path d="M110 148q1-12 14-11-1 13-12 13m-3 4 11-12" fill="none" stroke="var(--env-detail,#6f925b)" stroke-width="1.5"/></g><circle cx="247" cy="28" r="9" fill="#fff8"/><circle cx="12" cy="166" r="5" fill="#fff9"/></g><g class="art-alt art-organic"><path d="M58 113Q24 52 80 24Q122 3 169 29Q226 24 246 82Q272 132 220 182Q187 224 118 214Q40 211 42 163Z" fill="#ffffff51"/><g transform="rotate(-13 140 120)"><rect x="85" y="30" width="116" height="155" rx="42" fill="url(#life-mail-card)" stroke="#fff" stroke-width="1.5"/><path d="M105 65h69m-69 13h46" stroke="#fff" opacity=".85" stroke-width="2"/><path d="M48 112Q48 87 75 87H204Q232 87 232 114v63q0 30-31 30H78q-30 0-30-30Z" fill="url(#life-mail-env)" stroke="#fff" stroke-width="2"/><path d="M52 109 126 160q14 11 29 0l73-51" fill="url(#life-mail-flap)" stroke="#fff" stroke-width="2"/><circle cx="140" cy="159" r="17" fill="var(--env-seal,#c1d9a1)" stroke="#fff" stroke-width="2"/></g><circle cx="245" cy="51" r="11" fill="#fff9"/><circle cx="31" cy="185" r="6" fill="#fff8"/></g><g class="art-alt art-editorial" transform="translate(18 10)"><rect x="70" y="17" width="135" height="164" rx="2" fill="url(#life-mail-card)" stroke="#fff"/><path d="M84 41h95m-95 10h57M84 64h77" stroke="var(--env-detail,#6f925b)" stroke-opacity=".6"/><rect x="26" y="86" width="207" height="128" rx="2" fill="url(#life-mail-env)" stroke="var(--env-line,#d4dfc8)"/><path d="m26 86 104 75 103-75M26 214l84-71m123 71-83-71" fill="none" stroke="var(--env-detail,#6f925b)" stroke-opacity=".55"/><circle cx="130" cy="160" r="13" fill="var(--env-seal,#c1d9a1)" stroke="#fff"/><path d="M210 14h24m-12-12v24" stroke="var(--env-detail,#6f925b)" stroke-width="1"/></g></svg></template>
+  <template id="mail-paper-plant-template"><svg class="mail-paper-plant" viewBox="0 0 160 190" aria-hidden="true"><g fill="none" stroke="#71875a" stroke-width="1.6"><path d="M90 181Q83 105 110 25M90 181Q65 111 40 65M90 181Q119 116 143 85"/></g><g fill="#9dad78" opacity=".85"><ellipse cx="98" cy="94" rx="9" ry="23" transform="rotate(-45 98 94)"/><ellipse cx="116" cy="69" rx="9" ry="22" transform="rotate(38 116 69)"/><ellipse cx="77" cy="125" rx="8" ry="22" transform="rotate(-50 77 125)"/><ellipse cx="57" cy="105" rx="8" ry="19" transform="rotate(38 57 105)"/><ellipse cx="124" cy="124" rx="8" ry="20" transform="rotate(50 124 124)"/></g><g fill="#e0c888" stroke="#bca26b" stroke-width=".6"><circle cx="109" cy="25" r="8"/><circle cx="101" cy="32" r="7"/><circle cx="117" cy="33" r="7"/><circle cx="40" cy="65" r="7"/><circle cx="32" cy="71" r="6"/><circle cx="48" cy="73" r="6"/><circle cx="143" cy="85" r="7"/></g></svg></template>
+  <dialog id="scene-dialog" aria-labelledby="scene-title">
+    <header><h2 id="scene-title">生活场景</h2><button type="button" id="scene-close">关闭并锁定</button></header>
+    <p id="scene-status" role="status"></p><div id="scene-body"></div>
+  </dialog>
+  <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-dialog-title">
+    <header><button class="chat-dialog-back chat-round" type="button" aria-label="返回上一级面板" hidden><svg class="life-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><div class="chat-dialog-heading"><span class="life-v02-only" id="chat-dialog-parent" hidden></span><h2 id="chat-dialog-title" tabindex="-1">聊天</h2></div><button class="chat-dialog-close chat-round" type="button" aria-label="关闭面板">×</button></header>
+    <p class="chat-error" role="alert" hidden></p><div class="chat-dialog-body"></div>
+  </dialog>
+  <dialog class="pair-dialog device-dialog" id="pair-dialog" aria-labelledby="pair-title">
+    <header class="pair-head device-head">
+      <div><p class="device-kicker">设备连接</p><h2 id="pair-title">连接手机</h2></div>
+      <button class="text-button chat-round device-close" id="pair-close" type="button" aria-label="关闭连接手机" autofocus>×</button>
+    </header>
+    <div class="device-body">
+      <div class="device-switch" role="group" aria-label="在什么设备上打开">
+        <button class="text-button device-action" id="pair-browser" type="button" aria-pressed="true">手机浏览器</button>
+        <button class="text-button device-action" id="pair-harmony" type="button" aria-pressed="false">鸿蒙应用</button>
+      </div>
+      <section class="device-card pair-card" aria-label="扫码连接">
+        <p id="pair-guide">用手机相机扫码，用浏览器打开。两台设备连在同一个网络上。</p>
+        <div id="pair-qr-frame" hidden><canvas id="pair-qr" aria-label="连接这本手帐的一次性二维码" role="img" hidden></canvas></div>
+        <div id="pair-book" class="pair-book" hidden><span id="pair-book-name"></span><span>手帐编号 <code id="pair-book-id"></code></span></div>
+        <p id="pair-status" role="status"></p>
+      </section>
+      <button class="primary device-action" id="pair-renew" type="button">换一个二维码</button>
+    </div>
+  </dialog>
+  <dialog class="pair-dialog device-dialog" id="private-tools" aria-labelledby="private-title">
+    <header class="pair-head device-head">
+      <div><p class="device-kicker" id="private-kicker">数据与权限</p><h2 id="private-title">手帐管理</h2></div>
+      <button class="text-button chat-round device-close" id="private-close" type="button" aria-label="关闭手帐管理" autofocus>×</button>
+    </header>
+    <div class="device-body"><p id="private-status" role="status"></p><div id="private-content"></div></div>
+  </dialog>
+  <dialog class="pair-dialog input-dialog" id="name-dialog" aria-labelledby="name-title">
+    <form id="name-form">
+      <div class="pair-head"><h2 id="name-title">新建</h2><button class="text-button" type="button" data-close="name-dialog">取消</button></div>
+      <label for="entity-name">名称</label><input id="entity-name" type="text" maxlength="80" required autofocus>
+      <p id="name-error" role="status"></p><button class="primary mutation" type="submit">保存</button>
+    </form>
+  </dialog>
+  <dialog class="pair-dialog input-dialog future-dialog" id="future-dialog" aria-labelledby="future-title">
+    <form id="future-form">
+      <div class="pair-head"><h2 id="future-title">认识未来</h2><button class="text-button" type="button" data-close="future-dialog">取消</button></div>
+      <p>写下现在的设想。每次作答都会留下，不覆盖上一份。</p>
+      <div class="future-fields">
+        <label>现在的年龄<input type="number" name="age" min="0" max="149" required inputmode="numeric"></label>
+        <label>设想的寿命（岁）<input type="number" name="horizon" min="1" max="150" required inputmode="numeric"></label>
+        <label>预计还能相聚的年数<input type="number" name="years" min="0" max="150" required inputmode="numeric"></label>
+        <label>每年相聚次数<input type="number" name="visits" min="0" max="10000" required inputmode="numeric"></label>
+        <label>每次相聚天数<input type="number" name="visitDays" min="0" max="366" required inputmode="numeric"></label>
+        <label>设想阅读的年数<input type="number" name="readYears" min="0" max="150" required inputmode="numeric"></label>
+        <label>每年想读多少本书<input type="number" name="books" min="0" max="10000" required inputmode="numeric"></label>
+      </div>
+      <label for="wish">想留给未来的一句话 <small>选填</small></label><textarea id="wish" name="wish" rows="2" maxlength="600"></textarea>
+      <p id="future-error" role="status"></p><button class="primary mutation" type="submit">保存这次设想</button>
+    </form>
+  </dialog>
+  <noscript>网页版需要启用 JavaScript。</noscript>
+<dialog id="phone-picking-dialog" class="chat-dialog" aria-labelledby="phone-picking-title">
+  <header><h2 id="phone-picking-title">正在手机上选择附件</h2></header>
+  <div class="chat-dialog-body"><p>选择器关闭后自动恢复连接。选好的照片或文件会出现在「手机附件」。</p>
+  <button type="button" class="chat-button" id="phone-picking-end">断开配对</button></div>
+</dialog>
+<dialog id="phone-outbox" class="chat-dialog" aria-labelledby="phone-outbox-title">
+  <div class="chat-dialog-head"><h2 id="phone-outbox-title">未同步的消息</h2><button class="chat-button" id="phone-outbox-close" type="button">关闭</button></div>
+  <div class="chat-dialog-body" id="phone-outbox-items"></div>
+</dialog>
+<dialog id="phone-photo-preview" class="chat-dialog" aria-labelledby="phone-photo-title">
+  <header><h2 id="phone-photo-title">原图</h2><div class="chat-actions"><a id="phone-photo-download" class="chat-button" download>下载</a><button type="button" id="phone-photo-close" class="chat-button">关闭</button></div></header>
+  <img id="phone-photo-original" alt="">
+</dialog>
+<dialog id="life-settings-dialog" aria-labelledby="ls-title"><div class="ls-layout"><aside class="ls-side"><h1>设置</h1><small>THIS LIFE / PREFERENCES</small><nav class="ls-nav" aria-label="设置分类"><button data-ls-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg>设置总览</button><button data-ls-nav="appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg>外观与排版</button><button data-ls-nav="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>交互手感</button><button data-ls-nav="record"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>记录与提醒</button><button data-ls-nav="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>隐私与权限</button><button data-ls-nav="data"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 20h7"/><rect x="17" y="10" width="5" height="11" rx="1.5"/></svg>数据与设备</button><button data-ls-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>关于此生</button></nav><div class="ls-side-foot">本地优先<br>美术配置与业务数据分离</div></aside><div class="ls-content"><header class="ls-top"><button class="ls-icon-btn ls-back" id="ls-back" aria-label="返回设置总览" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="ls-title">设置</h2><button class="ls-icon-btn" id="ls-close" aria-label="关闭设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="ls-scroll" id="ls-scroll"><section class="ls-page" data-ls-page="home"><div class="ls-home-head"><span class="ls-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m0 0c5 0 7-7 13-8M9 12c5 0 7-3 13-3M9 12h13M9 12c5 0 7 3 13 3M9 12c5 0 7 7 13 8"/><circle cx="9" cy="12" r="1" fill="currentColor"/></svg></span><div><h3>自己的此生</h3><small>在这里决定它的样子与边界。</small></div></div><div class="ls-group"><div class="ls-label">偏好与管理</div><div class="ls-card ls-list"><button class="ls-row ls-entry" data-ls-nav="appearance"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg></span><span class="ls-grow"><strong>外观与排版</strong><small>色调、文字大小、界面预览</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="ls-row ls-entry" data-ls-nav="motion"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></span><span class="ls-grow"><strong>交互手感</strong><small>物理材质与减少动态效果</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="ls-row ls-entry" data-ls-nav="record"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="ls-grow"><strong>记录与提醒</strong><small>每日信箱、来信及记录偏好</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="ls-row ls-entry" data-ls-nav="privacy"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span class="ls-grow"><strong>隐私与权限</strong><small>回顾可见性、授权与锁定</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="ls-row ls-entry" data-ls-nav="data"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 20h7"/><rect x="17" y="10" width="5" height="11" rx="1.5"/></svg></span><span class="ls-grow"><strong>数据与设备</strong><small>本地配置、备份与设备同步</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="ls-row ls-entry" data-ls-nav="about"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><span class="ls-grow"><strong>关于此生</strong><small>版本、设计原则及未来扩展</small></span><span class="ls-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button></div></div><p class="ls-footnote">本地优先 · 设置原型 01</p></section><section class="ls-page" data-ls-page="appearance" hidden><p class="ls-lead">外层系统可以换色调，信纸和功能物件仍保留自己的设计。调整会立即影响共享 Token，而不修改任何记录。</p><div class="ls-group"><div class="ls-label">系统色调</div><div class="ls-card"><div class="ls-swatches" id="ls-tones"></div><p class="ls-note">保留各模块专属光场；不把每个页面强行染成同一种颜色。</p></div></div><div class="ls-group"><div class="ls-label">文字大小</div><div class="ls-card"><div class="ls-seg" id="ls-type"><button data-size="compact">紧凑</button><button data-size="normal">标准</button><button data-size="large">舒展</button></div><div class="ls-preview"><div class="ls-preview-head">生活碎片</div><div class="ls-preview-row"><span class="ls-icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><b>今天读了一会儿书</b><small>此刻 · 随手记</small></div></div><button class="ls-primary" data-ls-preview>留下记录　↗</button></div><p class="ls-note">影响已接入共享字号 Token 的组件；旧页面中的固定字号仍需迁移。</p></div></div><p class="ls-status" id="ls-preview-status" aria-live="polite"></p></section><section class="ls-page" data-ls-page="motion" hidden><p class="ls-lead">运动不是固定时间的动画，而是由响应频率、阻尼与按压形变决定的材质。这里直接使用共享 LifeMotion 引擎。</p><div class="ls-group"><div class="ls-label">运动材质</div><div class="ls-card"><div class="ls-seg" id="ls-presets"><button data-mat="precise">精密</button><button data-mat="soft">柔韧</button><button data-mat="calm">沉稳</button></div><div class="ls-motion-demo" id="ls-motion-demo"><span class="ls-motion-ind" aria-hidden="true"></span><button data-pos="0" aria-pressed="true">聊天</button><button data-pos="1" aria-pressed="false">想做</button><button data-pos="2" aria-pressed="false">未来</button></div><button id="ls-press-test" class="ls-primary">按住再松开</button><p class="ls-note">快速切换上方标签，感受保留速度的连续运动。</p></div></div><div class="ls-group"><div class="ls-label">高级参数</div><div class="ls-card"><label class="ls-param" for="ls-freq">响应频率 <output id="ls-freq-out"></output></label><input class="ls-range" id="ls-freq" type="range" min="3" max="8" step=".1"><label class="ls-param" for="ls-damping">阻尼比 <output id="ls-damping-out"></output></label><input class="ls-range" id="ls-damping" type="range" min=".65" max="1.25" step=".05"><label class="ls-param" for="ls-compression">按压形变 <output id="ls-compression-out"></output></label><input class="ls-range" id="ls-compression" type="range" min="0" max="4" step=".5"><p class="ls-note">限制在适合日常界面的区间；系统减少动态效果偏好优先。</p></div></div><div class="ls-group"><div class="ls-label">无障碍</div><div class="ls-card"><div class="ls-row"><div class="ls-grow"><strong>减少动态效果</strong><small>取消装饰动效，状态即时更新</small></div><button id="ls-reduce" class="ls-switch" role="switch" aria-label="减少动态效果" aria-checked="false"></button></div><small class="ls-note" id="ls-os-motion"></small></div></div></section><section class="ls-page" data-ls-page="record" hidden><p class="ls-lead">日记格式、单个空间的快捷行为、目标提醒属于对应功能，不应再复制一套全局设置。这里只规划跨模块的规则。</p><div class="ls-group"><div class="ls-label">已有功能入口</div><div class="ls-card"><button class="ls-row ls-entry" data-ls-go="daily"><div class="ls-grow"><strong>每日信箱</strong><small>前往每日信箱，管理日记偏好</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="ls-row ls-entry" data-ls-go="review"><div class="ls-grow"><strong>历史回顾</strong><small>使用已有筛选与回顾管理</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div><div class="ls-group"><div class="ls-label">全局规则 · 规划</div><div class="ls-card ls-list"><div class="ls-row"><div class="ls-grow"><strong>通知与免打扰</strong><small>来信、习惯和目标提醒的统一通知规则</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>时间与日期</strong><small>时区、一天的边界、每周起始日与统计口径</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>默认记录习惯</strong><small>全局快捷记录偏好；不覆盖单个空间配置</small></div><span class="ls-planned">待实现</span></div></div></div></section><section class="ls-page" data-ls-page="privacy" hidden><p class="ls-lead">Agent 授权只可在可信电脑的私有网页中管理。日记、文件助手和被隐藏或排除的聊天不开放。</p><button class="ls-row ls-entry" id="private-agents-open" hidden>Agent 授权与审计</button><p class="ls-lead">记录属于用户本人。能否在回顾中展示、能否被外部读取、能否修改原始记录，是三类不同权限。</p><div class="ls-group"><div class="ls-label">权限边界 · 规划</div><div class="ls-card ls-list"><div class="ls-row"><div class="ls-grow"><strong>应用锁与敏感内容</strong><small>原生生物识别或密码保护；锁定不是删除</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>回顾可见性</strong><small>日记、聊天、素材的范围与统计规则统一</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>跨端原生授权</strong><small>尚不能把原生手帐加入网页授权范围</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>远程 Agent 与实时推送</strong><small>目前只支持运行于电脑的 MCP 客户端主动拉取</small></div><span class="ls-planned">待实现</span></div></div></div><div class="ls-warning">应用锁和跨端原生授权仍未开放；网页授权仅对上方指定的这本私有手帐生效。</div></section><section class="ls-page" data-ls-page="data" hidden><p>扫码连接的是电脑上的私有网页手帐；鸿蒙原生手帐独立，不自动合并或同步。</p><button class="ls-row ls-entry" id="private-devices-open" hidden>管理已连接浏览器</button><p class="ls-lead">美术配置与生活数据独立。外观配置只保存在浏览器，导入或重置不会修改聊天、日记等生活记录。</p><div class="ls-group"><div class="ls-label">外观配置</div><div class="ls-card"><div class="ls-row"><div class="ls-grow"><strong>本地设计偏好</strong><small id="ls-storage-status">正在检查本地存储</small></div></div><div class="ls-actions"><button class="ls-primary" id="ls-export">导出配置</button><button class="ls-secondary" id="ls-import-btn">导入配置</button></div><textarea id="ls-json" class="ls-import" placeholder="粘贴或复制 JSON 配置" aria-label="设计配置 JSON" hidden></textarea><div class="ls-actions" id="ls-json-actions" hidden><button class="ls-secondary" id="ls-json-cancel">关闭</button><button class="ls-primary" id="ls-json-apply">应用配置</button></div><button class="ls-secondary" id="ls-reset">恢复默认外观与手感</button><div id="ls-reset-confirmation" hidden><p>恢复此浏览器的外观、字号和手感？不会修改生活记录。</p><div class="ls-actions"><button class="ls-secondary" id="ls-reset-cancel">取消</button><button class="ls-primary" id="ls-reset-confirm">确认恢复默认</button></div></div><p class="ls-status" id="ls-data-status" aria-live="polite"></p></div></div><div class="ls-group"><div class="ls-label">生活数据 · 规划</div><div class="ls-card ls-list"><div class="ls-row"><div class="ls-grow"><strong>备份与恢复</strong><small>本地完整备份、版本校验、恢复前预览</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>原生手帐同步</strong><small>需先定义迁移、冲突和失败恢复，不会自动合并</small></div><span class="ls-planned">待实现</span></div><div class="ls-row"><div class="ls-grow"><strong>导出与迁移</strong><small>可读记录与附件格式，不绑定单一设备</small></div><span class="ls-planned">待实现</span></div></div></div></section><section class="ls-page" data-ls-page="about" hidden><div class="ls-home-head"><span class="ls-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m0 0c5 0 7-7 13-8M9 12c5 0 7-3 13-3M9 12h13M9 12c5 0 7 3 13 3M9 12c5 0 7 7 13 8"/><circle cx="9" cy="12" r="1" fill="currentColor"/></svg></span><div><h3>此生 · THIS LIFE</h3><small>Design System Refactor 02 + Settings 01</small></div></div><div class="ls-group"><div class="ls-label">设计原则</div><div class="ls-card"><p>外部是现代的，内部是私人的。记录、回顾与未来的设想，都是生活的不同切面。</p><p class="ls-note">此生网页版 · 本机手帐。外观设置留在当前浏览器；设备连接仍使用现有扫码入口。</p></div></div></section></div></div></div></dialog>
+</body>
+</html>
