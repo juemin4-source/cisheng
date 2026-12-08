@@ -76,7 +76,9 @@ function inspectPack(pack){
 function checkUpgrade(previous,next){
  const old=new Map(previous.events.map(d=>[d.id,d]));
  const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
- for(const d of next.events){const prior=old.get(d.id);if(!prior)continue;if(d.version<prior.version)throw Error(d.id+": version rollback");if(d.version===prior.version&&JSON.stringify(canonical(d))!==JSON.stringify(canonical(prior)))throw Error(d.id+": content changed without version bump")}
+ const priorAssets=new Map((previous.assets??[]).map(x=>[x.id,x])),nextAssets=new Map((next.assets??[]).map(x=>[x.id,x]));
+ for(const [id,x] of nextAssets){const prior=priorAssets.get(id);if(prior&&(x.version<prior.version||x.version===prior.version&&x.kind!==prior.kind))throw Error(id+": asset revision rollback or kind changed without bump")}
+ for(const d of next.events){const prior=old.get(d.id);if(!prior)continue;if(d.version<prior.version)throw Error(d.id+": version rollback");if(d.version===prior.version){if(JSON.stringify(canonical(d))!==JSON.stringify(canonical(prior)))throw Error(d.id+": content changed without version bump");for(const n of d.nodes.filter(n=>n.type==="cue"))if(JSON.stringify(canonical(priorAssets.get(n.asset)))!==JSON.stringify(canonical(nextAssets.get(n.asset))))throw Error(d.id+": referenced asset changed without event version bump")}}
  return true
 }
 export { parseScript, inspectPack, checkUpgrade };
