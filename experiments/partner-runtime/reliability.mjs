@@ -143,4 +143,13 @@ function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
  for(const d of e.deliveries){const m=e.state.inbox.find(m=>m.id===d.id);if(affected.has(m.instance)&&["pending","claimed"].includes(d.status)){d.status="skipped";d.reason="upgrade";delete d.worker;delete d.leaseUntil}}
  e.revision++;validateEnvelope(newPack,e);return {envelope:e,report}
 }
-export { validateState, envelope, validateEnvelope, transact, migrateEnvelope };
+function commitCommand(store,pack,command,ctx,transition){
+ // The repository must implement a durable, atomic compare-and-swap; synchronous interface.
+ // No renderer is called here. The claimed output may be dispatched only after this returns.
+ const previous=store.load();
+ const result=transact(pack,previous,command,ctx,transition);
+ ensure(store.compareAndSwap(previous.revision,clone(result.envelope))===true,"storage conflict or failure");
+ return result
+}
+
+export { validateState, envelope, validateEnvelope, transact, migrateEnvelope, commitCommand };
