@@ -11,7 +11,7 @@
 <div class="row"><label>项目<select id="subject"><option value="a">A · 游戏开发</option><option value="b">B · 绘画</option></select></label><label>投入分钟<input id="minutes" type="number" min="0" max="1440" value="90"></label><label><input type="checkbox" id="active" checked>项目进行中</label></div><button id="commit">更新事实</button><button id="finish" class="primary">结束计时 · 发送业务事件</button></section>
 <section><h2>事件实例</h2><div class="scroll"><table><thead><tr><th>ID / 剧本</th><th>主体</th><th>状态</th><th>时间 / 操作</th></tr></thead><tbody id="instances"></tbody></table></div></section>
 <section><h2>调度日志</h2><pre id="log"></pre></section></div>
-<div><section><h2>伙伴消息</h2><div id="inbox" class="scroll"></div></section><section><h2>文本剧本工作台</h2><small>修改已有事件时，请增加 @version；首次写入默认版本 1。</small><textarea id="story" aria-label="文本剧本" style="width:100%;height:320px;font:13px monospace"></textarea><div class="row"><button id="storycheck">仅编译与检查</button><button id="storyload" class="primary">编译并加载</button><button id="storyreset">还原示例文本</button><button id="exportpack">导出当前 JSON</button></div><pre id="authorreport"></pre></section><section><h2>事件定义包</h2><textarea id="pack" style="width:100%;height:180px;font:12px monospace"></textarea><button id="validate">校验并加载</button><small>已有实例使用不同版本时会在下次扫描安全取消。更改剧本须增加版本号；实验环境不会自动迁移。</small></section></div></div>
+<div><section><h2>伙伴消息</h2><div id="inbox" class="scroll"></div></section><section><h2>文本剧本工作台</h2><small>修改已有事件时，请增加 @version；首次写入默认版本 1。</small><textarea id="story" aria-label="文本剧本" style="width:100%;height:320px;font:13px monospace"></textarea><div class="row"><button id="storycheck">仅编译与检查</button><button id="storyload" class="primary">编译并加载</button><button id="storyreset">还原基础剧本</button><button id="performancedemo">载入演出示例文本</button><button id="exportpack">导出当前 JSON</button></div><pre id="authorreport"></pre></section><section><h2>事件定义包</h2><textarea id="pack" style="width:100%;height:180px;font:12px monospace"></textarea><button id="validate">校验并加载</button><small>已有实例使用不同版本时会在下次扫描安全取消。更改剧本须增加版本号；实验环境不会自动迁移。</small></section></div></div>
 </main>
 <script type="module">
 import {compile,initial,transition,runTests} from "./runtime.mjs";
@@ -19,23 +19,24 @@ import {compileScript,inspectPack,checkUpgrade} from "./authoring.mjs";
 const $=id=>document.getElementById(id), MIN=60000, START=Date.UTC(2027,0,1,7,0);
 const storageKey="cisheng-partner-lab-v1";
 const [seedPack,seedStory]=await Promise.all([fetch("./events.json").then(r=>{if(!r.ok)throw Error("读取事件包失败");return r.json()}),fetch("./events.story").then(r=>{if(!r.ok)throw Error("读取文本剧本失败");return r.text()})]);
+const performanceStory=await fetch("./performance.story").then(r=>{if(!r.ok)throw Error("读取演出示例失败");return r.text()});
 let pack=compile(seedPack), state=initial(), now=START, signalSeq=0, logs=[];
-let context={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{minutes:90,active:true},b:{minutes:80,active:true}}};
+let context={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{title:"游戏开发",minutes:90,active:true},b:{title:"绘画",minutes:80,active:true}}};
 function add(parent,tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n}
 function button(parent,text,fn){const b=add(parent,"button",text);b.onclick=()=>safe(fn);return b}
 function safe(fn){try{$("error").textContent="";fn();render()}catch(e){$("error").textContent=e.message;render()}}
 function save(){localStorage.setItem(storageKey,JSON.stringify({state,now,signalSeq,context,logs,pack}))}
 function syncInputs(){ $("quiet").checked=context.quiet;$("daily").checked=context.allowedScopes.includes("daily");$("work").checked=context.allowedScopes.includes("work");$("budget").value=context.dailyBudget;showSubject();$("pack").value=JSON.stringify(pack,null,2)}
 function showSubject(){const p=context.subjects[$("subject").value];$("minutes").value=p.minutes;$("active").checked=p.active}
-function readInputs(){context.quiet=$("quiet").checked;context.allowedScopes=["daily","work"].filter(x=>$(x).checked);context.dailyBudget=Number($("budget").value);context.subjects[$("subject").value]={minutes:Number($("minutes").value),active:$("active").checked}}
+function readInputs(){context.quiet=$("quiet").checked;context.allowedScopes=["daily","work"].filter(x=>$(x).checked);context.dailyBudget=Number($("budget").value);context.subjects[$("subject").value]={title:$("subject").selectedOptions[0].textContent.slice(4).trim(),minutes:Number($("minutes").value),active:$("active").checked}}
 function step(input){const result=transition(pack,state,{now,...input},context);state=result.state;logs=[...result.log,...logs].slice(0,50);save()}
 function render(){
-  $("clock").textContent=new Date(now).toISOString().replace("T"," ").slice(0,16)+" UTC（模拟）";
+  $("clock").textContent=new Date(now).toISOString().replace("T"," ").slice(0,19)+" UTC（模拟）";
   $("log").textContent=logs.map(l=>JSON.stringify(l)).join("\n")||"尚无调度日志。";
-  $("instances").replaceChildren();for(const i of state.instances.slice().reverse()){const tr=add($("instances"),"tr");add(tr,"td",i.id+" / "+i.definition+" v"+i.version);add(tr,"td",i.subject);add(tr,"td",i.status+(i.reason?" · "+i.reason:""));const td=add(tr,"td",new Date(i.dueAt).toISOString().slice(5,16));if(["scheduled","waiting","done"].includes(i.status))button(td,"取消链",()=>step({kind:"cancel",instance:i.id}))}
-  $("inbox").replaceChildren();for(const m of state.inbox){const el=add($("inbox"),"div");el.className="msg";add(el,"small",new Date(m.at).toISOString().slice(5,16)+" · "+m.instance);if(m.kind==="say")add(el,"div",m.text);else{const inst=state.instances.find(i=>i.id===m.instance);for(const opt of m.options){const b=button(el,opt.label,()=>step({kind:"choose",instance:m.instance,choiceId:m.id,option:opt.id}));b.disabled=inst?.status!=="waiting"||m.id!==inst.id+":"+inst.node+":choice"}}}
+  $("instances").replaceChildren();for(const i of state.instances.slice().reverse()){const tr=add($("instances"),"tr");add(tr,"td",i.id+" / "+i.definition+" v"+i.version);add(tr,"td",i.subject);add(tr,"td",i.status+(i.reason?" · "+i.reason:""));const td=add(tr,"td",new Date(i.dueAt).toISOString().slice(5,16));if(["scheduled","paused","waiting","done"].includes(i.status))button(td,"取消链",()=>step({kind:"cancel",instance:i.id}))}
+  $("inbox").replaceChildren();for(const m of state.inbox){const el=add($("inbox"),"div");el.className="msg";add(el,"small",new Date(m.at).toISOString().slice(5,16)+" · "+m.instance);if(m.kind==="say")add(el,"div",m.text);else if(m.kind==="cue"){add(el,"div","演出指令 · "+m.media+" / "+m.action+" / "+m.asset+" v"+m.assetVersion);add(el,"small","占位资源：未播放真实音视频")}else if(m.kind==="choice"){const inst=state.instances.find(i=>i.id===m.instance);for(const opt of m.options){const b=button(el,opt.label,()=>step({kind:"choose",instance:m.instance,choiceId:m.id,option:opt.id}));b.disabled=inst?.status!=="waiting"||m.id!==inst.id+":"+inst.node+":choice"}}}
 }
-for(const [label,delta] of [["＋1分钟",1],["＋1小时",60],["＋2小时",120],["＋1天",1440],["＋7天",10080],["＋365天",525600]])button($("time"),label,()=>{now+=delta*MIN;step({kind:"tick"})});
+for(const [label,delta] of [["＋1秒",1/60],["＋2秒",2/60],["＋1分钟",1],["＋1小时",60],["＋2小时",120],["＋1天",1440],["＋7天",10080],["＋365天",525600]])button($("time"),label,()=>{now+=Math.round(delta*MIN);step({kind:"tick"})});
 $("tick").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
 $("commit").onclick=()=>safe(()=>{readInputs();step({kind:"tick"})});
 $("finish").onclick=()=>safe(()=>{readInputs();step({kind:"signal",name:"session.finished",signalId:"demo-"+(++signalSeq),subject:$("subject").value})});
@@ -48,6 +49,7 @@ function showReport(p){const r=inspectPack(p);$("authorreport").textContent="事
 $("storycheck").onclick=()=>safe(()=>{const p=compileScript($("story").value);showReport(p);checkUpgrade(pack,p)});
 $("storyload").onclick=()=>safe(()=>{const p=compileScript($("story").value);showReport(p);loadPack(p)});
 $("storyreset").onclick=()=>safe(()=>{$("story").value=seedStory});
+$("performancedemo").onclick=()=>safe(()=>{$("story").value=performanceStory});
 $("exportpack").onclick=()=>safe(()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="events.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $("validate").onclick=()=>safe(()=>loadPack(compile(JSON.parse($("pack").value))));
 $("story").value=seedStory;syncInputs();render();
