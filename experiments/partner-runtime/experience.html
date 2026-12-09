@@ -59,7 +59,7 @@
    <label><span class="label">能力边界 · 必须如实说明</span><textarea id="discoveryBoundary" rows="2"></textarea></label>
    <label><span class="label">代码 / 验收依据（只读）</span><textarea id="discoveryEvidence" class="mono" rows="3" readonly></textarea></label>
    <div class="discovery-preview"><div class="discovery-meta"><span id="discoveryStatusBadge"></span><span id="discoveryGroupBadge"></span></div><div class="line" id="discoveryPreview">选择一项功能发现。</div><small id="discoveryPreviewCta"></small></div>
-   <div class="discovery-actions"><button class="primary" id="saveDiscovery">保存此项草稿</button><button id="exportDiscoveries">导出功能发现 JSON</button><button id="resetDiscoveries">恢复功能发现初稿</button></div>
+   <div class="discovery-actions"><button class="primary" id="saveDiscovery">应用此项改动</button><button id="exportDiscoveries">导出功能发现 JSON</button><button id="importDiscoveries">导入功能发现 JSON</button><button id="resetDiscoveries">恢复功能发现初稿</button><input id="discoveryFile" type="file" accept=".json,application/json" hidden></div>
    <div id="discoveryStatus" class="status"></div>
   </div>
  </div>
@@ -158,8 +158,9 @@ function initDiscoveryFilters(){
 
 function moveTime(minutes){const at=localTime($("day").value,$("hm").value)+minutes*60000;const local=localLabel(at);$("day").value=local.slice(0,10);$("hm").value=local.slice(11,16)}
 $("saveSample").onclick=()=>safe(()=>{captureEditor();const p=request();row().sample={day:p.day,hm:p.hm,subject:p.subject,facts:p.facts,receipt:p.receipt};markDirty();status("样例已更新，编译并应用后生效")});
-$("saveDiscovery").onclick=()=>safe(()=>{captureDiscovery();validateDiscoveries(discoveryDraft);discClean();$("discoveryStatus").textContent="功能发现草稿已保存；尚未接入真实触发"});
+$("saveDiscovery").onclick=()=>safe(()=>{captureDiscovery();validateDiscoveries(discoveryDraft);discClean();$("discoveryStatus").textContent="已应用到当前草稿；点击顶部「保存实验存档」可持久保存。真实触发尚未接入。"});
 $("exportDiscoveries").onclick=()=>safe(()=>{captureDiscovery();validateDiscoveries(discoveryDraft);download("cisheng-feature-discovery.json",discoveryDraft);$("discoveryStatus").textContent="已导出功能发现 JSON"});
+$("importDiscoveries").onclick=()=>$("discoveryFile").click();$("discoveryFile").onchange=async()=>{try{const file=$("discoveryFile").files[0];if(!file)return;if(discoveryDirty)captureDiscovery();const rows=JSON.parse(await file.text());validateDiscoveries(rows);discoveryDraft=clone(rows);selectedDiscovery=discoveryDraft[0].id;discClean();loadDiscovery();renderDiscoveryList();$("discoveryStatus").textContent="已导入草稿；点击顶部保存实验存档可持久保存。"}catch(e){$("discoveryStatus").textContent=e.message}finally{$("discoveryFile").value=""}};
 $("resetDiscoveries").onclick=()=>safe(()=>{if(!confirm("恢复功能发现初稿？"))return;discoveryDraft=clone(featureDiscoveries);selectedDiscovery="chat.convert";discClean();loadDiscovery();renderDiscoveryList();$("discoveryStatus").textContent="功能发现初稿已恢复"});
 $("plusHour").onclick=()=>safe(()=>moveTime(60));$("plusDay").onclick=()=>safe(()=>moveTime(1440));$("clear").onclick=()=>safe(()=>{resetLab();status("模拟状态已清空")});
 $("save").onclick=()=>safe(()=>{captureEditor();if(discoveryDirty)captureDiscovery();compileContent(draft);validateDiscoveries(discoveryDraft);localStorage.setItem(storage,JSON.stringify({draft,active,lab,selected,dirty,lastRequest,discoveryDraft,selectedDiscovery,settings:{seed:seed(),...options()}}));discClean();status("情境与功能发现草稿已保存到当前浏览器")});
