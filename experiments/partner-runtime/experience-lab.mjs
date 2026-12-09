@@ -30,7 +30,7 @@ export const defaults=[
  rule("refund","退款进入等待","follow.waiting","records","subject",[eq("waiting",true),{fact:"nextDate",op:"exists"}],["先放着，{{fact.nextDate|约好的日子}}再查。"],{entry:"查看等待事项"}),
  rule("compare","重新回答未来问题","observation.answered","discover","subject",[eq("compared",true)],["看看上次怎么答的？"],{entry:"并排查看"}),
  { ...rule("friday","周五傍晚","unused","daily","global",[],["星期五！"],{variants:[{text:"",weight:85},{text:"星期五！",weight:15}],channel:"ambient"}),trigger:{kind:"calendar",rule:"weekly",days:[5],start:1020,end:1260}},
- { ...rule("leap","闰日","unused","daily","global",[],["今天白赚一天。","二月，多了一天。"],{channel:"ambient"}),trigger:{kind:"calendar",rule:"annual",month:2,day:29,missing:"skip",start:0,end:1440}},
+ { ...rule("leap","闰日","unused","daily","global",[],["今天白赚一天。","二月，多了一天。"],{channel:"ambient",priority:40}),trigger:{kind:"calendar",rule:"annual",month:2,day:29,missing:"skip",start:0,end:1440}},
  rule("drawer100","第100个抽屉","drawer.created","records","global",[num("drawerCountBefore","lt",100),num("drawerCount","gte",100)],["要不再买个柜子？","一百个抽屉。"],{once:true})
 ];
 const p=(id,ruleId,day,hm,facts,receipt,subject="demo-project")=>({id,ruleId,day,hm,facts,receipt,subject});
