@@ -1,15 +1,15 @@
-import {defaults,presets,compileContent,createLab,execute,simulate,clone,scopes} from "./experience-lab.mjs";
+import {defaults,presets,compileContent,createLab,execute,simulate,simulateLife,duplicateContent,sampleFor,clone,scopes} from "./experience-lab.mjs";
 import {validateState} from "./reliability.mjs";
 export function experienceTests(){
  const names=[],assert=(x,m)=>{if(!x)throw Error(m)},test=(n,f)=>{f();names.push(n)},throws=f=>{let ok=false;try{f()}catch{ok=true}assert(ok,"expected rejection")};
  const get=id=>clone(presets.find(p=>p.id===id));
  const pack=compileContent(defaults),run=(id,lab=createLab(19),opts={},override={})=>execute(defaults,pack,lab,{...get(id),...override},opts);
- test("22 real runtime definitions compile",()=>assert(pack.events.length===22&&presets.length===22,"count"));
+ test("36 real runtime definitions compile",()=>assert(pack.events.length===36&&presets.length===36,"count"));
  test("same seed and facts deterministic",()=>assert(JSON.stringify(run("finish"))===JSON.stringify(run("finish")),"determinism"));
  test("blank variant means silence with business receipt",()=>{const rows=clone(defaults);rows.find(r=>r.id==="finish").variants=[{text:"",weight:1},{text:"ignored",weight:0}];const s=execute(rows,compileContent(rows),createLab(),get("finish"));assert(s.fresh.length===0&&s.receipt.text.includes("已记录")&&s.logs.some(x=>x.selected==="finish"),"silence")});
  test("weighted branches genuinely use V0.7",()=>{const rows=clone(defaults);rows.find(r=>r.id==="finish").variants=[{text:"A",weight:0},{text:"B",weight:1}];const s=execute(rows,compileContent(rows),createLab(),get("finish"));assert(s.fresh[0].text==="B","weight")});
  test("invalid weights and malformed templates rejected",()=>{let rows=clone(defaults);rows[0].variants=[{text:"x",weight:0}];throws(()=>compileContent(rows));rows=clone(defaults);rows[0].variants=[{text:"{{fact.nope|fallback}}",weight:1}];throws(()=>compileContent(rows))});
- test("morning once per day",()=>{const a=run("morning"),b=run("morning",a),c=run("morning",b,{}, {day:"2028-02-26"});assert(a.fresh.length===1&&b.fresh.length===0&&c.fresh.length===1,"window")});
+ test("morning once per day",()=>{const rows=clone(defaults);rows.find(r=>r.id==="morning").variants=[{text:"早。",weight:1}];const p=compileContent(rows),sample=get("morning"),a=execute(rows,p,createLab(19),sample),b=execute(rows,p,a,sample),c=execute(rows,p,b,{...sample,day:"2028-02-26"});assert(a.fresh.length===1&&b.fresh.length===0&&c.fresh.length===1,"window")});
  test("duplicate business signal not replayed",()=>{const a=run("cycle"),b=run("cycle",a,{signalId:a.receipt.id});assert(a.fresh.length===1&&b.fresh.length===0,"duplicate")});
  test("one milestone per subject survives reload",()=>{const a=run("hundred"),b=run("hundred",JSON.parse(JSON.stringify(a)),{}, {day:"2028-02-26"}),c=run("hundred",b,{}, {day:"2028-02-27",subject:"other"});assert(a.fresh[0].definition==="hundred"&&b.fresh.every(o=>o.definition!=="hundred")&&c.fresh[0].definition==="hundred","milestone scope");validateState(pack,c.state)});
  test("anomaly never selects confirmed milestone",()=>{const s=run("anomaly",createLab(19),{}, {facts:{confirmed:false,seconds:32400,beforeHours:99,totalHours:108,late:true}});assert(s.logs.some(x=>x.selected==="anomaly")&&s.fresh.every(x=>x.definition==="anomaly"),"anomaly")});
@@ -20,6 +20,15 @@ export function experienceTests(){
  test("leap day valid and nonleap day no leap event",()=>{assert(run("leap").fresh.some(x=>x.definition==="leap"),"leap");assert(run("leap",createLab(),{},{day:"2029-02-28"}).fresh.every(x=>x.definition!=="leap"),"skip")});
  test("cooldown and clock reversal",()=>{const rows=clone(defaults);rows.find(r=>r.id==="cycle").cooldownMinutes=60;const p=compileContent(rows),a=execute(rows,p,createLab(),get("cycle")),b=execute(rows,p,a,get("cycle"));assert(b.fresh.length===0&&b.logs.some(x=>x.cooldown===1),"cooldown");throws(()=>execute(rows,p,b,{...get("cycle"),hm:"13:00"}))});
  test("seven day simulation unique output IDs",()=>{const s=simulate(defaults,7);assert(s.attempts===28&&s.duplicateIds===0&&s.outputs+s.silent===s.attempts,"summary")});
+
+ test("clone and custom sample persist with new ID",()=>{const rows=duplicateContent(defaults,"finish","my.custom"),r=rows.at(-1);r.sample={...sampleFor(r),day:"2028-06-01",facts:{confirmed:true,seconds:15}};assert(sampleFor(r).ruleId==="my.custom"&&sampleFor(r).day==="2028-06-01"&&compileContent(rows).events.length===37,"copy");throws(()=>duplicateContent(rows,"finish","my.custom"))});
+ test("deleted definition does not break fixed life profile",()=>{const rows=defaults.filter(r=>!["morning","finish","counter","friday"].includes(r.id));const s=simulateLife(rows,7,12,{profile:"creator"});assert(s.attempts>0&&s.duplicateIds===0&&!s.counts.morning&&!s.counts.finish&&!s.counts.counter,"delete")});
+ test("fixed profile trigger independent of edited rule",()=>{const rows=clone(defaults);rows.find(r=>r.id==="cycle").trigger.name="custom.cycle";const s=simulateLife(rows,7,19,{profile:"home"});assert(s.timeline.some(x=>x.operation==="cycle")&&!s.counts.cycle,"edited rule")});
+ test("three profiles produce ordered, distinct timelines",()=>{const runs=["creator","home","light"].map(profile=>simulateLife(defaults,7,12345,{profile}));for(const s of runs){assert(s.attempts===s.timeline.length&&s.duplicateIds===0&&s.outputs+s.silent===s.attempts,"profile summary");assert(s.timeline.every((r,i)=>i===0||r.day+" "+r.hm>=s.timeline[i-1].day+" "+s.timeline[i-1].hm),"chronological");assert(s.timeline.flatMap(r=>r.outputs).length===s.outputs,"trace coverage")}assert(runs[0].attempts>runs[1].attempts&&runs[1].attempts>runs[2].attempts,"different profiles")});
+ test("unknown diary authorization does not suggest photo",()=>{const s=run("photoDiary",createLab(),{},{facts:{saved:true,diaryMaterialUsed:false}});assert(!s.fresh.length,"authorization")});
+ test("early cycle selects specific feedback",()=>{const s=run("earlyCycle");assert(s.fresh[0].definition==="earlyCycle"&&s.fresh[0].text.includes("2028-03-10"),"early")});
+ test("invalid calendar day and custom sample rejected",()=>{throws(()=>run("finish",createLab(),{},{day:"2028-02-30"}));const rows=duplicateContent(defaults,"finish","custom");rows.at(-1).sample.day="2028-02-30";throws(()=>compileContent(rows))});
+ test("discovery can be withheld when already used",()=>{const s=run("exploreCycle",createLab(),{},{facts:{featureUsed:true,exploreCycle:true}});assert(!s.fresh.length,"known feature")});
  return names;
 }
 for(const n of experienceTests())console.log("PASS",n);
