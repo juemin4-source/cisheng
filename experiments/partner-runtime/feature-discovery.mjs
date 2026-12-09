@@ -61,6 +61,8 @@ export const featureDiscoveries=[
  {id:"guard.auto_inference",group:"guard",title:"自动理解聊天并创建事实",availability:"hold",when:"任何介绍计数、事项、日记素材、健康或财务记录时。",gate:"不作为当前可用能力推荐。",copy:[],cta:"",destination:"",frequency:"禁止推荐",boundary:"普通文字不自动转成果或待办；所有结构化事实都须用户明确选择和确认。",evidence:["docs/PRODUCT_BACKLOG.md","docs/AI_BUSINESS_API.md"]},
  {id:"guard.fictional_persona",group:"guard",title:"虚构角色关系与恋爱剧本",availability:"hold",when:"任何拟人化文案或主动消息设计时。",gate:"不进入产品发现内容。",copy:[],cta:"",destination:"",frequency:"禁止推荐",boundary:"产品表达来自真实功能和上下文，不创建虚构恋爱对象，不假装角色有独立生活。",evidence:["docs/LIFE_ENGINE_V1_REVIEW.md","docs/AI_BUSINESS_API.md"]}
 ];
+const channelOverrides={"work.bookmark":"after_action","future.answer_history":"after_action","diary.continue":"after_action","history.period":"after_action","proactive.greeting":"settings","proactive.diary_invite":"settings","device.pair":"settings"};
+for(const item of featureDiscoveries)if(channelOverrides[item.id])item.channel=channelOverrides[item.id];
 export function validateDiscoveries(rows=featureDiscoveries){
  if(!Array.isArray(rows)||rows.length<1||rows.length>200)throw new Error("发现条目数量不合法");
  const ids=new Set();
