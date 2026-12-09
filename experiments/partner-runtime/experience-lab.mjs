@@ -95,6 +95,7 @@ export function compileContent(rows){
  const flags=[],events=[];
  for(const r of rows){
    check(typeof r.title==="string"&&r.title.trim()&&["inline","chat","mail","ambient"].includes(r.channel),"标题或渠道错误");
+   if(r.sample!==undefined){const p=r.sample;check(p&&typeof p==="object"&&typeof p.day==="string"&&typeof p.hm==="string"&&Number.isFinite(localTime(p.day,p.hm))&&localLabel(localTime(p.day,p.hm))===p.day+" "+p.hm&&typeof p.subject==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(p.subject)&&!["__proto__","prototype","constructor"].includes(p.subject)&&typeof p.receipt==="string"&&p.facts&&typeof p.facts==="object"&&!Array.isArray(p.facts)&&Object.values(p.facts).every(v=>v===null||typeof v==="string"||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)),"模拟样例无效："+r.id)}
    check(Array.isArray(r.variants)&&r.variants.length>=1&&r.variants.length<=16&&r.variants.every(x=>typeof x.text==="string"&&x.text.length<=1000&&Number.isInteger(x.weight)&&x.weight>=0&&x.weight<=10000),"文案或权重错误："+r.id);
    const v=r.variants.filter(x=>x.weight>0);check(v.length>0,"至少一个正权重："+r.id);
    const conditions=clone(r.conditions),nodes=[],z={id:"z",type:"end"};
@@ -114,8 +115,8 @@ export function compileContent(rows){
 export function createLab(seed=12345){return {state:initial(seed),seq:0,logs:[],outputs:[],receipts:[]}}
 export function execute(rows,pack,lab,preset,opts={}){
  const row=rows.find(r=>r.id===preset.ruleId),trigger=preset.trigger??row?.trigger;check(trigger,"未找到情境定义");
- const now=localTime(preset.day,preset.hm,opts.offset??OFFSET);check(Number.isFinite(now),"日期不合法");
- const subject=preset.subject||"demo-project",facts=clone(preset.facts??{});
+ const now=localTime(preset.day,preset.hm,opts.offset??OFFSET);check(Number.isFinite(now)&&localLabel(now,opts.offset??OFFSET)===preset.day+" "+preset.hm,"日期不合法");
+ const subject=preset.subject||"demo-project",facts=clone(preset.facts??{});check(/^[A-Za-z0-9_.:-]{1,100}$/.test(subject)&&!["__proto__","prototype","constructor"].includes(subject),"主体编号不合法");check(facts&&typeof facts==="object"&&!Array.isArray(facts)&&Object.values(facts).every(v=>v===null||typeof v==="string"||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)),"事实必须是标量对象");
  const context={global:facts,subjects:{[subject]:facts},allowedScopes:opts.allowedScopes??scopes,offsetMinutes:opts.offset??OFFSET,dailyBudget:opts.dailyBudget??30,quiet:!!opts.quiet,silenceWeight:opts.silenceWeight??0,selectionPolicy:"legacy",debug:true,...(opts.director?{director:opts.director}:{})};
  const id=opts.signalId??"lab-"+(lab.seq+1);
  const input=trigger.kind==="signal"?{kind:"signal",name:trigger.name,subject,signalId:id,now}:{kind:"tick",now};
@@ -138,7 +139,7 @@ export function simulate(rows,days=7,seed=12345,opts={}){
 }
 
 export function sampleFor(row){
- const base=presets.find(p=>p.ruleId===row.id)??row.sample??presets.find(p=>p.ruleId==="finish");
+ const base=row.sample??presets.find(p=>p.ruleId===row.id)??presets.find(p=>p.ruleId==="finish");
  return {...clone(base),id:row.id,ruleId:row.id};
 }
 export function duplicateContent(rows,id,newId){
@@ -167,7 +168,7 @@ export function simulateLife(rows,days=7,seed=12345,opts={}){
   add("morning","08:10");
   if(i===0){add("counter","09:00",{firstCount:true});add("exploreCycle","09:10");add("location","09:20");}
   if(profile==="creator"){
-    add("resume","09:30");
+    if(i%5===0||dow===1)add("resume","09:30",{hasCheckpoint:true,checkpoint:i===0?"接着改技能特效":"从第 "+(i+1)+" 天的素材检查继续"},"计时已开始 · 已有断点");
     add("finish","11:30",{confirmed:true,seconds:7200,late:false,beforeHours:hours,totalHours:hours+2},"时迹已记录 · 2h");hours+=2;
     if(i%5===0)add("bookmarkSaved","11:32");
     if(i===0){add("goalMeasure","12:00");add("messageTask","12:05")}
