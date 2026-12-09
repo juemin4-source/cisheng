@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>此生 · 体验内容工作台</title>
+<style>
+:root{color-scheme:light;--paper:#f4f2ec;--card:#fffefa;--ink:#313c35;--muted:#7b8277;--line:#e1e0d6;--accent:#436650;--soft:#e6eee3;--warn:#a64d3c;--shadow:0 2px 12px #27392b06}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}button:hover{background:var(--soft);border-color:#afc4af}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.subtle{background:none;border:0;color:var(--accent)}input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:5px;padding:7px 9px;min-width:0}input:focus,textarea:focus,select:focus{outline:2px solid #b4cbb7;outline-offset:1px}textarea{width:100%;resize:vertical}input[type=checkbox]{accent-color:var(--accent)}input[type=number]{width:72px}h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:650;letter-spacing:.04em}h2{font-size:16px;font-weight:650}h3{font-size:13px}small,.muted{color:var(--muted);font-size:12px}.mono{font:12px/1.55 ui-monospace,Consolas,monospace}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.stack{display:grid;gap:12px}.grow{flex:1;min-width:0}.shell{max-width:1480px;margin:auto;padding:22px 24px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:17px}.wordmark{letter-spacing:.17em;color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:240px minmax(360px,1fr) minmax(290px,390px);gap:14px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px;box-shadow:var(--shadow)}.sidebar{position:sticky;top:12px}.titleline{margin-bottom:12px}.catalog{max-height:68vh;overflow:auto;margin:9px -7px -6px;padding:0 4px}.catalog button{display:block;width:100%;text-align:left;white-space:normal;background:transparent;border:0;padding:10px 9px;line-height:1.35;border-radius:5px;margin:2px 0}.catalog button:hover,.catalog button.active{background:var(--soft)}.catalog button.active{box-shadow:inset 3px 0 var(--accent)}.catalog small{display:block;margin-top:4px;font-size:11px}.full{width:100%}.label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.field{min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.divider{border-top:1px solid var(--line);margin:14px 0}.variants{display:grid;gap:9px}.variant{display:grid;grid-template-columns:minmax(0,1fr) 70px 45px 28px;gap:6px;align-items:center}.variant input[type=text]{width:100%}.ratio{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);font-size:12px}.strip{height:3px;background:#e9e9e0;border-radius:2px;margin-top:4px;overflow:hidden}.strip i{display:block;background:#88a58b;height:100%}.iconbtn{padding:2px 6px;font-size:17px;color:var(--muted)}.status{min-height:25px;font-size:12px;color:var(--accent);overflow-wrap:anywhere}.status.error{color:var(--warn)}.receipt{padding:10px 12px;border:1px solid #ccd5c8;border-radius:6px;background:#f4f6ef;font-size:12px}.preview{min-height:130px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center;background:#f6f3eb}.preview .line{font-size:22px;line-height:1.55;margin:10px 0;overflow-wrap:anywhere;max-width:100%}.preview[data-channel=chat]{background:#e9f0e6;align-items:flex-start;text-align:left}.preview[data-channel=mail]{background:#fcf7e9;border-style:dashed;align-items:flex-start;text-align:left}.preview[data-channel=ambient]{background:#eee9f1}.preview .line.silent{font-size:14px;color:var(--muted)}.scroll{max-height:230px;overflow:auto}.timeline{display:grid;gap:7px}.item{border-bottom:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}.item:last-child{border:0}.item small{display:block}.log{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{border:1px solid var(--line);border-radius:6px;padding:10px}.metric strong{display:block;font-size:22px;font-weight:550;font-variant-numeric:tabular-nums}.bar{height:5px;background:#eeede5;border-radius:3px;overflow:hidden;margin:3px 0 8px}.bar span{display:block;background:#8aa18b;height:100%}.badge{font-size:11px;background:var(--soft);color:var(--accent);padding:3px 7px;border-radius:4px}.note{font-size:12px;line-height:1.65;color:var(--muted)}.bottom{margin-top:15px}.checkrow{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.checkrow label{display:flex;align-items:center;gap:3px}.dirty{color:var(--warn)}@media(max-width:1150px){.layout{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:2}.sidebar{grid-row:span 2}}@media(max-width:730px){.shell{padding:14px}.top{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.right,.sidebar{grid-column:auto;grid-row:auto;position:static}.catalog{max-height:220px}.fields{grid-template-columns:1fr 1fr}.variant{grid-template-columns:minmax(0,1fr) 65px 38px 25px}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div><div class="wordmark">THIS LIFE / EXPERIENCE LAB</div><h1>体验内容工作台</h1><p class="muted">V0.7 实际执行 · 虚拟生活事实 · 不接触正式手帐</p></div><div class="row"><span class="muted">离线单文件版</span><button id="save">保存实验存档</button><button id="restore">读取存档</button><button id="reset">恢复初稿</button></div></header>
+<div class="layout">
+<aside class="panel sidebar"><div class="row spread"><h2>情境库</h2><span id="count" class="muted"></span></div><input id="search" class="full" placeholder="搜收工、来信、彩蛋…" aria-label="搜索情境"><div id="catalog" class="catalog"></div></aside>
+<div class="stack">
+<section class="panel"><div class="row spread titleline"><h2 id="ruleTitle">文案编辑</h2><span id="editStatus" class="muted">已应用</span></div>
+<div class="fields"><label class="field"><span class="label">触发信号（预设）</span><input id="trigger" class="full mono" readonly></label><label class="field"><span class="label">表现渠道</span><select id="channel" class="full"><option value="inline">原页面</option><option value="chat">聊天</option><option value="mail">来信</option><option value="ambient">氛围 / 彩蛋</option></select></label></div>
+<div class="divider"></div><div class="row spread"><h3>候选文案</h3><button id="addVariant" class="subtle">＋ 添加一条</button></div>
+<p class="note">空白文案 = 不额外说话。权重在同一情境中归一化；真实操作回执不受影响。</p><div id="variants" class="variants"></div>
+<div class="divider"></div><div class="fields"><label><span class="label">优先级（0–100）</span><input id="priority" type="number" min="0" max="100"></label><label><span class="label">事件权重（1–10000）</span><input id="eventWeight" type="number" min="1" max="10000"></label><label><span class="label">冷却（分钟）</span><input id="cooldown" type="number" min="0" max="5256000" style="width:100%"></label><label><span class="label">一次性内容</span><span class="row"><input id="once" type="checkbox"> 每主体最多出现一次</span></label></div>
+<label class="field"><span class="label">业务条件（V0.7 条件 JSON）</span><textarea id="conditions" class="mono" rows="5" spellcheck="false"></textarea></label>
+<div class="row"><button class="primary" id="apply">编译并应用 · 重置模拟</button><button id="exportContent">导出文案 JSON</button><button id="exportPack">导出运行包</button><button id="importContent">导入文案</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<div id="status" class="status" role="status"></div></section>
+<section class="panel"><div class="row spread titleline"><h2>模拟生活</h2><span class="badge">全部是假数据</span></div>
+<div class="fields"><label><span class="label">本地日期 · 固定 UTC+8</span><input id="day" type="date" class="full"></label><label><span class="label">本地时间</span><input id="hm" type="time" class="full"></label><label><span class="label">主体 ID</span><input id="subject" class="full mono"></label><label><span class="label">随机种子（重置时使用）</span><input id="seed" type="number" value="12345" min="0" max="4294967295" style="width:100%"></label></div>
+<label><span class="label">模拟业务事实（编辑后重新触发）</span><textarea id="facts" rows="7" class="mono" spellcheck="false"></textarea></label>
+<label><span class="label">独立模拟业务回执（可编辑，不由文案引擎生成）</span><input id="receipt" class="full"></label>
+<div class="row"><label><input id="quiet" type="checkbox"> 勿扰</label><label>日预算 <input id="budget" type="number" value="30" min="0" max="50"></label><label>额外沉默权重 <input id="silence" type="number" value="0" min="0" max="10000"></label></div>
+<div id="scopes" class="checkrow"></div>
+<div class="row"><button id="single" class="primary">独立试一次</button><button id="chain">接着触发</button><button id="duplicate" disabled>重放上次信号</button><button id="tick">扫描当前时钟</button><button id="plusHour">＋1小时</button><button id="plusDay">＋1天</button></div><p class="note">独立试验从空状态开始；连续演练保留冷却、标记和信号去重。时钟不能倒退。编辑内容后需先编译。</p></section>
+</div>
+<div class="stack right">
+<section class="panel"><div class="row spread titleline"><h2>实际输出</h2><span id="time" class="muted mono">尚未触发</span></div><div id="business" class="receipt">模拟业务回执将在这里显示。</div><div style="height:9px"></div><div class="preview" id="preview" data-channel="inline"><small id="previewChannel">附加体验</small><div class="line silent" id="previewText">选择一个情境，试一次。</div><small id="entry"></small></div><p class="note" style="margin-top:8px">此处仅为渠道预览，入口名称是适配目标，不会执行真实业务。</p>
+<div class="divider"></div><div class="row spread"><h3>调度诊断</h3><span id="hit" class="muted"></span></div><pre id="diag" class="log">等待运行</pre></section>
+<section class="panel"><div class="row spread titleline"><h2>连续体验记录</h2><button id="clear" class="subtle">清空模拟</button></div><div id="timeline" class="timeline scroll"><p class="muted">尚无输出</p></div></section>
+<section class="panel"><h2 class="titleline">长期模拟</h2><p class="note">固定样本：每天早安、一次两小时计时、傍晚检查、晚安。模拟独立于上方存档，不代表实际用户习惯。</p><div class="row" style="margin:10px 0"><button data-days="1">一天</button><button data-days="7">一周</button><button data-days="30">一月</button><button data-days="365">一年</button></div><div id="sim"><p class="muted">未运行</p></div></section>
+</div></div><footer class="bottom note">内容编辑器复用原运行时；权重、优先级、权限、冷却和沉默均由其计算。此工作台不修改正式 App、不发送通知、不读取真实数据。</footer></main>
+<script>
+// Generated from V0.7 runtime and experience workbench modules. Do not hand edit.
+const runtimeModule=(()=>{
+// Experimental deterministic companion interpreter. No imports, no platform APIs.
+const MIN=60000, DAY=86400000;
+function copy(x){return JSON.parse(JSON.stringify(x))}
+
+function check(ok,msg){if(!ok)throw Error(msg)}
+
+function key(x){return typeof x==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(x)&&!["__proto__","prototype","constructor"].includes(x)}
+
+function whole(x,min,max){return Number.isSafeInteger(x)&&x>=min&&x<=max}
+
+function own(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k)}
+
+function object(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+
+function scalar(v){return v===null||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)||typeof v==="string"&&v.length<=1000}
+function templateParts(text){
+  const out=[];let pos=0;const re=/\{\{(fact|local)\.([A-Za-z0-9_.:-]{1,100})\|([^{}\r\n]{1,160})\}\}/g;let m;
+  while((m=re.exec(text))!==null){const before=text.slice(pos,m.index);check(!/\{\{|\}\}/.test(before),"malformed template");out.push({literal:before},{source:m[1],name:m[2],fallback:m[3]});pos=re.lastIndex}
+  const tail=text.slice(pos);check(!/\{\{|\}\}/.test(tail),"malformed template");out.push({literal:tail});return out
+}
+function validateTemplate(text,facts,locals){for(const p of templateParts(text))if(p.source)check((p.source==="fact"?facts:locals).has(p.name),"unknown template variable "+p.name)}
+function renderTemplate(text,facts,locals){return templateParts(text).map(p=>{if(p.literal!==undefined)return p.literal;const src=p.source==="fact"?facts:locals;const v=own(src,p.name)?src[p.name]:undefined;return scalar(v)&&v!==null&&v!==""?String(v):p.fallback}).join("").slice(0,4000)}
+function conditionValues(c,facts,locals){return c.source==="local"?locals:facts}
+function nextWake(state){let next=null;for(const i of state.instances)if(["scheduled","paused","awaiting","offered","action_pending"].includes(i.status)){const at=i.status==="awaiting"?i.awaitReceipt.deadline:["offered","action_pending"].includes(i.status)?i.action.deadline:i.dueAt;if(next===null||at<next)next=at}return next}
+// Optional director policy. Costs describe authored optional interruptions, not business reminders.
+function directorPolicy(context){
+ if(context.director===undefined)return null;const p=context.director;
+ check(object(p)&&["free","busy","focus"].includes(p.attention)&&whole(p.hourBudget,0,100)&&whole(p.minGapMs,0,3600000)&&whole(p.topicWindow,0,12)&&whole(p.maxInterrupt,0,3),"bad director policy");return p
+}
+function eventStyle(d){return d.style??{topic:"general",channel:"chat",cost:1,interrupt:0}}
+function directorGate(p,history,d,now){
+ if(!p)return true;const style=eventStyle(d),limit=Math.min(p.maxInterrupt,p.attention==="focus"?0:p.attention==="busy"?1:3);
+ if(style.interrupt>limit||p.attention==="focus"&&style.cost>1)return false;
+ const recent=history.filter(x=>now-x.at<3600000);
+ if(recent.reduce((sum,x)=>sum+x.cost,0)+style.cost>p.hourBudget)return false;
+ return !history.length||now-history[history.length-1].at>=p.minGapMs
+}
+function diversityFactor(p,history,d){if(!p||!p.topicWindow)return 100;const topic=eventStyle(d).topic,n=history.slice(-p.topicWindow).filter(x=>x.topic===topic).length;return Math.max(20,Math.floor(100/(1+n)))}
+
+
+function calendarMatches(t,day){
+ const date=new Date(day*DAY),month=date.getUTCMonth()+1,dom=date.getUTCDate(),last=new Date(Date.UTC(date.getUTCFullYear(),month,0)).getUTCDate();
+ if(t.rule==="weekly")return t.days.includes(date.getUTCDay());
+ if(t.rule==="monthly")return dom===(t.missing==="last"?Math.min(t.day,last):t.day);
+ if(month!==t.month)return false;
+ return dom===(t.missing==="last"?Math.min(t.day,last):t.day)
+}
+const preparedIndexes=new WeakMap();
+function buildIndex(pack){
+ const definitions=new Map(),signals=new Map(),windows=Array.from({length:24},()=>[]);
+ for(const d of pack.events){definitions.set(d.id,d);if(d.trigger.kind==="signal"){const name=d.trigger.name;if(!signals.has(name))signals.set(name,[]);signals.get(name).push(d)}if(["window","calendar"].includes(d.trigger.kind))for(let h=Math.floor(d.trigger.start/60);h<=Math.floor((d.trigger.end-1)/60);h++)windows[h].push(d)}
+ return {definitions,signals,windows,assets:new Map((pack.assets??[]).map(a=>[a.id,a])),flags:new Map((pack.flags??[]).map(a=>[a.id,a])),nodes:new Map(pack.events.map(d=>[d.id,new Map(d.nodes.map(n=>[n.id,n]))]))}
+}
+function prepare(input){const p=compile(input);function freeze(o){if(o&&typeof o==="object"){for(const v of Object.values(o))freeze(v);Object.freeze(o)}}freeze(p);preparedIndexes.set(p,buildIndex(p));return p}
+function flagKey(d,subject,id){return JSON.stringify([d.scope,d.subject,subject,id])}
+function declaredFlagValue(f,v){return f&&f.values.some(x=>x===v)}
+function drawLine(s,d,i,n){
+ if(n.selection!=="shuffle")return n.lines[Math.floor(rand(s)*n.lines.length)];
+ s.bags=s.bags??{};const id=JSON.stringify([d.id,d.version,i.subject,n.id]);let bag=own(s.bags,id)?s.bags[id]:{remaining:[],last:-1};
+ if(!bag.remaining.length){bag.remaining=n.lines.map((_,j)=>j);for(let j=bag.remaining.length-1;j>0;j--){const k=Math.floor(rand(s)*(j+1));[bag.remaining[j],bag.remaining[k]]=[bag.remaining[k],bag.remaining[j]]}if(bag.remaining.length>1&&bag.remaining[0]===bag.last){const k=1+Math.floor(rand(s)*(bag.remaining.length-1));[bag.remaining[0],bag.remaining[k]]=[bag.remaining[k],bag.remaining[0]]}}
+ bag.last=bag.remaining.shift();s.bags[id]=bag;return n.lines[bag.last]
+}
+function arcKey(id,subject){return JSON.stringify([id,subject])}
+function compile(input){
+  const pack=copy(input);check(object(pack)&&pack.schema===1&&Array.isArray(pack.events)&&pack.events.length>0&&pack.events.length<=5000,"bad pack");
+  const defs=new Map(), facts=new Set(pack.facts??[]), scopes=new Set(pack.scopes??[]),locals=new Set(pack.locals??[]), assets=new Map();
+  for(const list of [pack.facts??[],pack.scopes??[],pack.locals??[]])check(Array.isArray(list)&&list.length<=256&&new Set(list).size===list.length&&list.every(key),"bad registry");
+  check(Array.isArray(pack.assets??[])&&(pack.assets??[]).length<=10000,"bad asset registry");
+  for(const a of pack.assets??[]){check(object(a)&&key(a.id)&&!assets.has(a.id)&&["image","voice","music","animation"].includes(a.kind)&&whole(a.version,1,999999)&&Object.keys(a).every(k=>["id","kind","version"].includes(k)),"bad asset");assets.set(a.id,a)}
+  const arcDefs=new Map(),capDefs=new Map();
+  for(const [list,max] of [[pack.arcs??[],256],[pack.capabilities??[],256]])check(Array.isArray(list)&&list.length<=max,"bad registry");
+  for(const x of pack.arcs??[]){check(object(x)&&key(x.id)&&!arcDefs.has(x.id)&&scopes.has(x.scope)&&["global","subject"].includes(x.subject)&&Array.isArray(x.stages)&&x.stages.length>=2&&x.stages.length<=32&&new Set(x.stages).size===x.stages.length&&x.stages.every(key)&&Object.keys(x).every(k=>["id","scope","subject","stages"].includes(k)),"bad arc");arcDefs.set(x.id,x)}
+  for(const x of pack.capabilities??[]){check(object(x)&&key(x.id)&&!capDefs.has(x.id)&&whole(x.version,1,999999)&&scopes.has(x.scope)&&["global","subject"].includes(x.subject)&&Object.keys(x).every(k=>["id","version","scope","subject"].includes(k)),"bad capability");capDefs.set(x.id,x)}
+  const flagDefs=new Map();
+ check(Array.isArray(pack.flags??[])&&(pack.flags??[]).length<=256,"bad flag registry");
+ for(const f of pack.flags??[]){check(object(f)&&key(f.id)&&!flagDefs.has(f.id)&&scopes.has(f.scope)&&["global","subject"].includes(f.subject)&&Array.isArray(f.values)&&f.values.length>=1&&f.values.length<=16&&f.values.every(v=>typeof v==="boolean"||typeof v==="string"&&key(v))&&new Set(f.values).size===f.values.length&&Object.keys(f).every(k=>["id","scope","subject","values"].includes(k)),"bad flag");flagDefs.set(f.id,f)}
+ function flagFor(id,d){const f=flagDefs.get(id);check(f&&f.scope===d.scope&&f.subject===d.subject,"flag outside declared scope");return f}
+ function cond(c,allowLocal=false,d,depth=0){check(object(c)&&depth<=6,"invalid condition depth");if(["all","any","not"].includes(c.op)){if(c.op==="not"){check(object(c.condition),"missing not condition");cond(c.condition,allowLocal,d,depth+1)}else{check(Array.isArray(c.conditions)&&c.conditions.length>=1&&c.conditions.length<=8,"bad composite");for(const sub of c.conditions)cond(sub,allowLocal,d,depth+1)}return}check(["eq","gte","exists","lte","lt","gt","neq"].includes(c.op),"invalid condition");if(c.source==="flag"){const f=flagFor(c.fact,d);check(c.op==="exists"||c.op==="eq"&&declaredFlagValue(f,c.value),"bad flag condition");return}check((c.source===undefined||c.source==="fact"||allowLocal&&c.source==="local")&&(c.source==="local"?locals:facts).has(c.fact),"invalid condition");if(["gte","lte","lt","gt"].includes(c.op))check(typeof c.value==="number"&&Number.isFinite(c.value),"invalid number");if(["eq","neq"].includes(c.op))check(scalar(c.value),"invalid literal")}
+  for(const d of pack.events){
+    check(key(d.id)&&whole(d.version,1,999999)&&!defs.has(d.id)&&scopes.has(d.scope),"bad definition identity");
+    check(["global","subject"].includes(d.subject)&&whole(d.weight,1,10000)&&whole(d.priority,0,100)&&whole(d.cooldownMinutes,0,5256000)&&whole(d.ttlMinutes,1,5256000),"invalid policy");
+    check(Array.isArray(d.conditions)&&d.conditions.length<=32,"bad conditions");d.conditions.forEach(c=>cond(c,false,d));if(d.salience!==undefined){check(Array.isArray(d.salience)&&d.salience.length<=8,"bad salience");for(const x of d.salience){check(object(x)&&whole(x.bonus,1,100),"bad salience bonus");cond(x.condition,false,d)}}if(d.mutex!==undefined)check(key(d.mutex),"bad mutex");
+    if(d.arc!==undefined){const x=arcDefs.get(d.arc.id);check(x&&x.scope===d.scope&&x.subject===d.subject&&x.stages.includes(d.arc.stage),"bad arc membership")}
+    if(d.style!==undefined)check(object(d.style)&&key(d.style.topic)&&["chat","letter","voice","call","scene"].includes(d.style.channel)&&whole(d.style.cost,1,10)&&whole(d.style.interrupt,0,3),"bad event style");
+    const t=d.trigger;check(object(t)&&["window","signal","followup","calendar"].includes(t.kind),"invalid trigger");
+    if(["window","calendar"].includes(t.kind))check(d.subject==="global"&&whole(t.start,0,1439)&&whole(t.end,1,1440)&&t.start<t.end,"invalid window");
+    if(t.kind==="calendar"){
+      check(["weekly","monthly","annual"].includes(t.rule),"bad calendar rule");
+      if(t.rule==="weekly")check(Array.isArray(t.days)&&t.days.length>=1&&t.days.length<=7&&new Set(t.days).size===t.days.length&&t.days.every(x=>whole(x,0,6)),"bad weekdays");
+      else{check(["skip","last"].includes(t.missing)&&whole(t.day,1,31),"bad calendar day");if(t.rule==="annual")check(whole(t.month,1,12)&&t.day<=new Date(Date.UTC(2000,t.month,0)).getUTCDate(),"bad annual date")}
+    }
+    if(t.kind==="signal")check(key(t.name),"invalid signal");
+    check(Array.isArray(d.nodes)&&d.nodes.length>0&&d.nodes.length<=100&&key(d.entry),"invalid graph");
+    const nodes=new Map();
+    for(const n of d.nodes){check(key(n.id)&&!nodes.has(n.id),"duplicate node");nodes.set(n.id,n)}
+    function edges(n){
+      switch(n.type){
+        case "say":check(Array.isArray(n.lines)&&n.lines.length>0&&n.lines.length<=100&&n.lines.every(l=>typeof l==="string"&&l.length>0&&l.length<=1000),"bad lines");n.lines.forEach(l=>validateTemplate(l,facts,locals));if(n.selection!==undefined)check(n.selection==="shuffle"&&new Set(n.lines).size===n.lines.length,"bad shuffle lines");return [n.next];
+        case "mark":{const f=flagFor(n.flag,d);check(n.clear===true?n.value===undefined:declaredFlagValue(f,n.value)&&n.clear===undefined,"bad flag write");return [n.next]}
+        case "advance":{const x=arcDefs.get(d.arc?.id);check(x&&nodes.get(n.next)?.type==="end","advance must terminate arc scene");const pos=x.stages.indexOf(d.arc.stage);check(n.to===x.stages[pos+1]||pos===x.stages.length-1&&n.to===null,"invalid arc transition");return [n.next]}
+        case "offer":{const x=capDefs.get(n.capability);check(x&&x.scope===d.scope&&x.subject===d.subject&&typeof n.label==="string"&&n.label.length>=1&&n.label.length<=100&&whole(n.timeoutMs,1000,300000),"bad offer");return [n.success,n.failure,n.decline]}
+        case "wait":check(whole(n.ms,1,300000),"bad wait");return [n.next];
+        case "cue":check(assets.has(n.asset)&&assets.get(n.asset).kind===n.kind&&["show","play","stop","hide"].includes(n.action)&&(["image","animation"].includes(n.kind)?["show","hide"].includes(n.action):["play","stop"].includes(n.action)),"bad cue");if(n.await!==undefined){check(object(n.await)&&n.action==="play"&&["voice","music"].includes(n.kind)&&whole(n.await.timeoutMs,1,300000)&&key(n.await.failure),"bad cue await");return [n.next,n.await.failure]}return [n.next];
+        case "set":check(locals.has(n.name)&&scalar(n.value),"bad local assignment");return [n.next];
+        case "random":check(Array.isArray(n.paths)&&n.paths.length>=2&&n.paths.length<=16&&n.paths.every(p=>object(p)&&whole(p.weight,1,10000)&&key(p.next)),"bad random");return n.paths.map(p=>p.next);
+        case "choice":check(Array.isArray(n.options)&&n.options.length>=2&&n.options.length<=8&&new Set(n.options.map(o=>o.id)).size===n.options.length&&n.options.every(o=>key(o.id)&&typeof o.label==="string"&&o.label.length>0&&o.label.length<=100),"bad options");if(n.saveAs!==undefined)check(locals.has(n.saveAs),"bad choice variable");return n.options.map(o=>o.next);
+        case "branch":cond(n.condition,true,d);return [n.yes,n.no];
+        case "schedule":check(key(n.event)&&whole(n.delayMinutes,1,5256000),"bad schedule");if(n.carry!==undefined)check(Array.isArray(n.carry)&&n.carry.length<=32&&new Set(n.carry).size===n.carry.length&&n.carry.every(v=>locals.has(v)),"bad carry");return [n.next];
+        case "end":return [];
+        default:throw Error("unknown instruction "+n.type)
+      }
+    }
+    const done=new Set(),active=new Set();
+    function visit(id){check(nodes.has(id),"missing node "+id);check(!active.has(id),"node cycle");if(done.has(id))return;active.add(id);edges(nodes.get(id)).forEach(visit);active.delete(id);done.add(id)}
+    visit(d.entry);check(done.size===nodes.size,"unreachable node");defs.set(d.id,d)
+  }
+  const visited=new Set(),active=new Set();
+  function visitSchedule(id){check(!active.has(id),"schedule cycle");if(visited.has(id))return;active.add(id);const d=defs.get(id);for(const n of d.nodes.filter(n=>n.type==="schedule")){const child=defs.get(n.event);check(child&&child.trigger.kind==="followup"&&child.subject===d.subject&&child.scope===d.scope,"invalid followup");check(JSON.stringify(child.arc??null)===JSON.stringify(d.arc??null),"followup must share arc stage");visitSchedule(child.id)}active.delete(id);visited.add(id)}
+  for(const id of defs.keys())visitSchedule(id);
+  return pack
+}
+
+function initial(seed=12345){check(whole(seed,0,4294967295),"bad seed");return {schema:1,revision:0,now:0,seed,seq:0,instances:[],inbox:[],attempts:[],signals:[],starts:[]}}
+
+function rand(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296}
+
+function dayAt(now,offset){return Math.floor((now+offset*MIN)/DAY)}
+
+// Three-valued logic: unknown must stay unknown under NOT.
+function testCondition(c,values){if(!own(values,c.fact)||values[c.fact]===undefined)return c.op==="exists"?false:null;const v=values[c.fact];if(c.op==="exists")return true;if(c.op==="eq")return v===c.value;if(c.op==="neq")return v!==c.value;if(typeof v!=="number"||!Number.isFinite(v))return null;switch(c.op){case "gte":return v>=c.value;case "lte":return v<=c.value;case "gt":return v>c.value;case "lt":return v<c.value;default:return null}}
+
+function transition(pack,previous,input,context){
+  check(previous.schema===1&&whole(input.now,previous.now,8640000000000000),"clock moved backwards / invalid time");
+  check(object(context)&&Array.isArray(context.allowedScopes)&&whole(context.offsetMinutes,-840,840)&&whole(context.dailyBudget,0,50),"invalid context");
+  const s=copy(previous), now=input.now, day=dayAt(now,context.offsetMinutes), idx=preparedIndexes.get(pack)??buildIndex(pack),defs=idx.definitions;
+  const director=directorPolicy(context);
+  // Record only bounded start metadata, no fact values or content. Existing snapshots start with empty director history.
+  if(director||s.directorHistory)s.directorHistory=(s.directorHistory??[]).filter(x=>now-x.at<86400000).slice(-1200);
+  const history=s.directorHistory??[];
+  s.now=now;s.revision++;
+  // Retain all local days reachable under supported UTC offsets.
+  const earliestDay=dayAt(now,-840);
+  s.attempts=s.attempts.filter(a=>Number(a.slice(a.lastIndexOf(":")+1))>=earliestDay);
+  s.starts=s.starts.filter(t=>dayAt(t,840)>=earliestDay);
+  const attempts=new Set(s.attempts),signalIds=new Set(s.signals),outputIds=new Set(s.inbox.map(m=>m.id));
+  const log=[];const assets=idx.assets,latestStarts=new Map(),activeBySubject=new Map(),activeStatuses=["scheduled","waiting","running","paused","awaiting","offered","action_pending"];
+  const instKey=(d,subject)=>JSON.stringify([d,subject]);
+  function indexInstance(i){if(i.startedAt!==null){const k=instKey(i.definition,i.subject);latestStarts.set(k,Math.max(latestStarts.get(k)??-1,i.startedAt))}if(activeStatuses.includes(i.status)){if(!activeBySubject.has(i.subject))activeBySubject.set(i.subject,[]);activeBySubject.get(i.subject).push(i)}}
+  for(const i of s.instances)indexInstance(i);
+  function flagsFor(d,subject){const out=Object.create(null);for(const f of idx.flags.values()){if(f.scope!==d.scope||f.subject!==d.subject)continue;const k=flagKey(d,subject,f.id);if(own(s.flags,k)&&declaredFlagValue(f,s.flags[k]))out[f.id]=s.flags[k]}return out}
+  function truth(c,d,subject,locals){if(c.op==="not"){const v=truth(c.condition,d,subject,locals);return v===null?null:!v}if(c.op==="all"||c.op==="any"){let unknown=false;for(const x of c.conditions){const v=truth(x,d,subject,locals);if(c.op==="all"&&v===false)return false;if(c.op==="any"&&v===true)return true;if(v===null)unknown=true}return unknown?null:c.op==="all"}return testCondition(c,c.source==="flag"?flagsFor(d,subject):conditionValues(c,values(d,subject),locals))}
+  function matches(c,d,subject,locals){return truth(c,d,subject,locals)===true}
+  if(s.bags)for(const k of Object.keys(s.bags)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.bags[k]}
+  if(s.fairness)for(const k of Object.keys(s.fairness)){const [id,v]=JSON.parse(k);if(defs.get(id)?.version!==v)delete s.fairness[k]}
+  const find=id=>s.instances.find(i=>i.id===id);
+  function values(d,subject){return d.subject==="global"?(context.global??{}):own(context.subjects,subject)?context.subjects[subject]:undefined}
+  function authorized(d,subject){return context.allowedScopes.includes(d.scope)&&object(values(d,subject))}
+  function arcOf(d,subject){return d.arc&&s.arcs?.[arcKey(d.arc.id,subject)]}
+  function arcEligible(d,subject){const x=arcOf(d,subject);return !d.arc||x?.status==="active"&&x.stage===d.arc.stage}
+  function eligible(d,subject){return authorized(d,subject)&&arcEligible(d,subject)&&d.conditions.every(c=>matches(c,d,subject,{}))}
+  function capabilityAllowed(d,id){const x=(pack.capabilities??[]).find(v=>v.id===id);return !!x&&(context.capabilities??[]).some(v=>v.id===id&&v.version===x.version)&&context.allowedScopes.includes(d.scope)}
+  function sameArc(i,d){return !d.arc||arcEligible(d,i.subject)&&arcOf(d,i.subject).generation===i.arcGeneration}
+  function budget(){return !context.quiet&&s.starts.filter(t=>dayAt(t,context.offsetMinutes)===day).length<context.dailyBudget}
+  function cooldown(d,subject){const last=latestStarts.get(instKey(d.id,subject));return last===undefined||now-last>=d.cooldownMinutes*MIN}
+  function busy(d,subject){return (activeBySubject.get(subject)??[]).some(i=>activeStatuses.includes(i.status)&&(i.definition===d.id||d.mutex!==undefined&&defs.get(i.definition)?.mutex===d.mutex))}
+  function cancel(i,reason,except=null){if(i.id===except)return;if(activeStatuses.includes(i.status)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason=reason;log.push({event:"cancel",id:i.id,reason})}for(const child of s.instances.filter(x=>x.parent===i.id))cancel(child,reason,except)}
+  function emit(i,kind,payload){const id=i.id+":"+i.node+":"+kind;check(!outputIds.has(id),"duplicate output");outputIds.add(id);s.inbox.push({id,instance:i.id,at:now,kind,...payload});return id}
+  function create(d,subject,due,parent=null,locals={}){check(whole(due,now,8640000000000000)&&whole(due+d.ttlMinutes*MIN, due,8640000000000000),"invalid due time");const i={id:"i"+(++s.seq),definition:d.id,version:d.version,subject,parent,node:d.entry,status:"scheduled",dueAt:due,expiresAt:due+d.ttlMinutes*MIN,startedAt:null,answer:null,locals:copy(locals)};if(d.arc)i.arcGeneration=arcOf(d,subject).generation;s.instances.push(i);indexInstance(i);return i}
+  function run(i,d){i.status="running";i.locals=i.locals??{};const nodes=idx.nodes.get(d.id);for(let k=0;k<101;k++){const n=nodes.get(i.node);check(n,"bad saved node");switch(n.type){
+    case "say":emit(i,"say",{text:renderTemplate(drawLine(s,d,i,n),values(d,i.subject),i.locals)});i.node=n.next;break;
+    case "advance":{const x=arcOf(d,i.subject);check(sameArc(i,d),"stale arc");x.stage=n.to??x.stage;x.status=n.to===null?"completed":"active";x.updatedAt=now;for(const peer of s.instances)if(peer.id!==i.id&&peer.subject===i.subject&&peer.arcGeneration===i.arcGeneration&&defs.get(peer.definition)?.arc?.id===d.arc.id&&activeStatuses.includes(peer.status))cancel(peer,"arc_advanced",i.id);log.push({event:"arc_advance",id:d.arc.id,subject:i.subject,stage:x.stage,status:x.status});i.node=n.next;break}
+    case "offer":{if(!capabilityAllowed(d,n.capability)){i.node=n.failure;break}const cap=pack.capabilities.find(x=>x.id===n.capability);const id=emit(i,"offer",{capability:cap.id,capabilityVersion:cap.version,label:n.label});i.action={id,capability:cap.id,version:cap.version,deadline:Math.min(i.expiresAt,now+n.timeoutMs)};i.status="offered";return}
+    case "wait":i.node=n.next;i.dueAt=now+n.ms;i.status="paused";log.push({event:"pause",id:i.id,dueAt:i.dueAt});return;
+    case "cue":{const a=assets.get(n.asset);const deadline=n.await?Math.min(i.expiresAt,now+n.await.timeoutMs):null;const id=emit(i,"cue",{asset:a.id,assetVersion:a.version,media:a.kind,action:n.action,...(n.await?{awaitUntil:deadline}:{})});if(n.await){i.status="awaiting";i.awaitReceipt={id,deadline,success:n.next,failure:n.await.failure};log.push({event:"await_receipt",id:i.id,receipt:id});return}i.node=n.next;break}
+    case "set":i.locals[n.name]=n.value;i.node=n.next;break;
+    case "mark":{s.flags=s.flags??{};const k=flagKey(d,i.subject,n.flag);if(n.clear===true)delete s.flags[k];else s.flags[k]=n.value;i.node=n.next;break}
+    case "random":{let r=rand(s)*n.paths.reduce((sum,p)=>sum+p.weight,0);let target=n.paths[n.paths.length-1];for(const p of n.paths){if(r<p.weight){target=p;break}r-=p.weight}i.node=target.next;break}
+    case "choice":emit(i,"choice",{options:copy(n.options.map(o=>({id:o.id,label:o.label})))});i.status="waiting";return;
+    case "branch":i.node=matches(n.condition,d,i.subject,i.locals)?n.yes:n.no;break;
+    case "schedule":{const child=defs.get(n.event);if(!busy(child,i.subject)){const carry={};for(const v of n.carry??[])if(own(i.locals,v))carry[v]=i.locals[v];create(child,i.subject,now+n.delayMinutes*MIN,i.id,carry)}i.node=n.next;break}
+    case "end":i.status="done";log.push({event:"done",id:i.id});return;
+    default:throw Error("bad node")
+  }}throw Error("step limit")}
+  function start(i,d){i.startedAt=now;latestStarts.set(instKey(d.id,i.subject),now);s.starts.push(now);if(director||s.directorHistory){const style=eventStyle(d);history.push({at:now,definition:d.id,topic:style.topic,channel:style.channel,cost:style.cost,interrupt:style.interrupt});if(history.length>1200)history.shift()}log.push({event:"start",id:i.id,definition:d.id,subject:i.subject});run(i,d)}
+  // Recheck even when quiet; stale or revoked instances must never resume.
+  for(const i of s.instances.slice()){
+    if(!activeStatuses.includes(i.status))continue;
+    const d=defs.get(i.definition);
+    if(!d||d.version!==i.version){cancel(i,"version");continue}
+    if(now>=i.expiresAt){cancel(i,"expired");continue}
+    if(!authorized(d,i.subject)){cancel(i,"scope_or_subject");continue}
+    if(!sameArc(i,d)){cancel(i,"arc_inactive");continue}
+    if(["offered","action_pending"].includes(i.status)&&!capabilityAllowed(d,i.action.capability)){cancel(i,"capability_revoked");continue}
+    if(["waiting","paused","awaiting","offered","action_pending"].includes(i.status)&&!eligible(d,i.subject))cancel(i,"facts_changed");
+  }
+  function finishReceipt(i,success){const r=i.awaitReceipt;i.node=success?r.success:r.failure;delete i.awaitReceipt;log.push({event:"receipt",id:i.id,success});run(i,defs.get(i.definition))}
+  function finishAction(i,outcome){const d=defs.get(i.definition),n=idx.nodes.get(d.id).get(i.node);i.node=n[outcome];delete i.action;log.push({event:"action_result",id:i.id,outcome});run(i,d)}
+  if(input.kind==="arc_control"){
+    const x=(pack.arcs??[]).find(v=>v.id===input.arc);check(x&&context.allowedScopes.includes(x.scope),"arc not authorized");const subject=x.subject==="global"?"global":input.subject;check(key(subject)&&(x.subject==="global"||own(context.subjects,subject)&&object(context.subjects[subject])),"invalid arc subject");s.arcs=s.arcs??{};const k=arcKey(x.id,subject),old=s.arcs[k],op=input.operation;
+    if(op==="start"||op==="restart"){check(op==="start"?!old:old&&["completed","abandoned"].includes(old.status),"invalid arc start");s.arcs[k]={id:x.id,subject,generation:(old?.generation??0)+1,stage:x.stages[0],status:"active",updatedAt:now}}
+    else{check(old&&((op==="pause"&&old.status==="active")||(op==="resume"&&old.status==="paused")||(op==="abandon"&&["active","paused"].includes(old.status))),"invalid arc control");old.status=op==="pause"?"paused":op==="resume"?"active":"abandoned";old.updatedAt=now;if(op!=="resume")for(const i of s.instances)if(i.subject===subject&&i.arcGeneration===old.generation&&defs.get(i.definition)?.arc?.id===x.id&&activeStatuses.includes(i.status))cancel(i,"arc_"+op)}
+    log.push({event:"arc_control",arc:x.id,subject,operation:op})
+  }else if(input.kind==="action_decision"||input.kind==="action_result"){
+    const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};
+    check(i&&i.action?.id===input.actionId,"stale action");check(now<i.action.deadline,"expired action");
+    if(input.kind==="action_decision"){check(i.status==="offered"&&typeof input.accept==="boolean","invalid action decision");if(input.accept){i.status="action_pending";log.push({event:"action_confirmed",id:i.id,action:i.action.id})}else finishAction(i,"decline")}
+    else{check(i.status==="action_pending"&&typeof input.success==="boolean","invalid action result");finishAction(i,input.success?"success":"failure")}
+  }else if(input.kind==="receipt"){const i=find(input.instance);if(i?.status==="cancelled"&&log.some(x=>x.event==="cancel"&&x.id===i.id))return {state:s,log,nextWakeAt:nextWake(s)};check(i&&i.status==="awaiting"&&i.awaitReceipt.id===input.receipt&&typeof input.success==="boolean","stale receipt");check(!context.quiet,"receipt deferred by quiet");const completedAt=input.completedAt??now;check(whole(completedAt,0,now),"invalid completion time");finishReceipt(i,input.success&&completedAt<i.awaitReceipt.deadline)}
+  else if(input.kind==="cancel"){const i=find(input.instance);check(i,"unknown instance");cancel(i,"user")}
+  else if(input.kind==="choose"){
+    const i=find(input.instance);check(i&&i.status==="waiting","choice unavailable");const d=defs.get(i.definition);check(eligible(d,i.subject),"choice no longer eligible");
+    const node=d.nodes.find(n=>n.id===i.node);check(input.choiceId===i.id+":"+i.node+":choice","stale choice");const option=node.options.find(o=>o.id===input.option);check(option,"unknown option");
+    i.answer=option.id;if(node.saveAs!==undefined){i.locals=i.locals??{};i.locals[node.saveAs]=option.id}i.node=option.next;run(i,d)
+  } else if(input.kind==="tick"||input.kind==="signal"){
+    for(const i of s.instances.filter(i=>["offered","action_pending"].includes(i.status)&&i.action.deadline<=now)){if(i.status==="action_pending")cancel(i,"action_outcome_unknown");else if(i.status==="offered"&&!context.quiet)finishAction(i,"failure")}
+    for(const i of s.instances.filter(i=>i.status==="awaiting"&&i.awaitReceipt.deadline<=now)){if(i.status==="awaiting"&&!context.quiet)finishReceipt(i,false)}
+    // Resume committed performances before new starts. Quiet defers them, TTL still applies.
+    for(const i of s.instances.filter(i=>i.status==="paused"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
+      if(i.status!=="paused"||context.quiet)continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}log.push({event:"resume",id:i.id});run(i,d)
+    }
+    // Due followups outrank new optional events. Never accumulate expired windows.
+    for(const i of s.instances.filter(i=>i.status==="scheduled"&&i.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id))){
+      if(i.status!=="scheduled")continue;const d=defs.get(i.definition);if(!eligible(d,i.subject)){cancel(i,"facts_changed");continue}
+      if(!budget())break;if(!directorGate(director,history,d,now))continue;if(!cooldown(d,i.subject)){cancel(i,"cooldown");continue}start(i,d)
+    }
+    let candidates=[];
+    if(input.kind==="signal"){
+      check(key(input.name)&&key(input.signalId)&&key(input.subject??"global"),"bad signal");
+      if(!signalIds.has(input.signalId)){s.signals.push(input.signalId);signalIds.add(input.signalId);candidates=(idx.signals.get(input.name)??[]).map(d=>({d,subject:d.subject==="global"?"global":input.subject})).filter(c=>c.subject)}
+    }else{
+      const minute=Math.floor((now+context.offsetMinutes*MIN)/MIN)-day*1440;
+      candidates=idx.windows[Math.floor(minute/60)].filter(d=>d.trigger.start<=minute&&minute<d.trigger.end&&(d.trigger.kind!=="calendar"||calendarMatches(d.trigger,day))).map(d=>({d,subject:"global",attempt:d.id+":"+day})).filter(c=>!attempts.has(c.attempt))
+    }
+    const counts={considered:candidates.length,scope:0,conditions:0,cooldown:0,busy:0,eligible:0,priorityFiltered:0,director:0,budgetBlocked:false,selected:null};
+    candidates=candidates.filter(c=>{if(!authorized(c.d,c.subject)){counts.scope++;return false}if(!eligible(c.d,c.subject)){counts.conditions++;return false}if(!cooldown(c.d,c.subject)){counts.cooldown++;return false}if(busy(c.d,c.subject)){counts.busy++;return false}if(!directorGate(director,history,c.d,now)){counts.director++;return false}return true});
+    counts.eligible=candidates.length;counts.budgetBlocked=!budget();
+    if(!counts.budgetBlocked&&candidates.length){
+      const p=Math.max(...candidates.map(c=>c.d.priority));const top=candidates.filter(c=>c.d.priority===p);counts.priorityFiltered=candidates.length-top.length;
+      // Mark every eligible window opportunity considered, including silence.
+      for(const c of candidates)if(c.attempt){s.attempts.push(c.attempt);attempts.add(c.attempt)}
+      const balanced=context.selectionPolicy==="balanced";if(balanced)s.fairness=s.fairness??{};
+      const fairKey=c=>JSON.stringify([c.d.id,c.d.version]);
+      const weight=c=>{if(!balanced)return c.d.weight*(director?diversityFactor(director,history,c.d):1);const age=own(s.fairness,fairKey(c))?s.fairness[fairKey(c)]:0;const bonus=(c.d.salience??[]).reduce((sum,x)=>sum+(matches(x.condition,c.d,c.subject,{})?x.bonus:0),0);return c.d.weight*(4+age)*(100+bonus)*(director?diversityFactor(director,history,c.d):1)};
+      const weighted=top.map(c=>({c,w:weight(c)}));
+      const silence=(whole(context.silenceWeight,0,10000)?context.silenceWeight:0)*(balanced?400:1)*(director?100:1);
+      let r=rand(s)*(silence+weighted.reduce((n,x)=>n+x.w,0)), selected;
+      for(const x of weighted){if(r<x.w){selected=x.c;break}r-=x.w}
+      if(balanced)for(const c of top){const k=fairKey(c);s.fairness[k]=c===selected?0:Math.min(20,(own(s.fairness,k)?s.fairness[k]:0)+1)}
+      if(selected){counts.selected=selected.d.id;start(create(selected.d,selected.subject,now),selected.d)}else log.push({event:"silence"})
+    }
+    if(context.debug===true)log.push({event:"selection",...counts});
+  }else throw Error("unknown input");
+  return {state:s,log,nextWakeAt:nextWake(s)}
+}
+
+function samplePack(){
+  const base={version:1,subject:"global",scope:"daily",weight:100,priority:10,cooldownMinutes:0,ttlMinutes:1440,conditions:[],entry:"a"};
+  const end={id:"z",type:"end"};
+  return {schema:1,facts:["minutes","active","wantsFollowup"],scopes:["daily","work"],events:[
+    {...base,id:"morning",trigger:{kind:"window",start:420,end:600},nodes:[{id:"a",type:"say",lines:["早安。","早啊，今天也慢慢来。"],next:"z"},end]},
+    {...base,id:"evening",trigger:{kind:"window",start:1260,end:1410},nodes:[{id:"a",type:"say",lines:["晚安，明天见。"],next:"z"},end]},
+    {...base,id:"lunch",trigger:{kind:"window",start:690,end:780},cooldownMinutes:10080,nodes:[{id:"a",type:"say",lines:["今天准备吃什么呀？"],next:"b"},{id:"b",type:"choice",options:[{id:"yes",label:"下午再问我吧",next:"c"},{id:"no",label:"不聊这个啦",next:"z"}]},{id:"c",type:"schedule",event:"lunch_follow",delayMinutes:120,next:"z"},end]},
+    {...base,id:"lunch_follow",trigger:{kind:"followup"},ttlMinutes:180,nodes:[{id:"a",type:"say",lines:["后来决定吃什么啦？"],next:"z"},end]},
+    {...base,id:"work_end",scope:"work",subject:"subject",trigger:{kind:"signal",name:"session.finished"},conditions:[{fact:"minutes",op:"gte",value:60}],cooldownMinutes:30,nodes:[{id:"a",type:"say",lines:["收工！","辛苦啦。"],next:"b"},{id:"b",type:"branch",condition:{fact:"active",op:"eq",value:true},yes:"c",no:"z"},{id:"c",type:"choice",options:[{id:"yes",label:"明天提醒我继续",next:"d"},{id:"no",label:"不用啦",next:"z"}]},{id:"d",type:"schedule",event:"work_follow",delayMinutes:1440,next:"z"},end]},
+    {...base,id:"work_follow",scope:"work",subject:"subject",trigger:{kind:"followup"},conditions:[{fact:"active",op:"eq",value:true}],nodes:[{id:"a",type:"say",lines:["昨天说好今天再来问问。要继续吗？"],next:"z"},end]}
+  ]}
+}
+
+function runTests(){
+  const pack=compile(samplePack()),ctx={allowedScopes:["daily","work"],offsetMinutes:0,dailyBudget:4,quiet:false,silenceWeight:0,global:{},subjects:{a:{minutes:90,active:true},b:{minutes:80,active:true}}};
+  const base=Date.UTC(2027,0,1), at=(h,m=0,d=0)=>base+(d*1440+h*60+m)*MIN;
+  const tick=(s,now,c=ctx)=>transition(pack,s,{kind:"tick",now},c).state;
+  const choose=(s,id,option,now,c=ctx)=>transition(pack,s,{kind:"choose",instance:id,choiceId:id+":"+s.instances.find(i=>i.id===id)?.node+":choice",option,now},c).state;
+  const signal=(s,id,subject,now,c=ctx)=>transition(pack,s,{kind:"signal",name:"session.finished",signalId:id,subject,now},c).state;
+  const assert=(v,m)=>check(v,m), throws=(fn)=>{let failed=false;try{fn()}catch{failed=true}assert(failed,"expected rejection")};
+  const tests=[];
+  function test(name,fn){fn();tests.push(name)}
+  test("window + same-day dedup",()=>{let s=tick(initial(),at(6));assert(!s.inbox.length,"early");s=tick(s,at(8));s=tick(s,at(9));assert(s.inbox.length===1,"repeat");s=tick(s,at(8,0,1));assert(s.inbox.length===2,"next day")});
+  test("same seed deterministic",()=>assert(JSON.stringify(tick(initial(5),at(8)))===JSON.stringify(tick(initial(5),at(8))),"not deterministic"));
+  test("quiet suppresses optional greetings",()=>assert(tick(initial(),at(8),{...ctx,quiet:true}).inbox.length===0,"quiet"));
+  test("lunch decline no followup",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"no",at(12,1));assert(s.instances.length===1&&s.instances[0].status==="done","decline")});
+  test("followup survives JSON reload and delivers once",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"yes",at(12,1));s=copy(s);s=tick(s,at(14));assert(s.inbox.length===2,"early");s=tick(s,at(14,1));s=tick(s,at(14,2));assert(s.inbox.length===3,"once")});
+  test("cancel completed parent cancels child",()=>{let s=tick(initial(),at(12));let id=s.instances[0].id;s=choose(s,id,"yes",at(12,1));s=transition(pack,s,{kind:"cancel",instance:id,now:at(13)},ctx).state;s=tick(s,at(14,1));assert(s.instances[1].status==="cancelled"&&s.inbox.length===2,"cancel")});
+  test("stale followup expires",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"yes",at(12,1));s=tick(s,at(18));assert(s.instances[1].status==="cancelled","expired")});
+  test("source subject isolation and signal dedup",()=>{let s=signal(initial(),"one","a",at(10));s=signal(s,"one","a",at(10));s=signal(s,"two","b",at(10));assert(s.instances.length===2&&s.instances[0].subject==="a"&&s.instances[1].subject==="b","isolation")});
+  test("unknown fact is not zero",()=>assert(signal(initial(),"one","a",at(10),{...ctx,subjects:{a:{active:true}}}).inbox.length===0,"unknown"));
+  test("fact recheck after delay",()=>{let s=signal(initial(),"one","a",at(10));s=choose(s,s.instances[0].id,"yes",at(10,1));s=tick(s,at(10,1,1),{...ctx,subjects:{a:{minutes:90,active:false}}});assert(s.instances[1].status==="cancelled","invalid fact")});
+  test("scope revoke cancels pending choice",()=>{let s=signal(initial(),"one","a",at(10));s=tick(s,at(10,1),{...ctx,allowedScopes:["daily"]});assert(s.instances[0].status==="cancelled","revoke");throws(()=>choose(s,s.instances[0].id,"yes",at(10,2)))});
+  test("version mismatch cancels stale instance",()=>{let s=signal(initial(),"one","a",at(10));const p=samplePack();p.events.find(d=>d.id==="work_end").version++;s=transition(compile(p),s,{kind:"tick",now:at(10,1)},ctx).state;assert(s.instances[0].reason==="version","version")});
+  test("daily budget",()=>{let c={...ctx,dailyBudget:1};let s=tick(initial(),at(8),c);s=tick(s,at(12),c);assert(s.instances.length===1,"budget")});
+  test("local timezone window",()=>assert(tick(initial(),at(0),{...ctx,offsetMinutes:480}).inbox.length===1,"offset"));
+  test("invalid graph, unknown instruction, invalid schedule",()=>{let p=samplePack();p.events[0].nodes[0].next="a";throws(()=>compile(p));p=samplePack();p.events[0].nodes[0].type="eval";throws(()=>compile(p));p=samplePack();p.events[2].nodes[2].event="morning";throws(()=>compile(p))});
+  test("clock regression and invalid choice leave previous unchanged",()=>{let s=tick(initial(),at(12));let before=JSON.stringify(s);throws(()=>tick(s,at(11)));throws(()=>choose(s,s.instances[0].id,"bad",at(12,1)));assert(JSON.stringify(s)===before,"mutated")});
+  test("repeat choice rejected",()=>{let s=tick(initial(),at(12));let id=s.instances[0].id;s=choose(s,id,"yes",at(12,1));throws(()=>choose(s,id,"yes",at(12,2)));assert(s.instances.length===2,"duplicate child")});
+  test("cooldown across days",()=>{let s=tick(initial(),at(12));s=choose(s,s.instances[0].id,"no",at(12,1));s=tick(s,at(12,0,1));assert(s.instances.length===1,"cooldown")});
+  test("stale choice cannot answer a later choice with same option ID",()=>{const p=samplePack();const d=p.events.find(x=>x.id==="lunch");d.nodes=[{id:"a",type:"choice",options:[{id:"yes",label:"下一步",next:"b"},{id:"no",label:"结束",next:"z"}]},{id:"b",type:"choice",options:[{id:"yes",label:"确认",next:"z"},{id:"no",label:"结束",next:"z"}]},{id:"z",type:"end"}];const compiled=compile(p);let s=transition(compiled,initial(),{kind:"tick",now:at(12)},ctx).state;const id=s.instances[0].id;const first=s.inbox[0].id;s=transition(compiled,s,{kind:"choose",instance:id,choiceId:first,option:"yes",now:at(12,1)},ctx).state;throws(()=>transition(compiled,s,{kind:"choose",instance:id,choiceId:first,option:"yes",now:at(12,2)},ctx));assert(s.instances[0].status==="waiting"&&s.instances[0].node==="b","stale choice advanced");s=transition(compiled,s,{kind:"choose",instance:id,choiceId:id+":b:choice",option:"yes",now:at(12,2)},ctx).state;assert(s.instances[0].status==="done","new choice failed")});
+  return tests
+}
+
+
+return {prepare,initial,transition};})();
+const hostModule=(()=>{
+// Isolated host contract: validate before accepting state; commit returned envelope with CAS before side effects.
+function clone(x){return JSON.parse(JSON.stringify(x))}
+
+function ensure(x,m){if(!x)throw Error(m)}
+
+function obj(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+
+function int(x,lo=0,hi=Number.MAX_SAFE_INTEGER){return Number.isSafeInteger(x)&&x>=lo&&x<=hi}
+
+function atom(x){return typeof x==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(x)&&!["__proto__","prototype","constructor"].includes(x)}
+
+function own(x,k){return x!=null&&Object.prototype.hasOwnProperty.call(x,k)}
+
+function scalar(x){return x===null||typeof x==="boolean"||typeof x==="number"&&Number.isFinite(x)||typeof x==="string"&&x.length<=1000}
+
+function canonical(x){return JSON.stringify(sort(x));function sort(v){return Array.isArray(v)?v.map(sort):obj(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v}}
+
+function validateState(pack,s){
+ const MAX=8640000000000000,active=new Set(["scheduled","paused","waiting","awaiting","offered","action_pending"]),statuses=new Set([...active,"done","cancelled"]),defs=new Map(pack.events.map(d=>[d.id,d]));
+ ensure(obj(s)&&s.schema===1&&int(s.revision)&&int(s.now,0,MAX)&&int(s.seed,0,4294967295)&&int(s.seq),"invalid snapshot header");
+ for(const k of ["instances","inbox","attempts","signals","starts"])ensure(Array.isArray(s[k]),"invalid array "+k);
+ const inst=new Map(),out=new Map();
+ for(const i of s.instances){
+  ensure(obj(i)&&/^i[1-9]\d*$/.test(i.id)&&int(Number(i.id.slice(1)),1,s.seq)&&!inst.has(i.id)&&atom(i.definition)&&atom(i.subject)&&atom(i.node)&&int(i.version,1,999999)&&statuses.has(i.status),"invalid instance identity");
+  ensure(int(i.dueAt,0,MAX)&&int(i.expiresAt,0,MAX)&&(i.startedAt===null||int(i.startedAt,0,s.now))&&(i.answer===null||atom(i.answer)),"invalid instance timing or answer");
+  ensure(i.parent===null||typeof i.parent==="string"&&/^i[1-9]\d*$/.test(i.parent)&&Number(i.parent.slice(1))<Number(i.id.slice(1)),"invalid parent ordering");
+  if(i.locals!==undefined)ensure(obj(i.locals)&&Object.keys(i.locals).length<=256&&Object.entries(i.locals).every(([k,v])=>atom(k)&&scalar(v)),"invalid local state");
+  if(active.has(i.status)){const d=defs.get(i.definition);ensure(d&&d.version===i.version&&d.nodes.some(n=>n.id===i.node),"active definition unavailable");ensure(d.subject==="global"?i.subject==="global":true,"invalid global subject");ensure(i.dueAt<i.expiresAt||i.status==="paused","invalid due interval");ensure(i.status==="scheduled"?i.startedAt===null:i.startedAt!==null,"invalid active start");if(i.status==="waiting")ensure(d.nodes.some(n=>n.id===i.node&&n.type==="choice"),"waiting node not choice")}
+  inst.set(i.id,i);
+ }
+ for(const i of inst.values())if(i.parent!==null){const p=inst.get(i.parent);ensure(p&&p.subject===i.subject,"missing or mismatched parent")}
+ for(const m of s.inbox){
+  ensure(obj(m)&&inst.has(m.instance)&&typeof m.id==="string"&&m.id.startsWith(m.instance+":")&&!out.has(m.id)&&int(m.at,0,s.now)&&["say","choice","cue","offer"].includes(m.kind)&&m.id.endsWith(":"+m.kind),"invalid output identity");
+  if(m.kind==="say")ensure(typeof m.text==="string"&&m.text.length<=4000,"invalid text");
+  if(m.kind==="choice")ensure(Array.isArray(m.options)&&m.options.length>=2&&m.options.length<=8&&new Set(m.options.map(o=>o.id)).size===m.options.length&&m.options.every(o=>obj(o)&&atom(o.id)&&typeof o.label==="string"&&o.label.length<=100),"invalid choice output");
+  if(m.kind==="cue")ensure(atom(m.asset)&&int(m.assetVersion,1,999999)&&["image","animation","voice","music"].includes(m.media)&&(["image","animation"].includes(m.media)?["show","hide"]:["play","stop"]).includes(m.action),"invalid cue");
+  out.set(m.id,m)
+ }
+ for(const i of inst.values())if(["offered","action_pending"].includes(i.status)){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),w=i.action,m=out.get(i.id+":"+i.node+":offer");ensure(n?.type==="offer"&&obj(w)&&m&&w.id===m.id&&w.capability===n.capability&&m.capability===w.capability&&w.version===m.capabilityVersion&&int(w.deadline,m.at,i.expiresAt),"invalid action state")}
+ for(const i of inst.values())if(!["offered","action_pending"].includes(i.status))ensure(i.action===undefined,"orphan action");
+ if(s.arcs!==undefined){ensure(obj(s.arcs),"invalid arcs");for(const [k,x] of Object.entries(s.arcs)){const d=(pack.arcs??[]).find(a=>a.id===x.id);ensure(obj(x)&&k===JSON.stringify([x.id,x.subject])&&atom(x.id)&&atom(x.subject)&&atom(x.stage)&&int(x.generation,1)&&int(x.updatedAt,0,s.now)&&["active","paused","completed","abandoned"].includes(x.status),"invalid arc");if(d)ensure(d.stages.includes(x.stage)&&(d.subject!=="global"||x.subject==="global"),"invalid arc stage")}}
+ for(const i of inst.values())if(active.has(i.status)){const d=defs.get(i.definition);if(d.arc){const x=s.arcs?.[JSON.stringify([d.arc.id,i.subject])];ensure(x?.status==="active"&&x.stage===d.arc.stage&&x.generation===i.arcGeneration,"invalid active arc instance")}}
+ for(const i of inst.values())if(i.status==="awaiting"){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),m=out.get(i.id+":"+i.node+":cue"),w=i.awaitReceipt;ensure(n?.type==="cue"&&n.await&&obj(w)&&w.id===m?.id&&w.deadline===m.awaitUntil&&int(w.deadline,m.at,i.expiresAt)&&w.success===n.next&&w.failure===n.await.failure,"invalid awaiting receipt")}
+ for(const i of inst.values())if(i.status!=="awaiting")ensure(i.awaitReceipt===undefined,"orphan awaiting receipt");
+ if(s.directorHistory!==undefined){ensure(Array.isArray(s.directorHistory)&&s.directorHistory.length<=1200,"bad director history");let last=-1;for(const x of s.directorHistory){ensure(obj(x)&&int(x.at,last,s.now)&&atom(x.definition)&&atom(x.topic)&&["chat","letter","voice","call","scene"].includes(x.channel)&&int(x.cost,1,10)&&int(x.interrupt,0,3),"bad director history item");last=x.at}}
+ for(const i of inst.values())if(i.status==="waiting"){const d=defs.get(i.definition),n=d.nodes.find(n=>n.id===i.node),m=out.get(i.id+":"+i.node+":choice");ensure(m&&canonical(m.options)===canonical(n.options.map(o=>({id:o.id,label:o.label}))),"missing or inconsistent pending choice")}
+ ensure(new Set(s.attempts).size===s.attempts.length&&s.attempts.every(x=>typeof x==="string"&&/^.+:-?\d+$/.test(x)&&atom(x.slice(0,x.lastIndexOf(":")))&&int(Number(x.slice(x.lastIndexOf(":")+1)),-1,100000001)),"invalid window history");
+ ensure(new Set(s.signals).size===s.signals.length&&s.signals.every(atom),"invalid signal receipts");
+ ensure(s.starts.every(t=>int(t,0,s.now)),"invalid start history");
+ function tuple(k,n){let v;try{v=JSON.parse(k)}catch{throw Error("invalid state key")}ensure(Array.isArray(v)&&v.length===n&&JSON.stringify(v)===k,"invalid state key");return v}
+ if(s.flags!==undefined){ensure(obj(s.flags),"invalid flags");for(const [k,v] of Object.entries(s.flags)){const [scope,subjectKind,subject,id]=tuple(k,4);ensure(atom(scope)&&["global","subject"].includes(subjectKind)&&atom(subject)&&atom(id)&&(subjectKind!=="global"||subject==="global")&&(typeof v==="boolean"||atom(v)),"invalid flag state");const def=(pack.flags??[]).find(f=>f.id===id);if(def)ensure(def.scope===scope&&def.subject===subjectKind&&def.values.includes(v),"invalid declared flag state")}}
+ if(s.bags!==undefined){ensure(obj(s.bags),"invalid bags");for(const [k,b] of Object.entries(s.bags)){const [id,version,subject,node]=tuple(k,4);ensure(atom(id)&&int(version,1,999999)&&atom(subject)&&atom(node)&&obj(b)&&Array.isArray(b.remaining)&&new Set(b.remaining).size===b.remaining.length&&int(b.last,-1,99)&&b.remaining.every(x=>int(x,0,99))&&!b.remaining.includes(b.last),"invalid bag");const d=defs.get(id);if(d?.version===version){const n=d.nodes.find(n=>n.id===node);ensure(n?.selection==="shuffle"&&b.last<n.lines.length&&b.remaining.every(x=>x<n.lines.length),"bag index out of range")}}}
+ if(s.fairness!==undefined){ensure(obj(s.fairness),"invalid fairness");for(const [k,v] of Object.entries(s.fairness)){const [id,version]=tuple(k,2);ensure(atom(id)&&int(version,1,999999)&&int(v,0,20),"invalid fairness credit")}}
+ return true
+}
+
+function envelope(pack,state,now=state.now){
+ validateState(pack,state);ensure(int(now,state.now,8640000000000000),"invalid envelope time");return {schema:1,revision:0,state:clone(state),deliveries:[],importedThrough:state.inbox.length}
+}
+
+function validateEnvelope(pack,e){
+ ensure(obj(e)&&e.schema===1&&int(e.revision)&&Array.isArray(e.deliveries),"invalid envelope");
+ validateState(pack,e.state);ensure(e.importedThrough===e.state.inbox.length,"inconsistent output cursor");
+ const outputs=new Map(e.state.inbox.map(m=>[m.id,m])),ids=new Set();
+ for(const d of e.deliveries){
+  ensure(obj(d)&&!ids.has(d.id)&&outputs.get(d.id)?.kind==="cue"&&["pending","claimed","acked","skipped","failed"].includes(d.status)&&int(d.attempts,0,5)&&int(d.availableAt,0,8640000000000000)&&int(d.expiresAt,d.availableAt,8640000000000000),"invalid delivery");
+  ensure(d.status!=="claimed"||atom(d.worker)&&int(d.leaseUntil,d.availableAt,8640000000000000)&&d.attempts>0,"invalid lease");
+  if(d.completedAt!==undefined)ensure(d.status==="acked"&&int(d.completedAt,0,e.state.now),"invalid completion time");ids.add(d.id)
+ }
+ if(e.actionReceipts!==undefined){ensure(Array.isArray(e.actionReceipts),"invalid action ledger");const seen=new Set();for(const x of e.actionReceipts){const m=outputs.get(x.id);ensure(obj(x)&&m?.kind==="offer"&&!seen.has(x.id)&&x.instance===m.instance&&x.capability===m.capability&&x.version===m.capabilityVersion&&atom(x.subject)&&atom(x.scope)&&int(x.confirmedAt,m.at,e.state.now)&&int(x.deadline,x.confirmedAt,8640000000000000)&&["pending","unknown","succeeded","failed"].includes(x.status),"invalid action receipt");if(["succeeded","failed"].includes(x.status))ensure(int(x.completedAt,x.confirmedAt,e.state.now),"invalid action completion");seen.add(x.id)}}
+ return true
+}
+
+function reconcileDeliveries(e,pack,ctx,now){
+ const inst=new Map(e.state.instances.map(i=>[i.id,i])),defs=new Map(pack.events.map(d=>[d.id,d])),messages=new Map(e.state.inbox.map(m=>[m.id,m]));
+ for(const d of e.deliveries){
+  if(["acked","skipped","failed"].includes(d.status))continue;
+  const i=inst.get(messages.get(d.id).instance),def=defs.get(i.definition);
+  const allowed=def&&def.version===i.version&&ctx.allowedScopes.includes(def.scope)&&(def.subject==="global"||own(ctx.subjects,i.subject)&&obj(ctx.subjects[i.subject]));
+  if(!allowed||i.status==="cancelled"||now>=d.expiresAt){d.status="skipped";d.reason=!allowed?"scope_or_version":i.status==="cancelled"?"cancelled":"expired";delete d.worker;delete d.leaseUntil;continue}
+  if(d.status==="claimed"&&now>=d.leaseUntil){if(d.attempts>=5){d.status="failed";d.reason="retry_limit"}else{d.status="pending";d.availableAt=now}delete d.worker;delete d.leaseUntil}
+ }
+}
+
+function importOutputs(e,now){
+ for(const m of e.state.inbox.slice(e.importedThrough)){
+  if(m.kind!=="cue")continue;
+  const i=e.state.instances.find(x=>x.id===m.instance);
+  const expiresAt=Math.min(i.expiresAt,now+300000,m.awaitUntil??Infinity);
+  if(expiresAt>now)e.deliveries.push({id:m.id,status:"pending",attempts:0,availableAt:now,expiresAt})
+ }
+ e.importedThrough=e.state.inbox.length
+}
+
+function settleReceipts(e,pack,ctx,now,transition,log){
+ if(ctx.quiet)return;
+ // Resolve only trusted terminal delivery records. The finite graph bounds work, including chained awaits.
+ for(const id of e.state.instances.map(i=>i.id)){
+  const i=e.state.instances.find(x=>x.id===id);if(i?.status!=="awaiting")continue;const d=e.deliveries.find(x=>x.id===i.awaitReceipt.id);
+  if(!d||!["acked","failed","skipped"].includes(d.status))continue;
+  // An authorization/definition/TTL change is handled by the next engine tick; never replay an invalid scene.
+  const def=pack.events.find(x=>x.id===i.definition);
+  if(!def||def.version!==i.version||!ctx.allowedScopes.includes(def.scope)||now>=i.expiresAt||def.subject==="subject"&&!own(ctx.subjects,i.subject))continue;
+  const result=transition(pack,e.state,{kind:"receipt",instance:i.id,receipt:d.id,success:d.status==="acked",completedAt:d.completedAt??now,now},ctx);
+  e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now)
+ }
+}
+function transact(pack,previous,command,ctx,transition){
+ validateEnvelope(pack,previous);ensure(obj(command)&&int(command.expectedRevision)&&command.expectedRevision===previous.revision,"revision conflict");ensure(int(command.now,previous.state.now,8640000000000000),"invalid host time");
+ ensure(obj(ctx)&&Array.isArray(ctx.allowedScopes),"invalid host context");
+ const e=clone(previous),now=command.now;let delivery=null,actionIntent=null,log=[];if(ctx.occupiedMedia!==undefined)ensure(Array.isArray(ctx.occupiedMedia)&&ctx.occupiedMedia.every(x=>["image","animation","voice","music"].includes(x)),"bad occupied media");
+ if(command.kind==="engine"){
+  ensure(!["receipt","action_result","action_decision"].includes(command.input?.kind),"receipt/action is host-only");
+  // Resolve earlier acknowledged media before tick timeout; explicit cancellation must win.
+  if(command.input?.kind==="tick"){reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)}
+  const r=transition(pack,e.state,{...command.input,now},ctx);e.state=r.state;log.push(...r.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);settleReceipts(e,pack,ctx,now,transition,log)
+ }else if(command.kind==="complete_action"){
+  const receipt=(e.actionReceipts??[]).find(x=>x.id===command.actionId&&x.instance===command.instance);
+  ensure(receipt&&typeof command.success==="boolean","unknown action result");
+  const status=command.success?"succeeded":"failed";
+  if(["succeeded","failed"].includes(receipt.status))ensure(receipt.status===status,"conflicting action result");
+  else{
+   receipt.status=status;receipt.completedAt=now;
+   const i=e.state.instances.find(x=>x.id===receipt.instance);
+   if(i?.status==="action_pending"&&i.action?.id===receipt.id&&now<i.action.deadline){
+    const result=transition(pack,e.state,{kind:"action_result",instance:i.id,actionId:receipt.id,success:command.success,now},ctx);e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now)
+   }else{if(i?.status==="action_pending"&&i.action?.id===receipt.id){const result=transition(pack,e.state,{kind:"cancel",instance:i.id,now},ctx);e.state=result.state;log.push(...result.log);reconcileDeliveries(e,pack,ctx,now)}else e.state.now=now;log.push({event:"action_reconciled",id:receipt.id,status})}
+  }
+ }else if(command.kind==="confirm_action"){
+  const i=e.state.instances.find(x=>x.id===command.instance);
+  ensure(i&&i.action?.id===command.actionId,"unknown action");
+  const d=pack.events.find(x=>x.id===i.definition),cap=(pack.capabilities??[]).find(x=>x.id===i.action.capability);
+  ensure(d&&cap&&ctx.allowedScopes.includes(d.scope)&&(ctx.capabilities??[]).some(x=>x.id===cap.id&&x.version===cap.version),"capability unavailable");
+  const input=command.kind==="confirm_action"?{kind:"action_decision",accept:command.accept}:{kind:"action_result",success:command.success};
+  const result=transition(pack,e.state,{...input,instance:i.id,actionId:command.actionId,now},ctx);e.state=result.state;log.push(...result.log);importOutputs(e,now);reconcileDeliveries(e,pack,ctx,now);
+  const updated=e.state.instances.find(x=>x.id===i.id);
+  if(command.accept===true&&updated.status==="action_pending"){actionIntent={id:updated.action.id,capability:cap.id,version:cap.version,subject:i.subject,scope:d.scope,deadline:updated.action.deadline};e.actionReceipts=e.actionReceipts??[];ensure(!e.actionReceipts.some(x=>x.id===actionIntent.id),"duplicate action receipt");e.actionReceipts.push({...actionIntent,instance:i.id,confirmedAt:now,status:"pending"})}
+ }else{
+  // Host actions do not implicitly tick the narrative, but advance its monotonic clock.
+  e.state.now=now;reconcileDeliveries(e,pack,ctx,now);
+  if(command.kind==="claim"){
+   ensure(atom(command.worker),"invalid worker");
+   // Ordered globally: don't overtake a still pending/leased cue. No busy loop.
+   const unsettled=e.deliveries.filter(x=>["pending","claimed"].includes(x.status));
+   const mediaById=new Map(e.state.inbox.map(m=>[m.id,m]));
+   const d=ctx.channelArbitration===true?unsettled.find((x,index)=>{const m=mediaById.get(x.id);return x.status==="pending"&&x.availableAt<=now&&!(ctx.occupiedMedia??[]).includes(m.media)&&!unsettled.slice(0,index).some(p=>{const q=mediaById.get(p.id);return q.instance===m.instance||q.media===m.media})}):unsettled[0];
+   if(d&&d.status==="pending"&&d.availableAt<=now&&!ctx.quiet){d.status="claimed";d.worker=command.worker;d.attempts++;d.leaseUntil=Math.min(d.expiresAt,now+30000);delivery={message:clone(e.state.inbox.find(m=>m.id===d.id)),attempt:d.attempts,leaseUntil:d.leaseUntil}}
+  }else if(command.kind==="ack"||command.kind==="fail"){
+   const d=e.deliveries.find(x=>x.id===command.id);ensure(d,"unknown delivery");
+   if(d.status==="acked"&&command.kind==="ack"){/* idempotent acknowledgement */}
+   else{ensure(d.status==="claimed"&&d.worker===command.worker&&d.attempts===command.attempt,"stale lease");
+    if(command.kind==="ack"){d.status="acked";d.completedAt=now}else if(d.attempts>=5){d.status="failed";d.reason="retry_limit"}else{const next=now+1000*Math.pow(2,d.attempts-1);if(next>=d.expiresAt){d.status="skipped";d.reason="expired"}else{d.status="pending";d.availableAt=next}}
+    delete d.worker;delete d.leaseUntil
+   }
+  }else throw Error("unknown host command")
+  settleReceipts(e,pack,ctx,now,transition,log)
+ }
+ if(delivery){const d=e.deliveries.find(x=>x.id===delivery.message.id);if(d.status!=="claimed")delivery=null}
+ for(const x of e.actionReceipts??[])if(x.status==="pending"&&!e.state.instances.some(i=>i.id===x.instance&&i.status==="action_pending"&&i.action?.id===x.id))x.status="unknown";
+ e.revision++;validateEnvelope(pack,e);return {envelope:e,delivery,actionIntent,log}
+}
+
+function reachable(d,entry){
+ const nodes=new Map(d.nodes.map(n=>[n.id,n])),seen=new Set(),stack=[entry];
+ while(stack.length){const id=stack.pop();if(seen.has(id))continue;const n=nodes.get(id);ensure(n,"missing continuation");seen.add(id);if(n.type==="choice")stack.push(...n.options.map(o=>o.next));else if(n.type==="branch")stack.push(n.yes,n.no);else if(n.type==="random")stack.push(...n.paths.map(p=>p.next));else if(n.type==="offer")stack.push(n.success,n.failure,n.decline);else if(n.type==="cue"&&n.await)stack.push(n.next,n.await.failure);else if(n.type!=="end")stack.push(n.next)}
+ return [...seen].sort().map(id=>nodes.get(id))
+}
+
+function migrateEnvelope(oldPack,newPack,previous,requests,checkUpgrade){
+ validateEnvelope(oldPack,previous);checkUpgrade(oldPack,newPack);
+ ensure(Array.isArray(requests)&&requests.length<=5000,"invalid migration requests");
+ const oldDefs=new Map(oldPack.events.map(d=>[d.id,d])),newDefs=new Map(newPack.events.map(d=>[d.id,d])),rules=new Map();
+ for(const r of requests){ensure(obj(r)&&atom(r.id)&&int(r.from,1,999999)&&int(r.to,r.from+1,999999)&&!rules.has(r.id)&&oldDefs.get(r.id)?.version===r.from&&newDefs.get(r.id)?.version===r.to,"invalid migration rule");rules.set(r.id,r)}
+ const e=clone(previous),report={preserved:[],cancelled:[]},active=new Set(["scheduled","waiting","paused","awaiting","offered","action_pending"]);
+ const oldAssets=new Map((oldPack.assets??[]).map(a=>[a.id,a])),newAssets=new Map((newPack.assets??[]).map(a=>[a.id,a]));
+ function compatible(i,a,b){
+  if(!rules.has(i.definition)||!b||["awaiting","offered","action_pending"].includes(i.status))return false;
+  for(const k of ["scope","subject","conditions","trigger","ttlMinutes","mutex","arc"])if(canonical(a[k])!==canonical(b[k]))return false;
+  if(i.status==="scheduled"&&i.node!==b.entry)return false;
+  let nodes;try{nodes=reachable(a,i.node);if(canonical(nodes)!==canonical(reachable(b,i.node)))return false}catch{return false}
+  for(const n of nodes){if(n.type==="cue"&&canonical(oldAssets.get(n.asset))!==canonical(newAssets.get(n.asset)))return false;if(n.type==="schedule"&&canonical(oldDefs.get(n.event))!==canonical(newDefs.get(n.event)))return false}
+  return true
+ }
+ const cancelled=new Set();
+ for(const i of e.state.instances.slice().sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))){
+  if(cancelled.has(i.parent)){cancelled.add(i.id);if(active.has(i.status)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason="upgrade";report.cancelled.push(i.id)}continue}
+  if(!active.has(i.status))continue;
+  const a=oldDefs.get(i.definition),b=newDefs.get(i.definition);
+  if(!b||a.version!==b.version&&!compatible(i,a,b)){i.status="cancelled";delete i.awaitReceipt;delete i.action;i.reason="upgrade";cancelled.add(i.id);report.cancelled.push(i.id)}
+  else if(a.version!==b.version){i.version=b.version;report.preserved.push(i.id)}
+ }
+ // Do not play old pending cues after a definition was updated, even when the continuation is safe.
+ const affected=new Set([...report.preserved,...cancelled]);
+ for(const d of e.deliveries){const m=e.state.inbox.find(m=>m.id===d.id);if(affected.has(m.instance)&&["pending","claimed"].includes(d.status)){d.status="skipped";d.reason="upgrade";delete d.worker;delete d.leaseUntil}}
+ for(const x of e.actionReceipts??[])if(x.status==="pending"&&!e.state.instances.some(i=>i.id===x.instance&&i.status==="action_pending"&&i.action?.id===x.id))x.status="unknown";
+ e.revision++;validateEnvelope(newPack,e);return {envelope:e,report}
+}
+function commitCommand(store,pack,command,ctx,transition){
+ // The repository must implement a durable, atomic compare-and-swap; synchronous interface.
+ // No renderer is called here. The claimed output may be dispatched only after this returns.
+ const previous=store.load();
+ const result=transact(pack,previous,command,ctx,transition);
+ ensure(store.compareAndSwap(previous.revision,clone(result.envelope))===true,"storage conflict or failure");
+ return result
+}
+
+
+return {validateState};})();
+const labModule=((prepare,initial,transition)=>{
+const MIN=60000, DAY=86400000;
+const OFFSET=480;
+const localTime=(day,hm="12:00",offset=OFFSET)=>Date.parse(day+"T"+hm+":00Z")-offset*MIN;
+const localLabel=(at,offset=OFFSET)=>new Date(at+offset*MIN).toISOString().slice(0,16).replace("T"," ");
+const scopes=["daily","work","records","discover","memory"];
+const factKeys=["confirmed","seconds","late","beforeHours","totalHours","hasCheckpoint","checkpoint","firstCount","hasLocation","linked","finished","saved","years","date","delivered","visible","recallAllowed","sourceDate","nextDate","waiting","compared","drawerCountBefore","drawerCount","isFriday","isLeap"];
+const eq=(fact,value)=>({fact,op:"eq",value});
+const num=(fact,op,value)=>({fact,op,value});
+const variants=(...lines)=>lines.map((x,i)=>({text:x,weight:i===0?70:15}));
+const rule=(id,title,signal,scope,subject,conditions,lines,opts={})=>({id,title,trigger:{kind:"signal",name:signal},scope,subject,conditions,variants:variants(...lines),priority:10,weight:100,cooldownMinutes:0,channel:"inline",...opts});
+const defaults=[
+ { ...rule("morning","早安","unused","daily","global",[],["早。","早安。","早上好。"],{channel:"chat"}),trigger:{kind:"window",start:420,end:600}},
+ { ...rule("evening","晚安","unused","daily","global",[],["晚安。","明天见。"],{channel:"chat"}),trigger:{kind:"window",start:1260,end:1410}},
+ rule("finish","普通收工","session.finished","work","subject",[eq("confirmed",true)],["收工！","下班！","本次营业结束。"],{variants:[{text:"",weight:65},{text:"收工！",weight:22},{text:"下班！",weight:10},{text:"本次营业结束。",weight:3}]}),
+ rule("short","很短的计时","session.finished","work","subject",[eq("confirmed",true),num("seconds","lte",8)],["这就结束了？","啊？"],{priority:30,variants:[{text:"",weight:70},{text:"这就结束了？",weight:25},{text:"啊？",weight:5}]}),
+ rule("late","凌晨收工","session.finished","work","subject",[eq("confirmed",true),eq("late",true)],["……几点了都。","收工。"],{priority:20,variants:[{text:"",weight:65},{text:"……几点了都。",weight:20},{text:"收工。",weight:15}]}),
+ rule("anomaly","时迹待核对","session.finished","work","subject",[eq("confirmed",false)],["是不是忘关计时器了？","这段先核对一下。"],{priority:80,variants:[{text:"",weight:80},{text:"是不是忘关计时器了？",weight:10},{text:"这段先核对一下。",weight:10}]}),
+ rule("resume","接上创作断点","session.started","work","subject",[eq("hasCheckpoint",true),{fact:"checkpoint",op:"exists"}],["上次做到这儿：{{fact.checkpoint|查看原记录}}。"],{entry:"打开原断点"}),
+ rule("hundred","累计记录100小时","session.finished","work","subject",[eq("confirmed",true),num("beforeHours","lt",100),num("totalHours","gte",100)],["等等，一百小时了？","100小时！"],{priority:70,once:true,entry:"看抽屉统计"}),
+ rule("counter","首次使用计数器","count.added","discover","subject",[eq("firstCount",true)],["对了，单位可以自己改。","次数、页数什么的，都能记。"],{once:true,entry:"设置计数器"}),
+ rule("location","保存物品位置","thing.saved","records","subject",[eq("hasLocation",true)],["下次找不到就来搜。","记了。"],{variants:[{text:"",weight:60},{text:"下次找不到就来搜。",weight:30},{text:"记了。",weight:10}],entry:"查看物品"}),
+ rule("link","聊天关联抽屉","drawer.linked","discover","subject",[eq("linked",true)],["连上了。以后可以从这儿去抽屉。"],{once:true,entry:"查看关联"}),
+ rule("task","完成长期事项","task.completed","records","subject",[eq("finished",true)],["完事儿！","这事儿终于完了。"],{entry:"查看事项"}),
+ rule("diary","保存日记","diary.saved","records","global",[eq("saved",true)],["写完啦。","记了。"],{variants:[{text:"",weight:75},{text:"写完啦。",weight:20},{text:"记了。",weight:5}]}),
+ rule("letter10","预约十年后的信","letter.scheduled","records","subject",[num("years","gte",10),{fact:"date",op:"exists"}],["好家伙，十年。","那就十年后见。"],{entry:"查看预约"}),
+ rule("letterDue","未来来信已经投递","letter.delivered","memory","subject",[eq("delivered",true),eq("visible",true)],["有封以前写的信。"],{once:true,channel:"mail",entry:"打开来信"}),
+ rule("recall","去年今日","history.recall","memory","subject",[eq("visible",true),eq("recallAllowed",true),{fact:"sourceDate",op:"exists"}],["去年的今天。","{{fact.sourceDate|以前的某一天}}。"],{once:true,channel:"mail",entry:"查看原记录"}),
+ rule("cycle","换床单重新计算周期","cycle.completed","records","subject",[{fact:"nextDate",op:"exists"}],["下次换床单：{{fact.nextDate|查看安排}}。"],{entry:"查看下一次"}),
+ rule("refund","退款进入等待","follow.waiting","records","subject",[eq("waiting",true),{fact:"nextDate",op:"exists"}],["先放着，{{fact.nextDate|约好的日子}}再查。"],{entry:"查看等待事项"}),
+ rule("compare","重新回答未来问题","observation.answered","discover","subject",[eq("compared",true)],["看看上次怎么答的？"],{entry:"并排查看"}),
+ { ...rule("friday","周五傍晚","unused","daily","global",[],["星期五！"],{variants:[{text:"",weight:85},{text:"星期五！",weight:15}],channel:"ambient"}),trigger:{kind:"calendar",rule:"weekly",days:[5],start:1020,end:1260}},
+ { ...rule("leap","闰日","unused","daily","global",[],["今天白赚一天。","二月，多了一天。"],{channel:"ambient",priority:40}),trigger:{kind:"calendar",rule:"annual",month:2,day:29,missing:"skip",start:0,end:1440}},
+ rule("drawer100","第100个抽屉","drawer.created","records","global",[num("drawerCountBefore","lt",100),num("drawerCount","gte",100)],["要不再买个柜子？","一百个抽屉。"],{once:true})
+];
+const p=(id,ruleId,day,hm,facts,receipt,subject="demo-project")=>({id,ruleId,day,hm,facts,receipt,subject});
+const presets=[
+ p("morning","morning","2028-02-25","08:00",{},"打开应用"),
+ p("evening","evening","2028-02-25","22:00",{},"打开应用"),
+ p("finish","finish","2028-02-25","14:00",{confirmed:true,seconds:5040,late:false,beforeHours:12,totalHours:13.4},"已记录本次时迹 · 1h 24m"),
+ p("short","short","2028-02-25","14:00",{confirmed:true,seconds:5,late:false,beforeHours:1,totalHours:1.001},"已记录本次时迹 · 5s"),
+ p("late","late","2028-02-25","03:00",{confirmed:true,seconds:7200,late:true,beforeHours:22,totalHours:24},"已记录本次时迹 · 2h"),
+ p("anomaly","anomaly","2028-02-25","18:00",{confirmed:false,seconds:32400,late:false},"时迹待核对 · 不计入确认统计"),
+ p("resume","resume","2028-02-25","09:00",{hasCheckpoint:true,checkpoint:"接着改技能特效"},"计时已开始"),
+ p("hundred","hundred","2028-02-25","16:00",{confirmed:true,seconds:7200,late:false,beforeHours:99,totalHours:101},"已记录本次时迹 · 2h"),
+ p("counter","counter","2028-02-25","14:00",{firstCount:true},"计数已记录","books"),
+ p("location","location","2028-02-25","14:00",{hasLocation:true},"已记录：备用钥匙 · 玄关第二格","keys"),
+ p("link","link","2028-02-25","14:00",{linked:true},"关联已保存","room-drawer"),
+ p("task","task","2028-02-25","14:00",{finished:true},"事项已完成","old-task"),
+ p("diary","diary","2028-02-25","21:00",{saved:true},"日记已保存"),
+ p("letter10","letter10","2028-02-25","14:00",{years:10,date:"2038-02-25"},"预约日期：2038-02-25（模拟）","letter-1"),
+ p("letterDue","letterDue","2038-02-25","09:00",{delivered:true,visible:true},"正式来信已由模拟业务投递","letter-1"),
+ p("recall","recall","2028-02-25","14:00",{visible:true,recallAllowed:true,sourceDate:"2027-02-25"},"已取得授权的历史记录","old-photo"),
+ p("cycle","cycle","2028-02-25","14:00",{nextDate:"2028-03-10"},"本次完成已记录；模拟业务给出下一日期","sheet"),
+ p("refund","refund","2028-02-25","14:00",{waiting:true,nextDate:"2028-02-28"},"等待状态已保存","refund-1"),
+ p("compare","compare","2028-02-25","14:00",{compared:true},"新回答已保存，旧回答仍保留","topic-1"),
+ p("friday","friday","2028-02-25","18:00",{},"打开应用"),
+ p("leap","leap","2028-02-29","12:00",{},"打开应用"),
+ p("drawer100","drawer100","2028-02-25","14:00",{drawerCountBefore:99,drawerCount:100},"抽屉已创建")
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+function check(ok,msg){if(!ok)throw Error(msg)}
+function compileContent(rows){
+ check(Array.isArray(rows)&&rows.length>0&&rows.length<=500,"内容数量不合法");
+ const flags=[],events=[];
+ for(const r of rows){
+   check(typeof r.title==="string"&&r.title.trim()&&["inline","chat","mail","ambient"].includes(r.channel),"标题或渠道错误");
+   check(Array.isArray(r.variants)&&r.variants.length>=1&&r.variants.length<=16&&r.variants.every(x=>typeof x.text==="string"&&x.text.length<=1000&&Number.isInteger(x.weight)&&x.weight>=0&&x.weight<=10000),"文案或权重错误："+r.id);
+   const v=r.variants.filter(x=>x.weight>0);check(v.length>0,"至少一个正权重："+r.id);
+   const conditions=clone(r.conditions),nodes=[],z={id:"z",type:"end"};
+   const flag="seen."+r.id;
+   if(r.once){flags.push({id:flag,scope:r.scope,subject:r.subject,values:[true]});conditions.push({op:"not",condition:{source:"flag",fact:flag,op:"exists"}})}
+   const paths=v.map((x,i)=>({weight:x.weight,next:x.text?"v"+i:"z"}));
+   const mark=r.once&&v.some(x=>x.text);
+   v.forEach((x,i)=>{if(x.text)nodes.push({id:"v"+i,type:"say",lines:[x.text],next:mark?"m":"z"})});
+   if(mark)nodes.push({id:"m",type:"mark",flag,value:true,next:"z"});
+   const entry=paths.length===1?paths[0].next:"a";
+   if(paths.length>1)nodes.unshift({id:"a",type:"random",paths});
+   nodes.push(z);
+   events.push({id:r.id,version:1,scope:r.scope,subject:r.subject,trigger:clone(r.trigger),conditions,entry,nodes,weight:r.weight,priority:r.priority,cooldownMinutes:r.cooldownMinutes,ttlMinutes:1440,style:{topic:r.scope,channel:r.channel==="mail"?"letter":r.channel==="chat"?"chat":"scene",cost:1,interrupt:r.channel==="chat"||r.channel==="mail"?1:0}});
+ }
+ return prepare({schema:1,facts:factKeys,scopes,flags,events});
+}
+function createLab(seed=12345){return {state:initial(seed),seq:0,logs:[],outputs:[],receipts:[]}}
+function execute(rows,pack,lab,preset,opts={}){
+ const row=rows.find(r=>r.id===preset.ruleId);check(row,"未找到情境定义");
+ const now=localTime(preset.day,preset.hm,opts.offset??OFFSET);check(Number.isFinite(now),"日期不合法");
+ const subject=preset.subject||"demo-project",facts=clone(preset.facts??{});
+ const context={global:facts,subjects:{[subject]:facts},allowedScopes:opts.allowedScopes??scopes,offsetMinutes:opts.offset??OFFSET,dailyBudget:opts.dailyBudget??30,quiet:!!opts.quiet,silenceWeight:opts.silenceWeight??0,selectionPolicy:"legacy",debug:true,...(opts.director?{director:opts.director}:{})};
+ const id=opts.signalId??"lab-"+(lab.seq+1);
+ const input=row.trigger.kind==="signal"?{kind:"signal",name:row.trigger.name,subject,signalId:id,now}:{kind:"tick",now};
+ const result=transition(pack,lab.state,input,context);
+ const map=new Map(rows.map(r=>[r.id,r]));
+ const fresh=result.state.inbox.slice(lab.state.inbox.length).map(m=>{const i=result.state.instances.find(i=>i.id===m.instance);const d=map.get(i.definition);return {...m,definition:i.definition,channel:d.channel,title:d.title,entry:d.entry??""}});
+ const receipt={at:now,preset:preset.id,subject,text:preset.receipt??"模拟业务操作",id};
+ return {state:result.state,seq:lab.seq+1,logs:result.log,outputs:[...lab.outputs,...fresh],receipts:[...lab.receipts,receipt],fresh,receipt};
+}
+function simulate(rows,days=7,seed=12345,opts={}){
+ check([1,7,30,365].includes(days),"天数不合法");const pack=compileContent(rows);let lab=createLab(seed),counts={},channels={},attempts=0,silent=0;
+ const base=Date.UTC(2028,0,1);let hours=0;
+ for(let i=0;i<days;i++){
+   const day=new Date(base+i*DAY).toISOString().slice(0,10),next=hours+2;
+   const entries=[["morning","08:00",{}],["finish","14:00",{confirmed:true,seconds:7200,late:false,beforeHours:hours,totalHours:next}],["friday","18:00",{}],["evening","22:00",{}]];
+   for(const [id,hm,facts] of entries){const sample=presets.find(p=>p.id===id);lab=execute(rows,pack,lab,{...sample,day,hm,facts},opts);attempts++;if(!lab.fresh.length)silent++;for(const x of lab.fresh){counts[x.definition]=(counts[x.definition]??0)+1;channels[x.channel]=(channels[x.channel]??0)+1}}
+   hours=next;
+ }
+ return {days,attempts,silent,outputs:lab.outputs.length,counts,channels,duplicateIds:lab.outputs.length-new Set(lab.outputs.map(x=>x.id)).size,tail:lab.outputs.slice(-15)};
+}
+
+return {defaults,presets,compileContent,createLab,execute,simulate,clone,scopes,localTime,localLabel};})(runtimeModule.prepare,runtimeModule.initial,runtimeModule.transition);
+const {defaults,presets,compileContent,createLab,execute,simulate,clone,scopes,localTime,localLabel}=labModule;
+const {validateState}=hostModule;
+const $=id=>document.getElementById(id), storage="cisheng-experience-lab-v01";
+let draft=clone(defaults),active=clone(defaults),pack=compileContent(active),lab=createLab(),selected="finish",dirty=false,last=null,lastRequest=null;
+const channels={inline:"原页面",chat:"聊天",mail:"来信",ambient:"氛围 / 彩蛋"};
+const scopeNames={daily:"日常",work:"计时",records:"记录",discover:"发现",memory:"回忆"};
+function el(tag,text,parent,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;if(parent)parent.append(x);return x}
+function status(text,error=false){$("status").textContent=text;$("status").className="status"+(error?" error":"")}
+function safe(fn){try{fn()}catch(e){status(e.message,true)}}
+function seed(){const n=Number($("seed").value);if(!Number.isSafeInteger(n)||n<0||n>4294967295)throw Error("随机种子无效");return n}
+function row(){return draft.find(r=>r.id===selected)}
+function sample(){return presets.find(p=>p.ruleId===selected)}
+function markDirty(){dirty=true;$("editStatus").textContent="有未应用改动";$("editStatus").className="dirty"}
+function showClean(){$("editStatus").textContent="已应用";$("editStatus").className="muted";dirty=false}
+function renderCatalog(){const term=$("search").value.trim().toLowerCase(),host=$("catalog");host.replaceChildren();let n=0;for(const r of draft){if(term&&!((r.title+" "+r.id+" "+r.scope).toLowerCase().includes(term)))continue;n++;const b=el("button",undefined,host,r.id===selected?"active":"");el("span",r.title,b);el("small",r.id+" · "+channels[r.channel],b);b.onclick=()=>safe(()=>{captureEditor();selected=r.id;loadEditor();loadPreset();renderCatalog()})}$("count").textContent=n+"/"+draft.length}
+function renderVariants(){const r=row(),host=$("variants");host.replaceChildren();const sum=r.variants.reduce((s,v)=>s+v.weight,0);
+r.variants.forEach((v,i)=>{const wrap=el("div",undefined,host),line=el("div",undefined,wrap,"variant");const txt=el("input",undefined,line);txt.type="text";txt.value=v.text;txt.placeholder="（沉默）";txt.setAttribute("aria-label","文案 "+(i+1));txt.oninput=()=>{v.text=txt.value;markDirty()};const weight=el("input",undefined,line);weight.type="number";weight.min=0;weight.max=10000;weight.value=v.weight;weight.setAttribute("aria-label","权重 "+(i+1));const ratio=el("span",sum?(100*v.weight/sum).toFixed(0)+"%":"—",line,"ratio");const del=el("button","×",line,"iconbtn");del.disabled=r.variants.length===1;del.title="删除";del.onclick=()=>safe(()=>{captureEditor();r.variants.splice(i,1);markDirty();renderVariants()});const strip=el("div",undefined,wrap,"strip"),bar=el("i",undefined,strip);bar.style.width=(sum?100*v.weight/sum:0)+"%";weight.oninput=()=>{v.weight=Number(weight.value);markDirty();const total=r.variants.reduce((a,b)=>a+b.weight,0);[...host.children].forEach((w,j)=>{w.querySelector(".ratio").textContent=total?(100*r.variants[j].weight/total).toFixed(0)+"%":"—";w.querySelector("i").style.width=(total?100*r.variants[j].weight/total:0)+"%"})}})}
+function loadEditor(){const r=row();$("ruleTitle").textContent=r.title;$("trigger").value=r.trigger.kind==="signal"?r.trigger.name:JSON.stringify(r.trigger);$("channel").value=r.channel;$("priority").value=r.priority;$("eventWeight").value=r.weight;$("cooldown").value=r.cooldownMinutes;$("once").checked=!!r.once;$("conditions").value=JSON.stringify(r.conditions,null,2);renderVariants()}
+function captureEditor(){const r=row(),conditions=JSON.parse($("conditions").value);if(!Array.isArray(conditions))throw Error("条件必须是 JSON 数组");Object.assign(r,{channel:$("channel").value,priority:Number($("priority").value),weight:Number($("eventWeight").value),cooldownMinutes:Number($("cooldown").value),once:$("once").checked,conditions})}
+function loadPreset(){const p=sample();$("day").value=p.day;$("hm").value=p.hm;$("subject").value=p.subject;$("facts").value=JSON.stringify(p.facts,null,2);$("receipt").value=p.receipt}
+function options(){return {quiet:$("quiet").checked,dailyBudget:Number($("budget").value),silenceWeight:Number($("silence").value),allowedScopes:scopes.filter(s=>$("scope-"+s).checked)}}
+function request(tick=false){const f=JSON.parse($("facts").value);if(!f||typeof f!=="object"||Array.isArray(f)||Object.values(f).some(v=>v!==null&&!["string","number","boolean"].includes(typeof v)))throw Error("事实必须为标量 JSON 对象");const day=$("day").value,hm=$("hm").value,subject=$("subject").value.trim();if(!day||!hm||!subject)throw Error("请填写日期、时间、主体");return {...sample(),day,hm,subject,facts:f,...(tick?{ruleId:"morning",id:"clock-scan",receipt:"扫描本地时钟（模拟）"}:{receipt:$("receipt").value})}}
+function ensureApplied(){if(dirty)throw Error("请先编译并应用文案改动")}
+function perform(independent=false,tick=false){ensureApplied();const p=request(tick),op=options(),before=independent?createLab(seed()):lab;const result=execute(active,pack,before,p,op);lab=result;last=result;lastRequest={p,op,id:result.receipt.id};renderResult();status("已运行 V0.7")}
+function resetLab(){lab=createLab(seed());last=null;lastRequest=null;renderResult()}
+function renderResult(){const r=last;$("duplicate").disabled=!lastRequest||active.find(x=>x.id===lastRequest.p.ruleId)?.trigger.kind!=="signal";$("time").textContent=r?localLabel(r.receipt.at):"尚未触发";$("business").textContent=r?"模拟业务 · "+r.receipt.text:"模拟业务回执将在这里显示。";const p=r?.fresh?.at(-1);$("preview").dataset.channel=p?.channel??"inline";$("previewChannel").textContent=p?channels[p.channel]+" · "+p.title:"附加体验";$("previewText").textContent=p?p.text:r?"（没有附加文案）":"选择一个情境，试一次。";$("previewText").className="line"+(p?"":" silent");$("entry").textContent=p?.entry?"入口目标："+p.entry:"";const selection=r?.logs.find(x=>x.event==="selection");$("hit").textContent=selection?.selected??"未命中";$("diag").textContent=r?JSON.stringify(r.logs,null,2):"等待运行";const host=$("timeline");host.replaceChildren();if(!lab.outputs.length)el("p","尚无输出",host,"muted");for(const m of lab.outputs.slice(-30).reverse()){const d=el("div",undefined,host,"item");el("small",localLabel(m.at)+" · "+channels[m.channel]+" · "+m.definition,d);el("div",m.text,d)}}
+function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+"\n"],{type:"application/json"}));const a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function knownRows(rows){if(!Array.isArray(rows)||rows.length!==defaults.length||new Set(rows.map(r=>r.id)).size!==defaults.length||defaults.some(d=>!rows.some(r=>r.id===d.id)))throw Error("此版本仅导入现有22个情境；不能添加或删除定义");return rows}
+function renderSimulation(s){const host=$("sim");host.replaceChildren();const stats=el("div",undefined,host,"stats");for(const [name,value] of [["检查",s.attempts],["附加输出",s.outputs],["沉默",s.silent]]){const m=el("div",undefined,stats,"metric");el("small",name,m);el("strong",String(value),m)}el("p","重复输出 ID："+s.duplicateIds,host,"note");for(const [id,n] of Object.entries(s.counts).sort((a,b)=>b[1]-a[1])){const d=el("div",undefined,host);const r=el("div",undefined,d,"row spread");el("span",active.find(x=>x.id===id)?.title??id,r);el("small",String(n),r);const bar=el("div",undefined,d,"bar");el("span",undefined,bar).style.width=(100*n/Math.max(1,s.outputs))+"%"}const details=el("details",undefined,host);el("summary","最近15条输出",details);for(const m of s.tail){el("p",localLabel(m.at)+" · "+m.text,details,"note")}}
+$("search").oninput=renderCatalog;for(const id of ["channel","priority","eventWeight","cooldown","once","conditions"])$(id).oninput=markDirty;
+$("addVariant").onclick=()=>safe(()=>{captureEditor();if(row().variants.length>=16)throw Error("最多16条候选");row().variants.push({text:"",weight:10});markDirty();renderVariants()});
+$("apply").onclick=()=>safe(()=>{captureEditor();const next=compileContent(draft),nextLab=createLab(seed());active=clone(draft);pack=next;lab=nextLab;last=null;lastRequest=null;showClean();renderResult();renderCatalog();status("已编译 "+pack.events.length+" 个事件；旧模拟已清空")});
+$("exportContent").onclick=()=>safe(()=>{captureEditor();compileContent(draft);download("experience-content.json",draft)});
+$("exportPack").onclick=()=>safe(()=>{captureEditor();download("experience-runtime-pack.json",compileContent(draft))});
+$("importContent").onclick=()=>$("file").click();$("file").onchange=async()=>{try{const file=$("file").files[0];if(!file)return;const rows=knownRows(JSON.parse(await file.text()));compileContent(rows);draft=clone(rows);markDirty();loadEditor();renderCatalog();status("已导入草稿，编译并应用后才生效")}catch(e){status(e.message,true)}finally{$("file").value=""}};
+$("single").onclick=()=>safe(()=>perform(true));$("chain").onclick=()=>safe(()=>perform());$("tick").onclick=()=>safe(()=>perform(false,true));
+$("duplicate").onclick=()=>safe(()=>{ensureApplied();if(!lastRequest)throw Error("没有可重放信号");const {p,op,id}=lastRequest;lab=execute(active,pack,lab,p,{...op,signalId:id});last=lab;renderResult();status("已重放同一信号 ID")});
+function moveTime(minutes){const at=localTime($("day").value,$("hm").value)+minutes*60000;const local=localLabel(at);$("day").value=local.slice(0,10);$("hm").value=local.slice(11,16)}
+$("plusHour").onclick=()=>safe(()=>moveTime(60));$("plusDay").onclick=()=>safe(()=>moveTime(1440));$("clear").onclick=()=>safe(()=>{resetLab();status("模拟状态已清空")});
+$("save").onclick=()=>safe(()=>{captureEditor();compileContent(draft);localStorage.setItem(storage,JSON.stringify({draft,active,lab,selected,dirty,lastRequest,settings:{seed:seed(),...options()}}));status("已保存到当前浏览器")});
+$("restore").onclick=()=>safe(()=>{const raw=localStorage.getItem(storage);if(!raw)throw Error("没有存档");const x=JSON.parse(raw),p=compileContent(knownRows(x.active));compileContent(knownRows(x.draft));validateState(p,x.lab.state);if(!x.lab.outputs||!x.lab.receipts||!x.lab.logs||!x.lab.outputs.every(o=>p.events.some(d=>d.id===o.definition)))throw Error("存档结构无效");draft=x.draft;active=x.active;pack=p;lab=x.lab;selected=presets.some(p=>p.ruleId===x.selected)?x.selected:"finish";last=lab.receipt?lab:null;lastRequest=x.lastRequest??null;$("seed").value=x.settings?.seed??12345;$("quiet").checked=!!x.settings?.quiet;$("budget").value=x.settings?.dailyBudget??30;$("silence").value=x.settings?.silenceWeight??0;for(const s of scopes)$("scope-"+s).checked=x.settings?.allowedScopes?.includes(s)??true;showClean();if(x.dirty)markDirty();loadEditor();loadPreset();if(last){$("day").value=localLabel(last.receipt.at).slice(0,10);$("hm").value=localLabel(last.receipt.at).slice(11,16)}renderCatalog();renderResult();status("已读取存档")});
+$("reset").onclick=()=>safe(()=>{if(!confirm("恢复初稿并清空当前模拟？已保存的浏览器存档不删除。"))return;const newLab=createLab(seed());draft=clone(defaults);active=clone(defaults);pack=compileContent(active);lab=newLab;last=null;lastRequest=null;selected="finish";showClean();loadEditor();loadPreset();renderCatalog();renderResult();status("已恢复初稿")});
+for(const b of document.querySelectorAll("[data-days]"))b.onclick=()=>safe(()=>{ensureApplied();const n=Number(b.dataset.days);$("sim").textContent="正在模拟 "+n+" 天…";const op=options(),sd=seed(),snapshot=clone(active);document.querySelectorAll("[data-days]").forEach(x=>x.disabled=true);setTimeout(()=>{try{renderSimulation(simulate(snapshot,n,sd,op));status("长期模拟完成")}catch(e){$("sim").textContent="模拟失败";status(e.message,true)}finally{document.querySelectorAll("[data-days]").forEach(x=>x.disabled=false)}},20)});
+for(const s of scopes){const label=el("label",undefined,$("scopes"));const c=el("input",undefined,label);c.type="checkbox";c.id="scope-"+s;c.checked=true;label.append(document.createTextNode(scopeNames[s]))}
+loadEditor();loadPreset();renderCatalog();renderResult();
+</script></body></html>
