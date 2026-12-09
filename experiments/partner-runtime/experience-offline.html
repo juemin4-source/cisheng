@@ -5,13 +5,13 @@
 :root{color-scheme:light;--paper:#f4f2ec;--card:#fffefa;--ink:#313c35;--muted:#7b8277;--line:#e1e0d6;--accent:#436650;--soft:#e6eee3;--warn:#a64d3c;--shadow:0 2px 12px #27392b06}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}button:hover{background:var(--soft);border-color:#afc4af}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.subtle{background:none;border:0;color:var(--accent)}input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:5px;padding:7px 9px;min-width:0}input:focus,textarea:focus,select:focus{outline:2px solid #b4cbb7;outline-offset:1px}textarea{width:100%;resize:vertical}input[type=checkbox]{accent-color:var(--accent)}input[type=number]{width:72px}h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:650;letter-spacing:.04em}h2{font-size:16px;font-weight:650}h3{font-size:13px}small,.muted{color:var(--muted);font-size:12px}.mono{font:12px/1.55 ui-monospace,Consolas,monospace}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.stack{display:grid;gap:12px}.grow{flex:1;min-width:0}.shell{max-width:1480px;margin:auto;padding:22px 24px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:17px}.wordmark{letter-spacing:.17em;color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:240px minmax(360px,1fr) minmax(290px,390px);gap:14px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:15px;box-shadow:var(--shadow)}.sidebar{position:sticky;top:12px}.titleline{margin-bottom:12px}.catalog{max-height:68vh;overflow:auto;margin:9px -7px -6px;padding:0 4px}.catalog button{display:block;width:100%;text-align:left;white-space:normal;background:transparent;border:0;padding:10px 9px;line-height:1.35;border-radius:5px;margin:2px 0}.catalog button:hover,.catalog button.active{background:var(--soft)}.catalog button.active{box-shadow:inset 3px 0 var(--accent)}.catalog small{display:block;margin-top:4px;font-size:11px}.full{width:100%}.label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.field{min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.divider{border-top:1px solid var(--line);margin:14px 0}.variants{display:grid;gap:9px}.variant{display:grid;grid-template-columns:minmax(0,1fr) 70px 45px 28px;gap:6px;align-items:center}.variant input[type=text]{width:100%}.ratio{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);font-size:12px}.strip{height:3px;background:#e9e9e0;border-radius:2px;margin-top:4px;overflow:hidden}.strip i{display:block;background:#88a58b;height:100%}.iconbtn{padding:2px 6px;font-size:17px;color:var(--muted)}.status{min-height:25px;font-size:12px;color:var(--accent);overflow-wrap:anywhere}.status.error{color:var(--warn)}.receipt{padding:10px 12px;border:1px solid #ccd5c8;border-radius:6px;background:#f4f6ef;font-size:12px}.preview{min-height:130px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center;background:#f6f3eb}.preview .line{font-size:22px;line-height:1.55;margin:10px 0;overflow-wrap:anywhere;max-width:100%}.preview[data-channel=chat]{background:#e9f0e6;align-items:flex-start;text-align:left}.preview[data-channel=mail]{background:#fcf7e9;border-style:dashed;align-items:flex-start;text-align:left}.preview[data-channel=ambient]{background:#eee9f1}.preview .line.silent{font-size:14px;color:var(--muted)}.scroll{max-height:230px;overflow:auto}.timeline{display:grid;gap:7px}.item{border-bottom:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}.item:last-child{border:0}.item small{display:block}.log{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{border:1px solid var(--line);border-radius:6px;padding:10px}.metric strong{display:block;font-size:22px;font-weight:550;font-variant-numeric:tabular-nums}.bar{height:5px;background:#eeede5;border-radius:3px;overflow:hidden;margin:3px 0 8px}.bar span{display:block;background:#8aa18b;height:100%}.badge{font-size:11px;background:var(--soft);color:var(--accent);padding:3px 7px;border-radius:4px}.note{font-size:12px;line-height:1.65;color:var(--muted)}.bottom{margin-top:15px}.checkrow{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.checkrow label{display:flex;align-items:center;gap:3px}.dirty{color:var(--warn)}@media(max-width:1150px){.layout{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:2}.sidebar{grid-row:span 2}}@media(max-width:730px){.shell{padding:14px}.top{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.right,.sidebar{grid-column:auto;grid-row:auto;position:static}.catalog{max-height:220px}.fields{grid-template-columns:1fr 1fr}.variant{grid-template-columns:minmax(0,1fr) 65px 38px 25px}}
 </style></head>
 <body><main class="shell">
-<header class="top"><div><div class="wordmark">THIS LIFE / EXPERIENCE LAB</div><h1>体验内容工作台</h1><p class="muted">V0.7 实际执行 · 虚拟生活事实 · 不接触正式手帐</p></div><div class="row"><span class="muted">离线单文件版</span><button id="save">保存实验存档</button><button id="restore">读取存档</button><button id="reset">恢复初稿</button></div></header>
+<header class="top"><div><div class="wordmark">THIS LIFE / EXPERIENCE LAB</div><h1>体验内容工作台</h1><p class="muted">V0.7 实际执行 · 虚拟生活事实 · 不接触正式手帐</p></div><div class="row"><span class="muted">离线单文件版 · V0.2</span><button id="save">保存实验存档</button><button id="restore">读取存档</button><button id="reset">恢复初稿</button></div></header>
 <div class="layout">
-<aside class="panel sidebar"><div class="row spread"><h2>情境库</h2><span id="count" class="muted"></span></div><input id="search" class="full" placeholder="搜收工、来信、彩蛋…" aria-label="搜索情境"><div id="catalog" class="catalog"></div></aside>
+<aside class="panel sidebar"><div class="row spread"><h2>情境库</h2><span id="count" class="muted"></span></div><input id="search" class="full" placeholder="搜收工、来信、彩蛋…" aria-label="搜索情境"><div class="row" style="margin-top:8px"><button id="cloneRule">复制情境</button><button id="deleteRule">删除</button></div><div id="catalog" class="catalog"></div></aside>
 <div class="stack">
 <section class="panel"><div class="row spread titleline"><h2 id="ruleTitle">文案编辑</h2><span id="editStatus" class="muted">已应用</span></div>
-<div class="fields"><label class="field"><span class="label">触发信号（预设）</span><input id="trigger" class="full mono" readonly></label><label class="field"><span class="label">表现渠道</span><select id="channel" class="full"><option value="inline">原页面</option><option value="chat">聊天</option><option value="mail">来信</option><option value="ambient">氛围 / 彩蛋</option></select></label></div>
-<div class="divider"></div><div class="row spread"><h3>候选文案</h3><button id="addVariant" class="subtle">＋ 添加一条</button></div>
+<label class="field"><span class="label">情境名称</span><input id="name" class="full"></label><div class="fields"><label class="field"><span class="label">触发（信号名称或日历 JSON）</span><input id="trigger" class="full mono"></label><label class="field"><span class="label">表现渠道</span><select id="channel" class="full"><option value="inline">原页面</option><option value="chat">聊天</option><option value="mail">来信</option><option value="ambient">氛围 / 彩蛋</option></select></label></div>
+<div class="fields"><label><span class="label">权限范围</span><select id="scope" class="full"><option value="daily">日常</option><option value="work">计时</option><option value="records">记录</option><option value="discover">发现</option><option value="memory">回忆</option></select></label><label><span class="label">主体类型</span><select id="subjectType" class="full"><option value="global">全局</option><option value="subject">独立对象</option></select></label></div><label class="field"><span class="label">交互入口（宿主适配目标）</span><input id="entryTarget" class="full"></label><div class="divider"></div><div class="row spread"><h3>候选文案</h3><button id="addVariant" class="subtle">＋ 添加一条</button></div>
 <p class="note">空白文案 = 不额外说话。权重在同一情境中归一化；真实操作回执不受影响。</p><div id="variants" class="variants"></div>
 <div class="divider"></div><div class="fields"><label><span class="label">优先级（0–100）</span><input id="priority" type="number" min="0" max="100"></label><label><span class="label">事件权重（1–10000）</span><input id="eventWeight" type="number" min="1" max="10000"></label><label><span class="label">冷却（分钟）</span><input id="cooldown" type="number" min="0" max="5256000" style="width:100%"></label><label><span class="label">一次性内容</span><span class="row"><input id="once" type="checkbox"> 每主体最多出现一次</span></label></div>
 <label class="field"><span class="label">业务条件（V0.7 条件 JSON）</span><textarea id="conditions" class="mono" rows="5" spellcheck="false"></textarea></label>
@@ -23,16 +23,15 @@
 <label><span class="label">独立模拟业务回执（可编辑，不由文案引擎生成）</span><input id="receipt" class="full"></label>
 <div class="row"><label><input id="quiet" type="checkbox"> 勿扰</label><label>日预算 <input id="budget" type="number" value="30" min="0" max="50"></label><label>额外沉默权重 <input id="silence" type="number" value="0" min="0" max="10000"></label></div>
 <div id="scopes" class="checkrow"></div>
-<div class="row"><button id="single" class="primary">独立试一次</button><button id="chain">接着触发</button><button id="duplicate" disabled>重放上次信号</button><button id="tick">扫描当前时钟</button><button id="plusHour">＋1小时</button><button id="plusDay">＋1天</button></div><p class="note">独立试验从空状态开始；连续演练保留冷却、标记和信号去重。时钟不能倒退。编辑内容后需先编译。</p></section>
+<div class="row"><button id="single" class="primary">独立试一次</button><button id="chain">接着触发</button><button id="duplicate" disabled>重放上次信号</button><button id="tick">扫描当前时钟</button><button id="plusHour">＋1小时</button><button id="plusDay">＋1天</button><button id="saveSample">将当前事实设为样例</button></div><p class="note">独立试验从空状态开始；连续演练保留冷却、标记和信号去重。时钟不能倒退。编辑内容后需先编译。</p></section>
 </div>
 <div class="stack right">
 <section class="panel"><div class="row spread titleline"><h2>实际输出</h2><span id="time" class="muted mono">尚未触发</span></div><div id="business" class="receipt">模拟业务回执将在这里显示。</div><div style="height:9px"></div><div class="preview" id="preview" data-channel="inline"><small id="previewChannel">附加体验</small><div class="line silent" id="previewText">选择一个情境，试一次。</div><small id="entry"></small></div><p class="note" style="margin-top:8px">此处仅为渠道预览，入口名称是适配目标，不会执行真实业务。</p>
 <div class="divider"></div><div class="row spread"><h3>调度诊断</h3><span id="hit" class="muted"></span></div><pre id="diag" class="log">等待运行</pre></section>
 <section class="panel"><div class="row spread titleline"><h2>连续体验记录</h2><button id="clear" class="subtle">清空模拟</button></div><div id="timeline" class="timeline scroll"><p class="muted">尚无输出</p></div></section>
-<section class="panel"><h2 class="titleline">长期模拟</h2><p class="note">固定样本：每天早安、一次两小时计时、傍晚检查、晚安。模拟独立于上方存档，不代表实际用户习惯。</p><div class="row" style="margin:10px 0"><button data-days="1">一天</button><button data-days="7">一周</button><button data-days="30">一月</button><button data-days="365">一年</button></div><div id="sim"><p class="muted">未运行</p></div></section>
+<section class="panel"><h2 class="titleline">长期模拟</h2><p class="note">在固定的模拟生活中观察哪些文案真的出现，哪些功能被发现。与上方存档独立。</p><label><span class="label">生活样本</span><select id="profile" class="full"><option value="creator">独立创作者</option><option value="home">日常生活</option><option value="light">低频使用</option><option value="baseline">旧版固定样本</option></select></label><div id="profileDesc" class="note"></div><div class="row" style="margin:10px 0"><button data-days="1">一天</button><button data-days="7">一周</button><button data-days="30">一月</button><button data-days="365">一年</button></div><div id="sim"><p class="muted">未运行</p></div><div id="review" hidden><div class="divider"></div><div class="row spread"><h3>按日审阅</h3><button id="exportReview">导出审阅记录</button></div><div class="row"><select id="reviewDay" class="grow"></select><label><input id="onlyOutput" type="checkbox" checked> 只看有文案</label></div><div id="reviewList" class="stack scroll" style="max-height:430px;margin-top:8px"></div></div></section>
 </div></div><footer class="bottom note">内容编辑器复用原运行时；权重、优先级、权限、冷却和沉默均由其计算。此工作台不修改正式 App、不发送通知、不读取真实数据。</footer></main>
 <script>
-// Generated from V0.7 runtime and experience workbench modules. Do not hand edit.
 const runtimeModule=(()=>{
 // Experimental deterministic companion interpreter. No imports, no platform APIs.
 const MIN=60000, DAY=86400000;
@@ -550,14 +549,14 @@ const OFFSET=480;
 const localTime=(day,hm="12:00",offset=OFFSET)=>Date.parse(day+"T"+hm+":00Z")-offset*MIN;
 const localLabel=(at,offset=OFFSET)=>new Date(at+offset*MIN).toISOString().slice(0,16).replace("T"," ");
 const scopes=["daily","work","records","discover","memory"];
-const factKeys=["confirmed","seconds","late","beforeHours","totalHours","hasCheckpoint","checkpoint","firstCount","hasLocation","linked","finished","saved","years","date","delivered","visible","recallAllowed","sourceDate","nextDate","waiting","compared","drawerCountBefore","drawerCount","isFriday","isLeap"];
+const factKeys=["confirmed","seconds","late","beforeHours","totalHours","hasCheckpoint","checkpoint","firstCount","hasLocation","linked","finished","saved","years","date","delivered","visible","recallAllowed","sourceDate","nextDate","waiting","compared","drawerCountBefore","drawerCount","isFriday","isLeap","materialAllowed","diaryMaterialUsed","canConvert","featureUsed","early","gapDays","exploreCycle","exploreWait","exploreThing"];
 const eq=(fact,value)=>({fact,op:"eq",value});
 const num=(fact,op,value)=>({fact,op,value});
 const variants=(...lines)=>lines.map((x,i)=>({text:x,weight:i===0?70:15}));
 const rule=(id,title,signal,scope,subject,conditions,lines,opts={})=>({id,title,trigger:{kind:"signal",name:signal},scope,subject,conditions,variants:variants(...lines),priority:10,weight:100,cooldownMinutes:0,channel:"inline",...opts});
 const defaults=[
- { ...rule("morning","早安","unused","daily","global",[],["早。","早安。","早上好。"],{channel:"chat"}),trigger:{kind:"window",start:420,end:600}},
- { ...rule("evening","晚安","unused","daily","global",[],["晚安。","明天见。"],{channel:"chat"}),trigger:{kind:"window",start:1260,end:1410}},
+ { ...rule("morning","早安","unused","daily","global",[],["早。","早安。","早上好。"],{channel:"chat",variants:[{text:"",weight:35},{text:"早。",weight:30},{text:"早安。",weight:25},{text:"早上好。",weight:10}]}),trigger:{kind:"window",start:420,end:600}},
+ { ...rule("evening","晚安","unused","daily","global",[],["晚安。","明天见。"],{channel:"chat",variants:[{text:"",weight:45},{text:"晚安。",weight:40},{text:"明天见。",weight:15}]}),trigger:{kind:"window",start:1260,end:1410}},
  rule("finish","普通收工","session.finished","work","subject",[eq("confirmed",true)],["收工！","下班！","本次营业结束。"],{variants:[{text:"",weight:65},{text:"收工！",weight:22},{text:"下班！",weight:10},{text:"本次营业结束。",weight:3}]}),
  rule("short","很短的计时","session.finished","work","subject",[eq("confirmed",true),num("seconds","lte",8)],["这就结束了？","啊？"],{priority:30,variants:[{text:"",weight:70},{text:"这就结束了？",weight:25},{text:"啊？",weight:5}]}),
  rule("late","凌晨收工","session.finished","work","subject",[eq("confirmed",true),eq("late",true)],["……几点了都。","收工。"],{priority:20,variants:[{text:"",weight:65},{text:"……几点了都。",weight:20},{text:"收工。",weight:15}]}),
@@ -578,6 +577,21 @@ const defaults=[
  { ...rule("friday","周五傍晚","unused","daily","global",[],["星期五！"],{variants:[{text:"",weight:85},{text:"星期五！",weight:15}],channel:"ambient"}),trigger:{kind:"calendar",rule:"weekly",days:[5],start:1020,end:1260}},
  { ...rule("leap","闰日","unused","daily","global",[],["今天白赚一天。","二月，多了一天。"],{channel:"ambient",priority:40}),trigger:{kind:"calendar",rule:"annual",month:2,day:29,missing:"skip",start:0,end:1440}},
  rule("drawer100","第100个抽屉","drawer.created","records","global",[num("drawerCountBefore","lt",100),num("drawerCount","gte",100)],["要不再买个柜子？","一百个抽屉。"],{once:true})
+,
+ rule("bookmarkSaved","保存断点","checkpoint.saved","discover","subject",[eq("saved",true),eq("hasCheckpoint",true)],["下次开始的时候会显示这句话。"],{once:true,entry:"查看原事项"}),
+ rule("photoDiary","照片可以用作日记素材","photo.saved","discover","global",[eq("saved",true),eq("materialAllowed",true),eq("diaryMaterialUsed",false)],["这张也能放进今天的日记。","写日记的时候可以直接选这张。"],{once:true,cooldownMinutes:10080,entry:"打开日记素材"}),
+ rule("messageTask","把消息转成事项","message.menu","discover","global",[eq("canConvert",true),eq("featureUsed",false)],["想做的事？可以直接转成事项。"],{once:true,entry:"转为事项"}),
+ rule("backfill","忘记计时也能补记","history.opened","discover","global",[eq("featureUsed",false)],["忘了计时也能补。"],{once:true,entry:"补记时迹"}),
+ rule("goalMeasure","目标成果计量","goal.created","discover","subject",[eq("featureUsed",false)],["目标不一定按时间算，也能记完成了多少。"],{once:true,entry:"设置成果计量"}),
+ rule("earlyCycle","提前完成周期事务","cycle.completed","records","subject",[eq("early",true),{fact:"nextDate",op:"exists"}],["提前做完了，下次改到 {{fact.nextDate|新的日期}}。"],{priority:35,entry:"查看下一次"}),
+ rule("refundDone","退款已确认到账","follow.completed","records","subject",[eq("finished",true)],["到账了，这件事可以划掉了。","终于到了。"],{entry:"查看结案"}),
+ rule("billPaid","单期账单已记","bill.recorded","records","subject",[eq("saved",true)],["这一期记好了。"],{variants:[{text:"",weight:70},{text:"这一期记好了。",weight:30}],entry:"查看本期"}),
+ rule("oldReturn","久未记录后再次收工","session.finished","work","subject",[eq("confirmed",true),num("gapDays","gte",90)],["上次记这个已经是 {{fact.gapDays|很久}} 天前了。"],{priority:45,cooldownMinutes:43200,entry:"查看上次记录"}),
+ rule("undo","撤销一笔记录","record.undone","records","global",[eq("saved",true)],["好，上一笔不算。","撤回了。"],{variants:[{text:"",weight:80},{text:"好，上一笔不算。",weight:15},{text:"撤回了。",weight:5}]}),
+ rule("exploreCycle","发现周期提醒","feature.explore","discover","global",[eq("featureUsed",false),eq("exploreCycle",true)],["牙刷、床单之类的东西，可以从实际换的那天开始算下次。"],{once:true,entry:"查看周期提醒"}),
+ rule("exploreWait","发现等待功能","feature.explore","discover","global",[eq("featureUsed",false),eq("exploreWait",true)],["有些事现在做不了，比如等退款。可以先放着，过几天再查。"],{once:true,entry:"查看等待功能"}),
+ rule("exploreThing","发现物品位置","feature.explore","discover","global",[eq("featureUsed",false),eq("exploreThing",true)],["备用钥匙放哪儿了？这种东西也能专门记。"],{once:true,entry:"查看物品位置"}),
+ rule("newYear","元旦","unused","daily","global",[],["新年好。","元旦快乐。"],{channel:"ambient",priority:35,trigger:{kind:"calendar",rule:"annual",month:1,day:1,missing:"skip",start:0,end:1440}})
 ];
 const p=(id,ruleId,day,hm,facts,receipt,subject="demo-project")=>({id,ruleId,day,hm,facts,receipt,subject});
 const presets=[
@@ -603,6 +617,21 @@ const presets=[
  p("friday","friday","2028-02-25","18:00",{},"打开应用"),
  p("leap","leap","2028-02-29","12:00",{},"打开应用"),
  p("drawer100","drawer100","2028-02-25","14:00",{drawerCountBefore:99,drawerCount:100},"抽屉已创建")
+,
+ p("bookmarkSaved","bookmarkSaved","2028-02-25","14:02",{saved:true,hasCheckpoint:true},"断点已保存"),
+ p("photoDiary","photoDiary","2028-02-25","10:00",{saved:true,materialAllowed:true,diaryMaterialUsed:false},"照片已保存"),
+ p("messageTask","messageTask","2028-02-25","11:00",{canConvert:true,featureUsed:false},"已打开消息操作菜单"),
+ p("backfill","backfill","2028-02-25","12:00",{featureUsed:false},"已打开历史回顾"),
+ p("goalMeasure","goalMeasure","2028-02-25","13:00",{featureUsed:false},"目标已创建","goal-1"),
+ p("earlyCycle","earlyCycle","2028-02-25","14:00",{early:true,nextDate:"2028-03-10"},"提前完成，业务已重算周期","sheet"),
+ p("refundDone","refundDone","2028-02-25","14:00",{finished:true},"本人已确认退款到账","refund-1"),
+ p("billPaid","billPaid","2028-02-25","14:00",{saved:true},"本期付款记录已保存（未核验银行）","bill-2028-02"),
+ p("oldReturn","oldReturn","2028-02-25","14:00",{confirmed:true,seconds:7200,late:false,gapDays:146,beforeHours:10,totalHours:12},"时迹已记录 · 2h","old-project"),
+ p("undo","undo","2028-02-25","14:00",{saved:true},"计数撤销成功"),
+ p("exploreCycle","exploreCycle","2028-02-25","14:00",{featureUsed:false,exploreCycle:true},"主动打开功能探索"),
+ p("exploreWait","exploreWait","2028-02-25","14:00",{featureUsed:false,exploreWait:true},"主动打开功能探索"),
+ p("exploreThing","exploreThing","2028-02-25","14:00",{featureUsed:false,exploreThing:true},"主动打开功能探索"),
+ p("newYear","newYear","2028-01-01","12:00",{},"打开应用")
 ];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function check(ok,msg){if(!ok)throw Error(msg)}
@@ -611,6 +640,7 @@ function compileContent(rows){
  const flags=[],events=[];
  for(const r of rows){
    check(typeof r.title==="string"&&r.title.trim()&&["inline","chat","mail","ambient"].includes(r.channel),"标题或渠道错误");
+   if(r.sample!==undefined){const p=r.sample;check(p&&typeof p==="object"&&typeof p.day==="string"&&typeof p.hm==="string"&&Number.isFinite(localTime(p.day,p.hm))&&localLabel(localTime(p.day,p.hm))===p.day+" "+p.hm&&typeof p.subject==="string"&&/^[A-Za-z0-9_.:-]{1,100}$/.test(p.subject)&&!["__proto__","prototype","constructor"].includes(p.subject)&&typeof p.receipt==="string"&&p.facts&&typeof p.facts==="object"&&!Array.isArray(p.facts)&&Object.values(p.facts).every(v=>v===null||typeof v==="string"||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)),"模拟样例无效："+r.id)}
    check(Array.isArray(r.variants)&&r.variants.length>=1&&r.variants.length<=16&&r.variants.every(x=>typeof x.text==="string"&&x.text.length<=1000&&Number.isInteger(x.weight)&&x.weight>=0&&x.weight<=10000),"文案或权重错误："+r.id);
    const v=r.variants.filter(x=>x.weight>0);check(v.length>0,"至少一个正权重："+r.id);
    const conditions=clone(r.conditions),nodes=[],z={id:"z",type:"end"};
@@ -629,12 +659,12 @@ function compileContent(rows){
 }
 function createLab(seed=12345){return {state:initial(seed),seq:0,logs:[],outputs:[],receipts:[]}}
 function execute(rows,pack,lab,preset,opts={}){
- const row=rows.find(r=>r.id===preset.ruleId);check(row,"未找到情境定义");
- const now=localTime(preset.day,preset.hm,opts.offset??OFFSET);check(Number.isFinite(now),"日期不合法");
- const subject=preset.subject||"demo-project",facts=clone(preset.facts??{});
+ const row=rows.find(r=>r.id===preset.ruleId),trigger=preset.trigger??row?.trigger;check(trigger,"未找到情境定义");
+ const now=localTime(preset.day,preset.hm,opts.offset??OFFSET);check(Number.isFinite(now)&&localLabel(now,opts.offset??OFFSET)===preset.day+" "+preset.hm,"日期不合法");
+ const subject=preset.subject||"demo-project",facts=clone(preset.facts??{});check(/^[A-Za-z0-9_.:-]{1,100}$/.test(subject)&&!["__proto__","prototype","constructor"].includes(subject),"主体编号不合法");check(facts&&typeof facts==="object"&&!Array.isArray(facts)&&Object.values(facts).every(v=>v===null||typeof v==="string"||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v)),"事实必须是标量对象");
  const context={global:facts,subjects:{[subject]:facts},allowedScopes:opts.allowedScopes??scopes,offsetMinutes:opts.offset??OFFSET,dailyBudget:opts.dailyBudget??30,quiet:!!opts.quiet,silenceWeight:opts.silenceWeight??0,selectionPolicy:"legacy",debug:true,...(opts.director?{director:opts.director}:{})};
  const id=opts.signalId??"lab-"+(lab.seq+1);
- const input=row.trigger.kind==="signal"?{kind:"signal",name:row.trigger.name,subject,signalId:id,now}:{kind:"tick",now};
+ const input=trigger.kind==="signal"?{kind:"signal",name:trigger.name,subject,signalId:id,now}:{kind:"tick",now};
  const result=transition(pack,lab.state,input,context);
  const map=new Map(rows.map(r=>[r.id,r]));
  const fresh=result.state.inbox.slice(lab.state.inbox.length).map(m=>{const i=result.state.instances.find(i=>i.id===m.instance);const d=map.get(i.definition);return {...m,definition:i.definition,channel:d.channel,title:d.title,entry:d.entry??""}});
@@ -647,17 +677,86 @@ function simulate(rows,days=7,seed=12345,opts={}){
  for(let i=0;i<days;i++){
    const day=new Date(base+i*DAY).toISOString().slice(0,10),next=hours+2;
    const entries=[["morning","08:00",{}],["finish","14:00",{confirmed:true,seconds:7200,late:false,beforeHours:hours,totalHours:next}],["friday","18:00",{}],["evening","22:00",{}]];
-   for(const [id,hm,facts] of entries){const sample=presets.find(p=>p.id===id);lab=execute(rows,pack,lab,{...sample,day,hm,facts},opts);attempts++;if(!lab.fresh.length)silent++;for(const x of lab.fresh){counts[x.definition]=(counts[x.definition]??0)+1;channels[x.channel]=(channels[x.channel]??0)+1}}
+   for(const [id,hm,facts] of entries){const sample=presets.find(p=>p.id===id);lab=execute(rows,pack,lab,{...sample,trigger:defaults.find(r=>r.id===id).trigger,day,hm,facts},opts);attempts++;if(!lab.fresh.length)silent++;for(const x of lab.fresh){counts[x.definition]=(counts[x.definition]??0)+1;channels[x.channel]=(channels[x.channel]??0)+1}}
    hours=next;
  }
  return {days,attempts,silent,outputs:lab.outputs.length,counts,channels,duplicateIds:lab.outputs.length-new Set(lab.outputs.map(x=>x.id)).size,tail:lab.outputs.slice(-15)};
 }
 
-return {defaults,presets,compileContent,createLab,execute,simulate,clone,scopes,localTime,localLabel};})(runtimeModule.prepare,runtimeModule.initial,runtimeModule.transition);
-const {defaults,presets,compileContent,createLab,execute,simulate,clone,scopes,localTime,localLabel}=labModule;
+function sampleFor(row){
+ const base=row.sample??presets.find(p=>p.ruleId===row.id)??presets.find(p=>p.ruleId==="finish");
+ return {...clone(base),id:row.id,ruleId:row.id};
+}
+function duplicateContent(rows,id,newId){
+ check(/^[A-Za-z0-9_.:-]{1,85}$/.test(newId)&&!rows.some(r=>r.id===newId),"新编号不合法或已存在");
+ const row=rows.find(r=>r.id===id);check(row,"原情境不存在");
+ const next={...clone(row),id:newId,title:row.title+"（副本）",sample:sampleFor(row)};
+ return [...clone(rows),next];
+}
+const profiles=[
+ {id:"creator",name:"独立创作者",description:"较多计时、项目断点、目标、记录和日记；也有生活事务。"},
+ {id:"home",name:"日常生活",description:"物品位置、照片、计数、清洁、退款和账期；较少计时。"},
+ {id:"light",name:"低频使用",description:"每周打开约两次，不假定每天都来，也不补发错过的问候。"}
+];
+function simulateLife(rows,days=7,seed=12345,opts={}){
+ check([1,7,30,365].includes(days),"天数不合法");
+ const profile=opts.profile??"creator";check(profiles.some(p=>p.id===profile),"未知模拟人物");
+ const pack=compileContent(rows);let lab=createLab(seed),hours=0,counts={},channels={},timeline=[],daily={},attempts=0,silent=0;
+ const base=Date.UTC(2028,0,1);
+ for(let i=0;i<days;i++){
+  const d=new Date(base+i*DAY),day=d.toISOString().slice(0,10),dow=d.getUTCDay(),entries=[];
+  const add=(id,hm,facts,receipt,subject)=>{
+   const p=presets.find(x=>x.id===id),r=defaults.find(x=>x.id===id);
+   entries.push({...clone(p),day,hm,trigger:clone(r.trigger),facts:{...p.facts,...facts},receipt:receipt??p.receipt,subject:subject??p.subject});
+  };
+  if(profile==="light"&&i%4!==0&&i%7!==2)continue;
+  add("morning","08:10");
+  if(i===0){add("counter","09:00",{firstCount:true});add("exploreCycle","09:10");add("location","09:20");}
+  if(profile==="creator"){
+    if(i%5===0||dow===1)add("resume","09:30",{hasCheckpoint:true,checkpoint:i===0?"接着改技能特效":"从第 "+(i+1)+" 天的素材检查继续"},"计时已开始 · 已有断点");
+    add("finish","11:30",{confirmed:true,seconds:7200,late:false,beforeHours:hours,totalHours:hours+2},"时迹已记录 · 2h");hours+=2;
+    if(i%5===0)add("bookmarkSaved","11:32");
+    if(i===0){add("goalMeasure","12:00");add("messageTask","12:05")}
+    if(dow!==0){add("finish","16:15",{confirmed:true,seconds:5400,late:false,beforeHours:hours,totalHours:hours+1.5},"时迹已记录 · 1h 30m");hours+=1.5}
+    if(i%11===3)add("task","16:20",{},undefined,"task-"+i);
+  }else if(profile==="home"){
+    if(i%3===0)add("photoDiary","10:30");
+    if(i%2===0)add("counter","12:00",{firstCount:false},"阅读计数已更新","books");
+    if(i%5===0)add("location","15:00",{},undefined,"object-"+(i%3));
+    if(i%8===2)add("task","16:00",{},undefined,"home-task-"+i);
+  }else{
+    add("backfill","10:00");
+    add("finish","14:00",{confirmed:true,seconds:3600,late:false,beforeHours:hours,totalHours:hours+1},"时迹已记录 · 1h");hours++;
+  }
+  if(profile!=="light"&&i%14===5)add(i%28===5?"cycle":"earlyCycle","17:00",{nextDate:new Date(base+(i+14)*DAY).toISOString().slice(0,10)});
+  if(i===1&&profile!=="light")add("refund","17:10",{nextDate:"2028-01-06"});
+  if(i===5&&profile!=="light")add("refundDone","17:10");
+  if(d.getUTCDate()===8&&profile!=="light")add("billPaid","17:20",{},undefined,"bill-"+day.slice(0,7));
+  if(i===2||i%31===9)add("recall","17:30",{sourceDate:(d.getUTCFullYear()-1)+day.slice(4)},undefined,"recall-"+day);
+  if(i===4)add("compare","17:40");
+  if(i===3)add("exploreWait","17:45");
+  if(i===6)add("exploreThing","17:45");
+  if(dow===5)add("friday","18:00");
+  if(profile!=="light"&&i%3!==1)add("diary","21:10");
+  if(profile!=="light"||i%2===0)add("evening","22:10");
+  entries.sort((a,b)=>a.hm.localeCompare(b.hm));
+  for(const e of entries){
+   lab=execute(rows,pack,lab,e,opts);attempts++;
+   const selected=lab.logs.find(l=>l.event==="selection")?.selected??null;
+   if(!lab.fresh.length)silent++;
+   for(const x of lab.fresh){counts[x.definition]=(counts[x.definition]??0)+1;channels[x.channel]=(channels[x.channel]??0)+1}
+   timeline.push({day,hm:e.hm,operation:e.id,receipt:lab.receipt.text,selected,outputs:clone(lab.fresh)});
+   const bucket=daily[day]??(daily[day]={checks:0,outputs:0,chat:0,mail:0});bucket.checks++;bucket.outputs+=lab.fresh.length;bucket.chat+=lab.fresh.filter(x=>x.channel==="chat").length;bucket.mail+=lab.fresh.filter(x=>x.channel==="mail").length;
+  }
+ }
+ return {profile,days,attempts,silent,outputs:lab.outputs.length,counts,channels,daily,timeline,duplicateIds:lab.outputs.length-new Set(lab.outputs.map(x=>x.id)).size,tail:lab.outputs.slice(-15)};
+}
+
+return {defaults,presets,compileContent,createLab,execute,simulate,simulateLife,profiles,duplicateContent,sampleFor,clone,scopes,localTime,localLabel};})(runtimeModule.prepare,runtimeModule.initial,runtimeModule.transition);
+const {defaults,presets,compileContent,createLab,execute,simulate,simulateLife,profiles,duplicateContent,sampleFor,clone,scopes,localTime,localLabel}=labModule;
 const {validateState}=hostModule;
 const $=id=>document.getElementById(id), storage="cisheng-experience-lab-v01";
-let draft=clone(defaults),active=clone(defaults),pack=compileContent(active),lab=createLab(),selected="finish",dirty=false,last=null,lastRequest=null;
+let draft=clone(defaults),active=clone(defaults),pack=compileContent(active),lab=createLab(),selected="finish",dirty=false,last=null,lastRequest=null,simulation=null,reviewNotes={};
 const channels={inline:"原页面",chat:"聊天",mail:"来信",ambient:"氛围 / 彩蛋"};
 const scopeNames={daily:"日常",work:"计时",records:"记录",discover:"发现",memory:"回忆"};
 function el(tag,text,parent,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;if(parent)parent.append(x);return x}
@@ -665,38 +764,59 @@ function status(text,error=false){$("status").textContent=text;$("status").class
 function safe(fn){try{fn()}catch(e){status(e.message,true)}}
 function seed(){const n=Number($("seed").value);if(!Number.isSafeInteger(n)||n<0||n>4294967295)throw Error("随机种子无效");return n}
 function row(){return draft.find(r=>r.id===selected)}
-function sample(){return presets.find(p=>p.ruleId===selected)}
+function sample(){return sampleFor(row())}
 function markDirty(){dirty=true;$("editStatus").textContent="有未应用改动";$("editStatus").className="dirty"}
 function showClean(){$("editStatus").textContent="已应用";$("editStatus").className="muted";dirty=false}
 function renderCatalog(){const term=$("search").value.trim().toLowerCase(),host=$("catalog");host.replaceChildren();let n=0;for(const r of draft){if(term&&!((r.title+" "+r.id+" "+r.scope).toLowerCase().includes(term)))continue;n++;const b=el("button",undefined,host,r.id===selected?"active":"");el("span",r.title,b);el("small",r.id+" · "+channels[r.channel],b);b.onclick=()=>safe(()=>{captureEditor();selected=r.id;loadEditor();loadPreset();renderCatalog()})}$("count").textContent=n+"/"+draft.length}
 function renderVariants(){const r=row(),host=$("variants");host.replaceChildren();const sum=r.variants.reduce((s,v)=>s+v.weight,0);
 r.variants.forEach((v,i)=>{const wrap=el("div",undefined,host),line=el("div",undefined,wrap,"variant");const txt=el("input",undefined,line);txt.type="text";txt.value=v.text;txt.placeholder="（沉默）";txt.setAttribute("aria-label","文案 "+(i+1));txt.oninput=()=>{v.text=txt.value;markDirty()};const weight=el("input",undefined,line);weight.type="number";weight.min=0;weight.max=10000;weight.value=v.weight;weight.setAttribute("aria-label","权重 "+(i+1));const ratio=el("span",sum?(100*v.weight/sum).toFixed(0)+"%":"—",line,"ratio");const del=el("button","×",line,"iconbtn");del.disabled=r.variants.length===1;del.title="删除";del.onclick=()=>safe(()=>{captureEditor();r.variants.splice(i,1);markDirty();renderVariants()});const strip=el("div",undefined,wrap,"strip"),bar=el("i",undefined,strip);bar.style.width=(sum?100*v.weight/sum:0)+"%";weight.oninput=()=>{v.weight=Number(weight.value);markDirty();const total=r.variants.reduce((a,b)=>a+b.weight,0);[...host.children].forEach((w,j)=>{w.querySelector(".ratio").textContent=total?(100*r.variants[j].weight/total).toFixed(0)+"%":"—";w.querySelector("i").style.width=(total?100*r.variants[j].weight/total:0)+"%"})}})}
-function loadEditor(){const r=row();$("ruleTitle").textContent=r.title;$("trigger").value=r.trigger.kind==="signal"?r.trigger.name:JSON.stringify(r.trigger);$("channel").value=r.channel;$("priority").value=r.priority;$("eventWeight").value=r.weight;$("cooldown").value=r.cooldownMinutes;$("once").checked=!!r.once;$("conditions").value=JSON.stringify(r.conditions,null,2);renderVariants()}
-function captureEditor(){const r=row(),conditions=JSON.parse($("conditions").value);if(!Array.isArray(conditions))throw Error("条件必须是 JSON 数组");Object.assign(r,{channel:$("channel").value,priority:Number($("priority").value),weight:Number($("eventWeight").value),cooldownMinutes:Number($("cooldown").value),once:$("once").checked,conditions})}
+function loadEditor(){const r=row();$("ruleTitle").textContent=r.title;$("name").value=r.title;$("scope").value=r.scope;$("subjectType").value=r.subject;$("entryTarget").value=r.entry??"";$("trigger").value=r.trigger.kind==="signal"?r.trigger.name:JSON.stringify(r.trigger);$("channel").value=r.channel;$("priority").value=r.priority;$("eventWeight").value=r.weight;$("cooldown").value=r.cooldownMinutes;$("once").checked=!!r.once;$("conditions").value=JSON.stringify(r.conditions,null,2);renderVariants()}
+function captureEditor(){const r=row(),conditions=JSON.parse($("conditions").value);if(!Array.isArray(conditions))throw Error("条件必须是 JSON 数组");const tr=$("trigger").value.trim(),trigger=tr.startsWith("{")?JSON.parse(tr):{kind:"signal",name:tr};Object.assign(r,{title:$("name").value.trim(),scope:$("scope").value,subject:$("subjectType").value,entry:$("entryTarget").value,trigger,channel:$("channel").value,priority:Number($("priority").value),weight:Number($("eventWeight").value),cooldownMinutes:Number($("cooldown").value),once:$("once").checked,conditions})}
 function loadPreset(){const p=sample();$("day").value=p.day;$("hm").value=p.hm;$("subject").value=p.subject;$("facts").value=JSON.stringify(p.facts,null,2);$("receipt").value=p.receipt}
 function options(){return {quiet:$("quiet").checked,dailyBudget:Number($("budget").value),silenceWeight:Number($("silence").value),allowedScopes:scopes.filter(s=>$("scope-"+s).checked)}}
-function request(tick=false){const f=JSON.parse($("facts").value);if(!f||typeof f!=="object"||Array.isArray(f)||Object.values(f).some(v=>v!==null&&!["string","number","boolean"].includes(typeof v)))throw Error("事实必须为标量 JSON 对象");const day=$("day").value,hm=$("hm").value,subject=$("subject").value.trim();if(!day||!hm||!subject)throw Error("请填写日期、时间、主体");return {...sample(),day,hm,subject,facts:f,...(tick?{ruleId:"morning",id:"clock-scan",receipt:"扫描本地时钟（模拟）"}:{receipt:$("receipt").value})}}
+function request(tick=false){const f=JSON.parse($("facts").value);if(!f||typeof f!=="object"||Array.isArray(f)||Object.values(f).some(v=>v!==null&&!["string","number","boolean"].includes(typeof v)))throw Error("事实必须为标量 JSON 对象");const day=$("day").value,hm=$("hm").value,subject=$("subject").value.trim();if(!day||!hm||!subject)throw Error("请填写日期、时间、主体");const p=sample();delete p.trigger;return {...p,day,hm,subject,facts:f,...(tick?{trigger:{kind:"window"},id:"clock-scan",receipt:"扫描本地时钟（模拟）"}:{receipt:$("receipt").value})}}
 function ensureApplied(){if(dirty)throw Error("请先编译并应用文案改动")}
 function perform(independent=false,tick=false){ensureApplied();const p=request(tick),op=options(),before=independent?createLab(seed()):lab;const result=execute(active,pack,before,p,op);lab=result;last=result;lastRequest={p,op,id:result.receipt.id};renderResult();status("已运行 V0.7")}
 function resetLab(){lab=createLab(seed());last=null;lastRequest=null;renderResult()}
-function renderResult(){const r=last;$("duplicate").disabled=!lastRequest||active.find(x=>x.id===lastRequest.p.ruleId)?.trigger.kind!=="signal";$("time").textContent=r?localLabel(r.receipt.at):"尚未触发";$("business").textContent=r?"模拟业务 · "+r.receipt.text:"模拟业务回执将在这里显示。";const p=r?.fresh?.at(-1);$("preview").dataset.channel=p?.channel??"inline";$("previewChannel").textContent=p?channels[p.channel]+" · "+p.title:"附加体验";$("previewText").textContent=p?p.text:r?"（没有附加文案）":"选择一个情境，试一次。";$("previewText").className="line"+(p?"":" silent");$("entry").textContent=p?.entry?"入口目标："+p.entry:"";const selection=r?.logs.find(x=>x.event==="selection");$("hit").textContent=selection?.selected??"未命中";$("diag").textContent=r?JSON.stringify(r.logs,null,2):"等待运行";const host=$("timeline");host.replaceChildren();if(!lab.outputs.length)el("p","尚无输出",host,"muted");for(const m of lab.outputs.slice(-30).reverse()){const d=el("div",undefined,host,"item");el("small",localLabel(m.at)+" · "+channels[m.channel]+" · "+m.definition,d);el("div",m.text,d)}}
+function renderResult(){const r=last;$("duplicate").disabled=!lastRequest||(lastRequest.p.trigger??active.find(x=>x.id===lastRequest.p.ruleId)?.trigger)?.kind!=="signal";$("time").textContent=r?localLabel(r.receipt.at):"尚未触发";$("business").textContent=r?"模拟业务 · "+r.receipt.text:"模拟业务回执将在这里显示。";const p=r?.fresh?.at(-1);$("preview").dataset.channel=p?.channel??"inline";$("previewChannel").textContent=p?channels[p.channel]+" · "+p.title:"附加体验";$("previewText").textContent=p?p.text:r?"（没有附加文案）":"选择一个情境，试一次。";$("previewText").className="line"+(p?"":" silent");$("entry").textContent=p?.entry?"入口目标："+p.entry:"";const selection=r?.logs.find(x=>x.event==="selection");$("hit").textContent=selection?.selected??"未命中";$("diag").textContent=r?JSON.stringify(r.logs,null,2):"等待运行";const host=$("timeline");host.replaceChildren();if(!lab.outputs.length)el("p","尚无输出",host,"muted");for(const m of lab.outputs.slice(-30).reverse()){const d=el("div",undefined,host,"item");el("small",localLabel(m.at)+" · "+channels[m.channel]+" · "+m.definition,d);el("div",m.text,d)}}
 function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+"\n"],{type:"application/json"}));const a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function knownRows(rows){if(!Array.isArray(rows)||rows.length!==defaults.length||new Set(rows.map(r=>r.id)).size!==defaults.length||defaults.some(d=>!rows.some(r=>r.id===d.id)))throw Error("此版本仅导入现有22个情境；不能添加或删除定义");return rows}
-function renderSimulation(s){const host=$("sim");host.replaceChildren();const stats=el("div",undefined,host,"stats");for(const [name,value] of [["检查",s.attempts],["附加输出",s.outputs],["沉默",s.silent]]){const m=el("div",undefined,stats,"metric");el("small",name,m);el("strong",String(value),m)}el("p","重复输出 ID："+s.duplicateIds,host,"note");for(const [id,n] of Object.entries(s.counts).sort((a,b)=>b[1]-a[1])){const d=el("div",undefined,host);const r=el("div",undefined,d,"row spread");el("span",active.find(x=>x.id===id)?.title??id,r);el("small",String(n),r);const bar=el("div",undefined,d,"bar");el("span",undefined,bar).style.width=(100*n/Math.max(1,s.outputs))+"%"}const details=el("details",undefined,host);el("summary","最近15条输出",details);for(const m of s.tail){el("p",localLabel(m.at)+" · "+m.text,details,"note")}}
-$("search").oninput=renderCatalog;for(const id of ["channel","priority","eventWeight","cooldown","once","conditions"])$(id).oninput=markDirty;
+function knownRows(rows){if(!Array.isArray(rows)||rows.length<1||rows.length>500||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error("情境库必须有1–500个唯一编号");return rows}
+function renderSimulation(s){simulation=s;reviewNotes={};$("review").hidden=!s.timeline;if(s.timeline){const select=$("reviewDay");select.replaceChildren();for(const [day,v] of Object.entries(s.daily)){const o=el("option",day+" · "+v.outputs+"条 / "+v.checks+"次",select);o.value=day}renderReview()}const host=$("sim");host.replaceChildren();const stats=el("div",undefined,host,"stats");for(const [name,value] of [["检查",s.attempts],["附加输出",s.outputs],["沉默",s.silent]]){const m=el("div",undefined,stats,"metric");el("small",name,m);el("strong",String(value),m)}el("p","重复输出 ID："+s.duplicateIds,host,"note");if(s.daily){const max=Math.max(0,...Object.values(s.daily).map(d=>d.chat+d.mail));el("p","聊天 "+(s.channels.chat??0)+" · 来信 "+(s.channels.mail??0)+" · 页面 "+(s.channels.inline??0)+" · 氛围 "+(s.channels.ambient??0)+"；单日最多 "+max+" 条聊天/来信。",host,"note")}for(const [id,n] of Object.entries(s.counts).sort((a,b)=>b[1]-a[1])){const d=el("div",undefined,host);const r=el("div",undefined,d,"row spread");el("span",active.find(x=>x.id===id)?.title??id,r);el("small",String(n),r);const bar=el("div",undefined,d,"bar");el("span",undefined,bar).style.width=(100*n/Math.max(1,s.outputs))+"%"}const details=el("details",undefined,host);el("summary","最近15条输出",details);for(const m of s.tail){el("p",localLabel(m.at)+" · "+m.text,details,"note")}}
+$("search").oninput=renderCatalog;for(const id of ["name","trigger","scope","subjectType","entryTarget","channel","priority","eventWeight","cooldown","once","conditions"])$(id).oninput=markDirty;
+$("cloneRule").onclick=()=>safe(()=>{captureEditor();let n=1,id;do{id=selected.slice(0,70)+".copy"+n++}while(draft.some(r=>r.id===id));draft=duplicateContent(draft,selected,id);selected=id;markDirty();loadEditor();loadPreset();renderCatalog();status("已复制，可修改触发和文案")});
+$("deleteRule").onclick=()=>safe(()=>{if(draft.length<=1)throw Error("至少保留一个情境");if(!confirm("删除当前情境？编译应用后生效。"))return;draft=draft.filter(r=>r.id!==selected);selected=draft[0].id;markDirty();loadEditor();loadPreset();renderCatalog()});
 $("addVariant").onclick=()=>safe(()=>{captureEditor();if(row().variants.length>=16)throw Error("最多16条候选");row().variants.push({text:"",weight:10});markDirty();renderVariants()});
 $("apply").onclick=()=>safe(()=>{captureEditor();const next=compileContent(draft),nextLab=createLab(seed());active=clone(draft);pack=next;lab=nextLab;last=null;lastRequest=null;showClean();renderResult();renderCatalog();status("已编译 "+pack.events.length+" 个事件；旧模拟已清空")});
 $("exportContent").onclick=()=>safe(()=>{captureEditor();compileContent(draft);download("experience-content.json",draft)});
 $("exportPack").onclick=()=>safe(()=>{captureEditor();download("experience-runtime-pack.json",compileContent(draft))});
-$("importContent").onclick=()=>$("file").click();$("file").onchange=async()=>{try{const file=$("file").files[0];if(!file)return;const rows=knownRows(JSON.parse(await file.text()));compileContent(rows);draft=clone(rows);markDirty();loadEditor();renderCatalog();status("已导入草稿，编译并应用后才生效")}catch(e){status(e.message,true)}finally{$("file").value=""}};
+$("importContent").onclick=()=>$("file").click();$("file").onchange=async()=>{try{const file=$("file").files[0];if(!file)return;const rows=knownRows(JSON.parse(await file.text()));compileContent(rows);draft=clone(rows);if(!draft.some(r=>r.id===selected))selected=draft[0].id;markDirty();loadEditor();loadPreset();renderCatalog();status("已导入草稿，编译并应用后才生效")}catch(e){status(e.message,true)}finally{$("file").value=""}};
 $("single").onclick=()=>safe(()=>perform(true));$("chain").onclick=()=>safe(()=>perform());$("tick").onclick=()=>safe(()=>perform(false,true));
 $("duplicate").onclick=()=>safe(()=>{ensureApplied();if(!lastRequest)throw Error("没有可重放信号");const {p,op,id}=lastRequest;lab=execute(active,pack,lab,p,{...op,signalId:id});last=lab;renderResult();status("已重放同一信号 ID")});
 function moveTime(minutes){const at=localTime($("day").value,$("hm").value)+minutes*60000;const local=localLabel(at);$("day").value=local.slice(0,10);$("hm").value=local.slice(11,16)}
+$("saveSample").onclick=()=>safe(()=>{captureEditor();const p=request();row().sample={day:p.day,hm:p.hm,subject:p.subject,facts:p.facts,receipt:p.receipt};markDirty();status("样例已更新，编译并应用后生效")});
 $("plusHour").onclick=()=>safe(()=>moveTime(60));$("plusDay").onclick=()=>safe(()=>moveTime(1440));$("clear").onclick=()=>safe(()=>{resetLab();status("模拟状态已清空")});
 $("save").onclick=()=>safe(()=>{captureEditor();compileContent(draft);localStorage.setItem(storage,JSON.stringify({draft,active,lab,selected,dirty,lastRequest,settings:{seed:seed(),...options()}}));status("已保存到当前浏览器")});
-$("restore").onclick=()=>safe(()=>{const raw=localStorage.getItem(storage);if(!raw)throw Error("没有存档");const x=JSON.parse(raw),p=compileContent(knownRows(x.active));compileContent(knownRows(x.draft));validateState(p,x.lab.state);if(!x.lab.outputs||!x.lab.receipts||!x.lab.logs||!x.lab.outputs.every(o=>p.events.some(d=>d.id===o.definition)))throw Error("存档结构无效");draft=x.draft;active=x.active;pack=p;lab=x.lab;selected=presets.some(p=>p.ruleId===x.selected)?x.selected:"finish";last=lab.receipt?lab:null;lastRequest=x.lastRequest??null;$("seed").value=x.settings?.seed??12345;$("quiet").checked=!!x.settings?.quiet;$("budget").value=x.settings?.dailyBudget??30;$("silence").value=x.settings?.silenceWeight??0;for(const s of scopes)$("scope-"+s).checked=x.settings?.allowedScopes?.includes(s)??true;showClean();if(x.dirty)markDirty();loadEditor();loadPreset();if(last){$("day").value=localLabel(last.receipt.at).slice(0,10);$("hm").value=localLabel(last.receipt.at).slice(11,16)}renderCatalog();renderResult();status("已读取存档")});
+$("restore").onclick=()=>safe(()=>{const raw=localStorage.getItem(storage);if(!raw)throw Error("没有存档");const x=JSON.parse(raw),p=compileContent(knownRows(x.active));compileContent(knownRows(x.draft));validateState(p,x.lab.state);if(!x.lab.outputs||!x.lab.receipts||!x.lab.logs||!x.lab.outputs.every(o=>p.events.some(d=>d.id===o.definition)))throw Error("存档结构无效");draft=x.draft;active=x.active;pack=p;lab=x.lab;selected=draft.some(r=>r.id===x.selected)?x.selected:draft[0].id;last=lab.receipt?lab:null;lastRequest=x.lastRequest??null;$("seed").value=x.settings?.seed??12345;$("quiet").checked=!!x.settings?.quiet;$("budget").value=x.settings?.dailyBudget??30;$("silence").value=x.settings?.silenceWeight??0;for(const s of scopes)$("scope-"+s).checked=x.settings?.allowedScopes?.includes(s)??true;showClean();if(x.dirty)markDirty();loadEditor();loadPreset();if(last){$("day").value=localLabel(last.receipt.at).slice(0,10);$("hm").value=localLabel(last.receipt.at).slice(11,16)}renderCatalog();renderResult();status("已读取存档")});
 $("reset").onclick=()=>safe(()=>{if(!confirm("恢复初稿并清空当前模拟？已保存的浏览器存档不删除。"))return;const newLab=createLab(seed());draft=clone(defaults);active=clone(defaults);pack=compileContent(active);lab=newLab;last=null;lastRequest=null;selected="finish";showClean();loadEditor();loadPreset();renderCatalog();renderResult();status("已恢复初稿")});
-for(const b of document.querySelectorAll("[data-days]"))b.onclick=()=>safe(()=>{ensureApplied();const n=Number(b.dataset.days);$("sim").textContent="正在模拟 "+n+" 天…";const op=options(),sd=seed(),snapshot=clone(active);document.querySelectorAll("[data-days]").forEach(x=>x.disabled=true);setTimeout(()=>{try{renderSimulation(simulate(snapshot,n,sd,op));status("长期模拟完成")}catch(e){$("sim").textContent="模拟失败";status(e.message,true)}finally{document.querySelectorAll("[data-days]").forEach(x=>x.disabled=false)}},20)});
+function renderReview(){
+ const host=$("reviewList");host.replaceChildren();if(!simulation?.timeline)return;let n=0;
+ for(const [i,r] of simulation.timeline.entries()){if(r.day!==$("reviewDay").value||$("onlyOutput").checked&&!r.outputs.length)continue;n++;
+ const item=el("div",undefined,host,"item");el("small",r.hm+" · "+r.operation,item);el("div",r.receipt,item,"muted");
+ if(!r.outputs.length)el("div","（无附加文案）",item,"note");
+ for(const [j,o] of r.outputs.entries()){
+  const key=i+":"+j;el("div",o.text,item);el("small",channels[o.channel]+" · "+o.definition,item);
+  const controls=el("div",undefined,item,"row"),select=el("select",undefined,controls);for(const [v,t] of [["","未审阅"],["keep","保留"],["rewrite","重写"],["remove","不该出现"]]){const option=el("option",t,select);option.value=v}select.value=reviewNotes[key]?.verdict??"";
+  const note=el("input",undefined,controls,"grow");note.placeholder="修改建议";note.value=reviewNotes[key]?.note??"";
+  const update=()=>{reviewNotes[key]={verdict:select.value,note:note.value,day:r.day,hm:r.hm,id:o.definition,text:o.text,channel:o.channel}};select.onchange=update;note.oninput=update;
+  const b=el("button","编辑原情境",controls,"subtle");b.disabled=!draft.some(x=>x.id===o.definition);b.onclick=()=>safe(()=>{captureEditor();selected=o.definition;loadEditor();loadPreset();renderCatalog();window.scrollTo({top:0,behavior:"smooth"})});
+ }}
+ if(!n)el("p","这一天没有符合筛选条件的内容。",host,"muted");
+}
+$("reviewDay").onchange=renderReview;$("onlyOutput").onchange=renderReview;
+$("exportReview").onclick=()=>safe(()=>{if(!simulation?.timeline)throw Error("请先运行生活样本");download("experience-review.json",{profile:simulation.profile,days:simulation.days,notes:Object.values(reviewNotes),timeline:simulation.timeline})});
+function profileDesc(){$("profileDesc").textContent=profiles.find(p=>p.id===$("profile").value)?.description??"旧版：每天四次固定检查。"}
+$("profile").onchange=profileDesc;profileDesc();
+for(const b of document.querySelectorAll("[data-days]"))b.onclick=()=>safe(()=>{ensureApplied();const n=Number(b.dataset.days);$("sim").textContent="正在模拟 "+n+" 天…";if(simulation&&Object.keys(reviewNotes).length&&!confirm("重新模拟会清空未导出的审阅意见，继续？"))return;const op={...options(),profile:$("profile").value},sd=seed(),snapshot=clone(active);document.querySelectorAll("[data-days]").forEach(x=>x.disabled=true);setTimeout(()=>{try{renderSimulation(op.profile==="baseline"?simulate(snapshot,n,sd,op):simulateLife(snapshot,n,sd,op));status("长期模拟完成")}catch(e){$("sim").textContent="模拟失败";status(e.message,true)}finally{document.querySelectorAll("[data-days]").forEach(x=>x.disabled=false)}},20)});
 for(const s of scopes){const label=el("label",undefined,$("scopes"));const c=el("input",undefined,label);c.type="checkbox";c.id="scope-"+s;c.checked=true;label.append(document.createTextNode(scopeNames[s]))}
 loadEditor();loadPreset();renderCatalog();renderResult();
 </script></body></html>
